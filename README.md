@@ -26,15 +26,15 @@ Use the account picker at the top right to switch between the three levels:
 - Shop board everyone can post to, with "seen by" on each post
 
 **Jobs and production**
-- Dashboard with alerts, goals, a production pipeline and a shop message board
+- Home: the shop's numbers, alerts, goals, production pipeline, install bays and what is due next, plus your time clock and your next steps
 - Job board by production stage (drag and drop), with rush, type and crew filters
 - Job panel with specs, checklist, files, proofs, time logged, crew and team chat
-- My day for each person, and a weekly schedule of installs, drop-offs and due dates
+- My day for each person (your jobs, to-dos, mentions and installs), and a weekly schedule of installs, drop-offs and due dates
 - Shop floor mode with big buttons for print, laminate and cut, plus a printer and cutter status board
 - Work orders and duplicate job
 
 **Wraps and installs**
-- Wrap planner: panels, roll layout, feet of film and cost from a vehicle and film choice
+- Wrap planner: panels, roll layout and film from a vehicle and film choice, then a full price with your cost, profit and margin, add-ons (removal, window perf, chrome delete, rush), fleet discount, shop hours, your own rates, and one click to a quote or the job price
 - Install app for the crew's phones: stops in order, directions, before and after photos, checklist and customer signature
 - Vehicle check-in: damage marked on a drawing of the vehicle, mileage, fuel, keys, photos, signature and a printable sheet
 - Wrap care reminders: 2-week checks, 1-year check-ups, warranty endings and re-wrap offers
@@ -47,10 +47,13 @@ Use the account picker at the top right to switch between the three levels:
 
 **Team and money**
 - Time clock and timesheets, and time-off requests with approval
-- Inventory with low-stock alerts and purchase orders
+- Owners and managers can fix an employee's clock times, with the reason and the old times shown to the employee
+- Inventory with low-stock alerts and purchase orders; anyone can mark a material to order and managers see the request
 - Reports, job profit, profit margin by job type, commissions and install bonuses, and monthly goals
 - Gallery of finished work for marketing
 - Settings, including the shop name (it shows "Your shop name" until you set it)
+- Customize: job types, production stages, machines, bays, inventory lists, vehicles, hours, colors, logo and what each account level can do
+- Employee access: owners and managers can give one employee extra power, such as editing inventory or seeing prices
 
 ## Prototype limits
 
