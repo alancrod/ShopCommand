@@ -317,7 +317,7 @@ label.f{display:grid;gap:5px;font-size:13px;color:var(--mute);font-weight:600}
  .irow input{background:var(--card)}.irow input[data-k="d"]{grid-column:1/-1}.irow .rt{grid-column:1/4;text-align:left}
  .payf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .tots{max-width:none}
- #side{overflow-x:auto}#side nav a{flex:1 0 64px}
+ #side{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}#side::-webkit-scrollbar{display:none}#side nav a{flex:0 0 auto;min-width:64px;padding:6px 9px;white-space:nowrap;font-size:11.5px;line-height:1.2}#side nav a span{display:block}
 }
 .clk{display:inline-flex;align-items:center;gap:8px;background:var(--ok2);color:var(--ok);font-weight:700;border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;white-space:nowrap;min-height:44px}
 .clk[hidden]{display:none}.clk i{width:8px;height:8px;border-radius:50%;background:var(--ok)}.clk b{font-variant-numeric:tabular-nums}
@@ -591,6 +591,212 @@ a.pill{text-decoration:none;display:inline-flex;align-items:center}
 .wos{margin-bottom:20px;border-left:5px solid var(--org)}.li.wo{align-items:flex-start;cursor:default}.li.wo .grow{display:grid;gap:3px}.won{font-style:italic}
 .woa{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.wobox{background:#fff3de;color:#5c3a00;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14.5px}.wobox p{margin:6px 0 0}.wobox small{display:block;margin-top:4px}
 @media(max-width:600px){.ptabb{padding:10px 12px;font-size:14px}.pm{max-width:92%}}
+/* front page */
+.wl{background:#fff;color:var(--ink);--wmax:1180px}
+.wl .wwrap{max-width:var(--wmax);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.wl a{color:inherit}
+.wnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.wnav.sc{border-bottom-color:var(--line)}
+.wnav .wwrap{display:flex;align-items:center;gap:22px;height:68px}
+.wlogo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+.wlogo .logo{width:34px;height:34px}
+.wlinks{display:flex;gap:4px;margin-left:12px}
+.wlinks button{background:none;border:0;cursor:pointer;font-family:inherit;color:var(--mute);font-weight:600;font-size:15px;padding:8px 12px;border-radius:10px}
+.wlinks button:hover{color:var(--ink);background:var(--panel)}
+.wnav .wr{margin-left:auto;display:flex;gap:10px;align-items:center}
+.wbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:0;border-radius:14px;padding:12px 20px;min-height:48px;font-weight:700;font-size:15.5px;cursor:pointer;white-space:nowrap;transition:transform .15s,filter .15s}
+.wbtn:active{transform:translateY(1px)}
+.wbtn.b{background:var(--pur);color:#fff!important;box-shadow:0 10px 24px rgba(7,73,166,.24)}
+.wbtn.b:hover{filter:brightness(1.08)}
+.wbtn.o{background:#fff3df;color:#8a4b00!important}
+.wbtn.o:hover{background:#ffe9c4}
+.wbtn.g{background:#fff;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--line)}
+.wbtn.g:hover{box-shadow:inset 0 0 0 1.5px #cfd6e4}
+.wbtn.sm{min-height:42px;padding:9px 16px;font-size:14.5px;border-radius:12px}
+.wtag{display:inline-flex;align-items:center;gap:6px;background:var(--pur2);color:var(--pur);font-weight:700;font-size:13.5px;padding:6px 12px;border-radius:999px}
+.wtag.o{background:#fff3df;color:#8a4b00}
+.whero{padding:56px 0 40px;background:linear-gradient(180deg,#f3f6fc 0,#fff 100%)}
+.whero .wwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
+.whero h1{font-size:clamp(40px,5.4vw,66px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:18px 0 0;color:#14213d}
+.whero h1 em{font-style:normal;color:var(--pur)}
+.whero h1 u{text-decoration:none;background:linear-gradient(transparent 62%,#ffd896 62%,#ffd896 92%,transparent 92%)}
+.wlead{font-size:clamp(17px,1.6vw,19.5px);color:var(--mute);margin:20px 0 0;max-width:34em;line-height:1.55}
+.wcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.wtry{margin:18px 0 0;font-size:15px;color:var(--mute)}
+.wtry button{background:none;border:0;padding:4px 2px;margin:0 6px 0 2px;font:inherit;font-weight:700;color:var(--pur);cursor:pointer}
+.wtry button:hover{text-decoration:underline}
+.wtry button.o{color:#b05f00}
+.wchecks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--mute)}
+.wchecks li{display:flex;align-items:center;gap:7px}
+.wchecks svg,.wlist svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--ok);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* hero art */
+.wart{position:relative;min-height:470px}
+.wscreen{position:absolute;left:0;right:56px;top:18px;background:#fff;border-radius:20px;box-shadow:0 2px 4px rgba(20,33,61,.05),0 30px 60px rgba(20,33,61,.14);overflow:hidden;border:1px solid #e3e8f1}
+.wsbar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fafbfd}
+.wsbar i{width:9px;height:9px;border-radius:50%;background:#e2e6ee}
+.wsbar b{margin-left:10px;font-size:12px;color:var(--mute);font-weight:600}
+.wsb{display:grid;grid-template-columns:92px minmax(0,1fr);min-height:320px}
+.wside{background:#fbfcfe;border-right:1px solid var(--line);padding:12px 8px;display:grid;align-content:start;gap:3px}
+.wside span{font-size:10.5px;font-weight:600;color:var(--mute);padding:5px 8px;border-radius:7px}
+.wside span.on{background:var(--pur2);color:var(--pur)}
+.wboard{padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wcol{background:var(--panel);border-radius:12px;padding:8px;display:grid;align-content:start;gap:7px}
+.wcol>small{font-size:10.5px;font-weight:700;color:var(--mute);padding:2px 4px;display:flex;justify-content:space-between}
+.wjob{background:#fff;border-radius:9px;padding:8px 9px;box-shadow:0 1px 2px rgba(20,33,61,.06);border-left:3px solid var(--c,#0749a6)}
+.wjob b{display:block;font-size:11px;line-height:1.25}
+.wjob small{display:block;font-size:9.5px;color:var(--mute);margin-top:2px}
+.wjob .wch{display:inline-block;margin-top:5px;font-size:9px;font-weight:700;padding:2px 6px;border-radius:999px;background:var(--ok2);color:#0d7a4c}
+.wjob .wch.r{background:var(--rush2);color:#c22a1f}.wjob .wch.o{background:#fff3df;color:#8a4b00}
+.wphone{position:absolute;right:0;bottom:0;width:212px;background:#fff;border-radius:30px;padding:10px;box-shadow:0 0 0 7px #14213d,0 30px 60px rgba(20,33,61,.28)}
+.wphone .wnotch{width:70px;height:16px;border-radius:10px;background:#14213d;margin:0 auto 8px}
+.wph{padding:2px 6px 8px}
+.wph small{font-size:10px;color:var(--mute);display:block}
+.wph b{font-size:14px;display:block;margin-top:1px}
+.wpi{background:var(--panel);border-radius:12px;padding:8px 9px;margin-top:6px;font-size:10.5px}
+.wpi b{display:block;font-size:11px}
+.wpi small{color:var(--mute);font-size:9.5px}
+.wpi.on{background:#e3f6ed}
+.wpbtn{margin-top:8px;background:var(--org);color:#3b2200;border-radius:12px;text-align:center;font-weight:800;font-size:12px;padding:9px}
+.wfloat{position:absolute;background:#fff;border-radius:14px;padding:9px 13px 9px 9px;display:flex;align-items:center;gap:9px;box-shadow:0 2px 4px rgba(20,33,61,.05),0 16px 36px rgba(20,33,61,.15);font-size:12.5px;line-height:1.3;animation:wbob 6s ease-in-out infinite}
+.wfloat b{display:block;font-size:13px}
+.wfloat small{color:var(--mute);font-size:11.5px}
+.wfi{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--ok2);color:var(--ok)}
+.wfi svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wfi.o{background:#fff3df;color:#c06a00}.wfi.b{background:var(--pur2);color:var(--pur)}
+.wf1{left:-26px;top:0;animation-delay:-1s}
+.wf2{left:22%;bottom:22px}
+.wf3{right:-10px;top:120px;animation-delay:-3s}
+@keyframes wbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.wfloat{animation:none}}
+/* sections */
+.wsec{padding:84px 0}
+.wsec.tint{background:#f6f8fc}
+.wh2{font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.03em;font-weight:800;color:#14213d}
+.wsub{color:var(--mute);font-size:17.5px;margin:12px 0 0;max-width:40em}
+/* steps */
+.wsteps{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:40px}
+.wsteps:before{content:"";position:absolute;left:10%;right:10%;top:17px;height:2px;background:repeating-linear-gradient(90deg,#c8d6ee 0 8px,transparent 8px 14px)}
+.wstep{position:relative;text-align:center}
+.wnum{width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid var(--pur);color:var(--pur);font-weight:800;display:grid;place-items:center;margin:0 auto 16px;position:relative}
+.wstep:last-child .wnum{background:var(--pur);color:#fff}
+.wmini{background:#fff;border-radius:16px;padding:12px;box-shadow:0 1px 2px rgba(20,33,61,.05),0 10px 26px rgba(20,33,61,.08);text-align:left;min-height:104px;font-size:12.5px;border:1px solid #edf0f6}
+.wmini b{display:block;font-size:13px}
+.wmini small{display:block;color:var(--mute);font-size:11.5px}
+.wmini .wch{display:inline-block;margin-top:6px;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--pur2);color:var(--pur)}
+.wmini .wch.g{background:var(--ok2);color:#0d7a4c}.wmini .wch.o{background:#fff3df;color:#8a4b00}
+.wstep h3{font-size:16px;margin:14px 0 4px}
+.wstep p{margin:0;color:var(--mute);font-size:14px;line-height:1.45}
+.wbar{display:flex;align-items:flex-end;gap:4px;height:34px;margin-top:8px}
+.wbar i{flex:1;background:#cfdcf2;border-radius:4px 4px 2px 2px}.wbar i:last-child{background:var(--pur)}
+/* feature cards */
+.wgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:40px}
+.wcard{grid-column:span 2;background:#fff;border-radius:24px;padding:24px;border:1px solid #e9edf4;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.wcard.w3{grid-column:span 3}.wcard.w4{grid-column:span 4}
+.wcard.bl{background:linear-gradient(160deg,#f2f6fd,#fff 70%)}
+.wcard.or{background:linear-gradient(160deg,#fff7ea,#fff 70%)}
+.wcard h3{font-size:19px;letter-spacing:-.015em}
+.wcard p{margin:6px 0 0;color:var(--mute);font-size:14.5px;line-height:1.5}
+.wviz{margin-top:auto;display:grid;gap:8px}
+.wrow{background:#fff;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 2px rgba(20,33,61,.05),0 6px 16px rgba(20,33,61,.06);font-size:13px;border:1px solid #eef1f6}
+.wrow b{font-size:13.5px}
+.wrow small{color:var(--mute);font-size:12px;display:block}
+.wrow .wamt{margin-left:auto;font-weight:800;white-space:nowrap}
+.wrow .wch{margin-left:auto;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--ok2);color:#0d7a4c;white-space:nowrap}
+.wrow .wch.o{background:#fff3df;color:#8a4b00}.wrow .wch.r{background:var(--rush2);color:#c22a1f}.wrow .wch.b{background:var(--pur2);color:var(--pur)}
+.wrow .wt{font-weight:800;color:var(--pur);width:44px;flex:none;font-size:13px}
+.wrow.sel{border-left:3px solid var(--c,var(--pur))}
+.wdot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;flex:none}
+.wpills{display:flex;flex-wrap:wrap;gap:6px}
+.wpills span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--pur2);color:var(--pur)}
+.wpills span.o{background:#fff3df;color:#8a4b00}.wpills span.g{background:var(--ok2);color:#0d7a4c}
+.wquote{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 1px 2px rgba(20,33,61,.05),0 10px 26px rgba(20,33,61,.08);border:1px solid #eef1f6;font-size:13.5px}
+.wquote .ql{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.wquote .ql.t{border:0;font-weight:800;font-size:15px;padding-top:9px}
+.wquote .qh{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:4px}
+.wstamp{display:inline-block;transform:rotate(-8deg);border:2.5px solid var(--ok);color:var(--ok);font-weight:800;letter-spacing:.08em;padding:3px 10px;border-radius:8px;font-size:13px}
+.wproof{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center}
+.wvan{background:linear-gradient(135deg,#0749a6,#2c6fd1);border-radius:12px;aspect-ratio:1.5;position:relative;overflow:hidden}
+.wvan:after{content:"";position:absolute;left:12%;right:30%;top:38%;height:18%;background:var(--org);border-radius:4px}
+.wvan:before{content:"";position:absolute;left:12%;right:48%;top:62%;height:8%;background:#fff;border-radius:3px;opacity:.85}
+.wtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wtile{background:#fff;border-radius:12px;padding:8px;border:1px solid #eef1f6;font-size:11.5px;box-shadow:0 4px 12px rgba(20,33,61,.05)}
+.wtile i{display:block;height:44px;border-radius:8px;margin-bottom:6px;background:var(--c)}
+.wtile b{display:block;font-size:12px}
+.wtile small{color:var(--mute)}
+/* small features */
+.wsmall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.wsm{background:#fff;border:1px solid #e9edf4;border-radius:18px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.wsm b{display:block;font-size:15px}
+.wsm small{display:block;color:var(--mute);font-size:13.5px;line-height:1.45;margin-top:2px}
+.wico{width:38px;height:38px;border-radius:12px;background:var(--pur2);color:var(--pur);display:grid;place-items:center;flex:none}
+.wico.o{background:#fff3df;color:#c06a00}
+.wico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* alerts */
+.wtell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.wstack{display:grid;gap:12px}
+.wnote{background:#fff;border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 2px 4px rgba(20,33,61,.04),0 16px 36px rgba(20,33,61,.1);border:1px solid #eef1f6}
+.wnote:nth-child(2){margin-left:36px}.wnote:nth-child(3){margin-left:12px}.wnote:nth-child(4){margin-left:48px}
+.wnote b{display:block;font-size:14.5px;line-height:1.35}
+.wnote small{color:var(--mute);font-size:12.5px}
+.wnote .wph2{display:flex;gap:6px;margin-top:8px}.wnote .wph2 i{width:44px;height:32px;border-radius:8px;background:linear-gradient(135deg,#dbe6f8,#f3f6fb)}
+.wnote .wph2 i:nth-child(2){background:linear-gradient(135deg,#ffe7c2,#fff6e6)}
+/* roles */
+.wroles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.wrole{border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:14px;background:#f2f6fd}
+.wrole.m{background:#f3f8f6}.wrole.e{background:#fff6e8}
+.wrole .wk{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--pur)}
+.wrole.m .wk{color:#0d7a4c}.wrole.e .wk{color:#b05f00}
+.wrole h3{font-size:22px;letter-spacing:-.02em}
+.wlist{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14.5px}
+.wlist li{display:flex;gap:9px;align-items:flex-start;line-height:1.45}
+.wlist li svg{margin-top:2px;stroke:var(--pur)}
+.wrole.m .wlist li svg{stroke:var(--ok)}.wrole.e .wlist li svg{stroke:#c06a00}
+.wrole .wwho{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:8px;font-size:14px}
+.wrole .wwho small{display:block;color:var(--mute);font-size:12.5px}
+.wrole .wbtn{align-self:flex-start}
+/* three steps */
+.wthree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.wthree>div{background:#fff;border:1px solid #e9edf4;border-radius:20px;padding:20px}
+.wthree .wnum{margin:0 0 12px;background:var(--pur);color:#fff;border:0}
+.wthree b{display:block;font-size:16px}
+.wthree small{display:block;color:var(--mute);font-size:14.5px;margin-top:4px;line-height:1.5}
+/* final */
+.wfinal{border-radius:32px;padding:clamp(32px,5vw,56px);text-align:center;background:#f3f6fc;box-shadow:inset 0 0 0 1px #e6ebf4}
+.wfinal .wsub{margin:12px auto 0}
+.wfinal .wcta{justify-content:center}
+.wacc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px auto 0;max-width:860px}
+.wacc button{background:#fff;border:0;border-radius:18px;padding:14px;display:flex;gap:11px;align-items:center;text-align:left;cursor:pointer;font:inherit;box-shadow:0 1px 2px rgba(20,33,61,.05),0 8px 22px rgba(20,33,61,.08);transition:transform .15s,box-shadow .15s}
+.wacc button:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(20,33,61,.06),0 14px 30px rgba(20,33,61,.12)}
+.wacc b{display:block;font-size:15px}
+.wacc small{display:block;color:var(--mute);font-size:12.5px;line-height:1.3}
+.wsign{margin:18px auto 0;max-width:560px;background:#fff;border-radius:16px;padding:14px 18px;font-size:15px;color:var(--ink);box-shadow:var(--sh);text-align:left}
+.wfoot{padding:28px 0 40px;border-top:1px solid var(--line);margin-top:0;font-size:14px;color:var(--mute)}
+.wfoot .wwrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.wfoot button{background:none;border:0;padding:4px 0;font:inherit;color:var(--mute);cursor:pointer}.wfoot button:hover{color:var(--ink)}
+.wfoot .wr{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+a.brand{color:inherit;text-decoration:none}
+@media(max-width:1040px){
+ .whero .wwrap{grid-template-columns:minmax(0,1fr)}.wart{max-width:640px;width:100%;margin:10px auto 0}
+ .wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.wcard,.wcard.w3,.wcard.w4{grid-column:span 1}.wcard.wide{grid-column:1/-1}
+ .wsmall{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wtell{grid-template-columns:minmax(0,1fr);gap:32px}
+ .wroles{grid-template-columns:minmax(0,1fr)}
+ .wacc{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wlinks{display:none}
+}
+@media(max-width:760px){
+ .wsec{padding:60px 0}.whero{padding:32px 0 24px}
+ .wsteps{grid-template-columns:minmax(0,1fr);gap:22px}.wsteps:before{left:17px;right:auto;top:18px;bottom:18px;width:2px;height:auto;background:repeating-linear-gradient(180deg,#c8d6ee 0 8px,transparent 8px 14px)}
+ .wstep{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 14px;text-align:left}.wstep .wnum{margin:0;grid-row:span 3}.wstep h3{margin:0}.wstep .wmini{order:3;margin-top:8px;min-height:0}
+ .wgrid,.wsmall,.wthree{grid-template-columns:minmax(0,1fr)}
+ .wnote:nth-child(n){margin-left:0}
+ .wart{min-height:0;padding-bottom:20px}.wscreen{position:relative;right:auto;top:0}.wsb{grid-template-columns:minmax(0,1fr)}.wside{display:none}
+ .wboard{grid-template-columns:repeat(3,minmax(120px,1fr));overflow-x:auto}
+ .wphone{display:none}.wf1{left:-6px;top:-14px}.wf2{left:auto;right:-6px;bottom:-4px}.wf3{display:none}
+ .wnav .wwrap{height:60px;gap:10px}.wnav .wbtn.g{display:none}
+ .wacc{grid-template-columns:minmax(0,1fr)}
+ .wfoot .wr{margin-left:0}
+}
 /* online store */
 .portal.store{max-width:1160px}.store .pcd{display:block;padding:22px}
 .stw{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}.stmain{min-width:0}
@@ -827,7 +1033,7 @@ select{color-scheme:only light}select option,select optgroup{background:#fff;col
 <body>
 <div id="app">
 <aside id="side">
- <div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span>Shop Command</div>
+ <a class="brand" href="#welcome" title="Shop Command front page"><span class="logo"><i></i><i></i><i></i><i></i></span>Shop Command</a>
  <div class="navh">Workspace</div>
  <nav>
   <a href="#home"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></svg><span>Home</span></a>
@@ -1734,6 +1940,162 @@ const ptInput=t=>{const id=t.id||'';
  if(t.dataset.pto){const [j,k]=t.dataset.pto.split('|'),o=tp.opts[+j];if(o)o[k]=k==='on'?(t.checked?1:0):t.value;save();keepFocus(t,render);return true}
  return true};
 
+/* ---------- front page: what Shop Command is, with sample accounts to try ---------- */
+const WCK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const WIC={
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ money:'<path d="M12 3.5v17M16.5 7.5c-.6-1.6-2.3-2.5-4.5-2.5-2.6 0-4.5 1.3-4.5 3.3 0 4.7 9.5 2.4 9.5 7.3 0 2-2 3.4-5 3.4-2.4 0-4.3-1-5-2.8"/>',
+ box:'<path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/>',
+ cam:'<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/>',
+ bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5h4"/>',
+ inbox:'<path d="M3.5 13.5 6 5.5h12l2.5 8V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="M3.5 13.5H8l1.5 2.5h5l1.5-2.5h4.5"/>',
+ clip:'<rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9 4.5V3.5h6v1M8.5 12.5l2.5 2.5 4.5-5"/>',
+ photo:'<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/>',
+ chart:'<path d="M3.5 20.5h17M6.5 17v-6M11.5 17V6.5M16.5 17v-9"/>',
+ pct:'<path d="M18.5 5.5l-13 13"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>',
+ tv:'<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>',
+ sliders:'<path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/>',
+ doc:'<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M14 3.5V8h4M9.5 12h5M9.5 15.5h5"/>',
+ user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/>'};
+const wI=(k,c='')=>`<span class="wico ${c}"><svg viewBox="0 0 24 24">${WIC[k]}</svg></span>`;
+const wFI=(k,c='')=>`<span class="wfi ${c}"><svg viewBox="0 0 24 24">${WIC[k]}</svg></span>`;
+const WDEMO=[['mike','owner','Owner','Everything, including money and settings'],['celina','manager','Manager','Prices, sales, schedule and the crew'],['jay','employee','Print and production','The board, their jobs and the time clock'],['luis','employee','Install lead','Installs, photos and the time clock']];
+function wPerson(id,acct){return people.find(p=>p.id===id&&p.active)||people.find(p=>p.acct===acct&&p.active)||people[0]}
+function wDot(p){return `<span class="wdot" style="background:${esc(p.c||'#0749a6')}">${esc((p.name||'?').split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase())}</span>`}
+function wTry(id,acct,label,cls='b'){const p=wPerson(id,acct);return `<button class="wbtn ${cls}" data-act="wdemo" data-v="${esc(p.id)}">${label||'Try as '+esc(fN(p.name))}</button>`}
+
+function vWelcome(){
+ const P=(id,acct)=>wPerson(id,acct);
+ const mk=P('mike','owner'),ce=P('celina','manager'),jy=P('jay','employee'),lu=P('luis','employee');
+ const nav=`<header class="wnav"><div class="wwrap">
+  <a class="wlogo" href="#welcome"><span class="logo"><i></i><i></i><i></i><i></i></span>Shop Command</a>
+  <nav class="wlinks"><button type="button" data-act="wgo" data-v="whow">How it works</button><button type="button" data-act="wgo" data-v="wfeat">Features</button><button type="button" data-act="wgo" data-v="wteam">Your team</button><button type="button" data-act="wgo" data-v="wtry">Try it</button></nav>
+  <div class="wr"><button class="wbtn g sm" data-act="wgo" data-v="wtry">Sign in</button>${wTry('mike','owner','Try the sample shop','b sm')}</div></div></header>`;
+
+ const hero=`<section class="whero"><div class="wwrap">
+  <div>
+   <span class="wtag">Made for sign and wrap shops</span>
+   <h1>Your whole sign shop, <em>in <u>one place</u></em></h1>
+   <p class="wlead">Quotes, proofs, production, installs, invoices, materials and your crew's hours, on the computer and on the phone. Everyone opens it and sees what to do next.</p>
+   <div class="wcta">${wTry('mike','owner','Try the sample shop')}<button class="wbtn o" data-act="wgo" data-v="whow">See how it works</button></div>
+   <p class="wtry">Look around without an account: <button data-act="wdemo" data-v="${esc(mk.id)}">as the owner ›</button><button data-act="wdemo" data-v="${esc(ce.id)}">as a manager ›</button><button class="o" data-act="wdemo" data-v="${esc(lu.id)}">as an installer ›</button></p>
+   <ul class="wchecks"><li>${WCK}Works on phone and computer</li><li>${WCK}Owner, manager and employee accounts</li><li>${WCK}Your prices, your job types, your steps</li></ul>
+  </div>
+  <div class="wart" aria-hidden="true">
+   <div class="wscreen"><div class="wsbar"><i></i><i></i><i></i><b>Job board</b></div>
+    <div class="wsb"><div class="wside"><span>Home</span><span class="on">Job board</span><span>Schedule</span><span>Installs</span><span>Quotes</span><span>Invoices</span><span>Inventory</span><span>Time clock</span></div>
+    <div class="wboard">
+     <div class="wcol"><small>Design <span>3</span></small><div class="wjob" style="--c:#ffa61a"><b>Storefront letters</b><small>Main St Bakery</small><span class="wch o">Proof sent</span></div><div class="wjob"><b>Yard signs × 50</b><small>Re-elect Torres</small></div></div>
+     <div class="wcol"><small>Print <span>4</span></small><div class="wjob" style="--c:#ee4236"><b>Transit van wrap</b><small>Bayside Auto</small><span class="wch r">Rush · Fri</span></div><div class="wjob"><b>Window perf</b><small>Hale Dental</small><span class="wch">Approved</span></div></div>
+     <div class="wcol"><small>Install <span>2</span></small><div class="wjob" style="--c:#14a86a"><b>Fleet decals × 3</b><small>Pine Plumbing</small><span class="wch">Tomorrow 8:00</span></div><div class="wjob"><b>Banner 3×8 ft</b><small>City Fair</small></div></div>
+    </div></div></div>
+   <div class="wphone"><div class="wnotch"></div><div class="wph"><small>Good morning, Luis</small><b>Your day</b></div>
+    <div class="wpi on"><b>8:00 · Pine Plumbing</b><small>3 trucks · fleet decals</small></div>
+    <div class="wpi"><b>1:30 · Hale Dental</b><small>Window perf · 2 windows</small></div>
+    <div class="wpbtn">Clock in</div></div>
+   <div class="wfloat wf1">${wFI('check')}<span><b>Proof v2 approved</b><small>Bayside Auto · just now</small></span></div>
+   <div class="wfloat wf2">${wFI('money','b')}<span><b>$2,480 paid</b><small>Invoice 1042</small></span></div>
+   <div class="wfloat wf3">${wFI('box','o')}<span><b>Gloss black is low</b><small>Flagged by Jay</small></span></div>
+  </div></div></section>`;
+
+ const steps=`<section class="wsec" id="whow"><div class="wwrap">
+  <h2 class="wh2">One job, start to finish</h2>
+  <p class="wsub">Five steps, and everyone sees where each job is.</p>
+  <div class="wsteps">
+   <div class="wstep"><span class="wnum">1</span><div class="wmini"><b>Quote 1187</b><small>Banner 3×8 ft · grommets</small><span class="wch">$216.00</span></div><h3>Quote it</h3><p>Prices come from your price templates. Type the size, and the price is there.</p></div>
+   <div class="wstep"><span class="wnum">2</span><div class="wmini"><b>Proof v2</b><small>Bayside Auto</small><span class="wch g">✓ Approved</span></div><h3>Customer approves</h3><p>They approve the proof and quote from their own page. No printing, no scanning.</p></div>
+   <div class="wstep"><span class="wnum">3</span><div class="wmini"><b>Transit van wrap</b><small>Printed → Laminated</small><span class="wch o">Moved by Jay</span></div><h3>Make it</h3><p>The crew moves the job across the board. Everyone sees it right away.</p></div>
+   <div class="wstep"><span class="wnum">4</span><div class="wmini"><b>Install done</b><small>Luis · 6 photos</small><span class="wch g">Signed off</span></div><h3>Install it</h3><p>Installers see the address, the time and the notes, then add photos when done.</p></div>
+   <div class="wstep"><span class="wnum">5</span><div class="wmini"><b>$2,480</b><small>Paid · sent to QuickBooks</small><div class="wbar"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:100%"></i></div></div><h3>Get paid</h3><p>Send the invoice, record the payment, and watch the month add up.</p></div>
+  </div></div></section>`;
+
+ const feats=`<section class="wsec tint" id="wfeat"><div class="wwrap">
+  <h2 class="wh2">Everything your shop does in a day</h2>
+  <p class="wsub">Less paper, fewer missed calls, no more "where is that job?". Each part of the work has its place.</p>
+  <div class="wgrid">
+   <article class="wcard w4 bl wide"><div><h3>Job board</h3><p>Every job by step: design, print, laminate, install. Drag a job to the next step and the whole shop sees it. Rush jobs and due dates stand out.</p></div>
+    <div class="wviz">
+     <div class="wrow sel" style="--c:#ee4236"><span class="wt">Fri</span><span><b>Transit van wrap</b><small>Bayside Auto · Print</small></span><span class="wch r">Rush</span></div>
+     <div class="wrow sel" style="--c:#ffa61a"><span class="wt">Mon</span><span><b>Storefront letters</b><small>Main St Bakery · Design</small></span><span class="wch o">Waiting on proof</span></div>
+     <div class="wrow sel" style="--c:#14a86a"><span class="wt">Tue</span><span><b>Fleet decals × 3</b><small>Pine Plumbing · Install</small></span><span class="wch">Ready</span></div></div></article>
+   <article class="wcard"><div><h3>Quotes in a minute</h3><p>Set each product's price once. Size, quantity breaks and options do the math.</p></div>
+    <div class="wquote"><div class="qh"><span>Quote 1187</span><span class="wch b" style="font-size:11px;padding:3px 9px;border-radius:999px;background:var(--pur2);color:var(--pur)">Sent</span></div><div class="ql"><span>Banner 3×8 ft, 13 oz</span><b>$216.00</b></div><div class="ql"><span>Pole pockets</span><b>$12.00</b></div><div class="ql t"><span>Total</span><span>$228.00</span></div></div></article>
+   <article class="wcard"><div><h3>Proofs customers approve</h3><p>Send a proof, and the customer approves it or asks for changes from their phone.</p></div>
+    <div class="wproof"><div class="wvan"></div><div><b style="font-size:14px">Proof v2 · Van wrap</b><p style="margin:4px 0 8px;font-size:12.5px">Bayside Auto</p><span class="wstamp">APPROVED</span></div></div></article>
+   <article class="wcard"><div><h3>Installs on a calendar</h3><p>The week's installs by crew, with the address and a route for the day.</p></div>
+    <div class="wviz"><div class="wrow"><span class="wt">8:00</span><span><b>Pine Plumbing</b><small>Luis, Dre</small></span></div><div class="wrow"><span class="wt">1:30</span><span><b>Hale Dental</b><small>Luis</small></span></div></div></article>
+   <article class="wcard or"><div><h3>Wrap planner</h3><p>Pick the vehicle and the coverage, and get the panels, the vinyl and the price.</p></div>
+    <div class="wviz"><div class="wrow"><span><b>Ford Transit 148"</b><small>Full wrap · 3M IJ180</small></span><span class="wamt">$3,650</span></div><div class="wpills"><span>142 ft vinyl</span><span class="o">9 panels</span><span class="g">41% profit</span></div></div></article>
+   <article class="wcard w3"><div><h3>Materials and inventory</h3><p>See what's on the shelf. Anyone on the crew can flag a roll that's running low, and you see the list to order.</p></div>
+    <div class="wviz"><div class="wrow"><span><b>3M 1080 Gloss Black</b><small>1 roll left · flagged by Jay</small></span><span class="wch r">Order</span></div><div class="wrow"><span><b>Avery MPI 1105</b><small>4 rolls</small></span><span class="wch">OK</span></div></div></article>
+   <article class="wcard w3 or"><div><h3>Customer page and online store</h3><p>Each customer gets a private page for proofs, quotes, invoices and job status. Your online store takes orders from your price templates.</p></div>
+    <div class="wtiles"><div class="wtile" style="--c:linear-gradient(135deg,#0749a6,#3a7be0)"><i></i><b>Banners</b><small>from $45</small></div><div class="wtile" style="--c:linear-gradient(135deg,#ffa61a,#ffc766)"><i></i><b>Yard signs</b><small>from $18</small></div><div class="wtile" style="--c:linear-gradient(135deg,#14a86a,#5fd19f)"><i></i><b>Decals</b><small>from $12</small></div></div></article>
+   <article class="wcard"><div><h3>Time clock</h3><p>The crew clocks in on their phone. You see who's in and fix a time if needed.</p></div>
+    <div class="wviz"><div class="wrow">${wDot(jy)}<span><b>${esc(jy.name)}</b><small>In since 7:52</small></span><span class="wch">In</span></div><div class="wrow">${wDot(lu)}<span><b>${esc(lu.name)}</b><small>On an install</small></span><span class="wch b">Out</span></div></div></article>
+   <article class="wcard"><div><h3>Invoices and accounting</h3><p>Invoices, payments and reminders. Send it all to QuickBooks or Xero.</p></div>
+    <div class="wviz"><div class="wrow"><span><b>Invoice 1042</b><small>Bayside Auto</small></span><span class="wch">Paid</span></div><div class="wpills"><span>QuickBooks Online</span><span class="g">Xero</span></div></div></article>
+   <article class="wcard"><div><h3>Emails already written</h3><p>Quote, proof, reminder and pickup emails with the customer's details filled in.</p></div>
+    <div class="wviz"><div class="wrow">${wI('doc')}<span><b>Your proof is ready</b><small>To: Bayside Auto</small></span></div></div></article>
+  </div>
+  <div class="wsmall">
+   <div class="wsm">${wI('inbox')}<span><b>Leads</b><small>A "get a quote" form for your website</small></span></div>
+   <div class="wsm">${wI('bell','o')}<span><b>Follow-ups</b><small>Quotes, proofs and late invoices to chase</small></span></div>
+   <div class="wsm">${wI('clip')}<span><b>Vehicle check-in</b><small>Damage marks, photos and signature</small></span></div>
+   <div class="wsm">${wI('photo','o')}<span><b>Gallery</b><small>Finished work, ready to show</small></span></div>
+   <div class="wsm">${wI('chart')}<span><b>Reports</b><small>Sales, money in and profit per job</small></span></div>
+   <div class="wsm">${wI('pct','o')}<span><b>Commissions</b><small>Paid on money actually collected</small></span></div>
+   <div class="wsm">${wI('tv')}<span><b>Shop floor screen</b><small>Big buttons for the crew</small></span></div>
+   <div class="wsm">${wI('sliders','o')}<span><b>Make it yours</b><small>Job types, steps, materials, wording</small></span></div>
+  </div></div></section>`;
+
+ const tell=`<section class="wsec"><div class="wwrap wtell">
+  <div><h2 class="wh2">Shop Command tells you</h2><p class="wsub">Approvals, payments, finished installs and low stock show up when they happen. You don't have to call anyone to ask.</p>
+   <div class="wcta">${wTry('mike','owner','See it as the owner','b')}</div></div>
+  <div class="wstack" aria-hidden="true">
+   <div class="wnote">${wFI('check')}<span><b>Bayside Auto approved proof v2</b><small>Transit van wrap · 2 min ago</small></span></div>
+   <div class="wnote">${wFI('cam','b')}<span><b>${esc(fN(lu.name))} finished the Hale Dental install</b><small>6 photos · 15 min ago</small><span class="wph2"><i></i><i></i><i></i></span></span></div>
+   <div class="wnote">${wFI('money','o')}<span><b>Invoice 1038 is 10 days late</b><small>A reminder email is ready to send</small></span></div>
+   <div class="wnote">${wFI('box','o')}<span><b>${esc(fN(jy.name))} flagged 3M 1080 Gloss Black as low</b><small>Added to the order list</small></span></div>
+  </div></div></section>`;
+
+ const role=(cls,k,h,items,p,acct)=>`<article class="wrole ${cls}"><span class="wk">${k}</span><h3>${h}</h3><ul class="wlist">${items.map(i=>`<li>${WCK}<span>${i}</span></li>`).join('')}</ul>
+  <div class="wwho">${wDot(p)}<span><b>${esc(p.name)}</b><small>Sample ${acctN[p.acct]?.toLowerCase()||'account'} · ${esc(p.role||'')}</small></span></div>${wTry(p.id,acct,'Try as '+esc(fN(p.name)),cls==='e'?'o':cls==='m'?'g':'b')}</article>`;
+ const roles=`<section class="wsec tint" id="wteam"><div class="wwrap">
+  <h2 class="wh2">Everyone gets the right screen</h2>
+  <p class="wsub">Three kinds of accounts. You decide who sees prices and money, and you can give anyone more access when they need it.</p>
+  <div class="wroles">
+   ${role('','Owner','Run the whole shop',['See every job, every dollar and every person','Set prices, job types, steps and settings','Commissions, reports and accounting','Give employees more access when they need it'],mk,'owner')}
+   ${role('m','Manager','Keep the work moving',['Quotes, prices, customers and the schedule','Assign jobs and installs to the crew','Fix clock times and approve time off','Order the materials the crew flagged'],ce,'manager')}
+   ${role('e','Employees','Know what to do today',['Their own jobs and installs, in order','Move jobs on the board, add notes and photos','Clock in and out from the phone','Flag a material that\'s running low'],lu,'employee')}
+  </div></div></section>`;
+
+ const start=`<section class="wsec"><div class="wwrap">
+  <h2 class="wh2">Start in three steps</h2>
+  <div class="wthree">
+   <div><span class="wnum">1</span><b>Add your shop</b><small>Your shop name, logo, prices and the steps your jobs go through.</small></div>
+   <div><span class="wnum">2</span><b>Invite your crew</b><small>Each person gets an owner, manager or employee account.</small></div>
+   <div><span class="wnum">3</span><b>Send your first quote</b><small>From the price templates, and the customer approves it online.</small></div>
+  </div></div></section>`;
+
+ const acc=WDEMO.map(([id,acct,lbl,d])=>{const p=P(id,acct);return `<button data-act="wdemo" data-v="${esc(p.id)}">${wDot(p)}<span><b>${esc(p.name)}</b><small>${esc(lbl)}. ${esc(d)}</small></span></button>`}).join('');
+ const fin=`<section class="wsec" id="wtry" style="padding-top:0"><div class="wwrap"><div class="wfinal">
+  <h2 class="wh2">See it with a sample shop</h2>
+  <p class="wsub">Pick a person and look around. The jobs, customers and invoices are all made up, so click anything.</p>
+  <div class="wacc">${acc}</div>
+  <div class="wcta"><button class="wbtn b" data-act="wsign">Create my shop</button></div>
+  ${ui.wsign?`<div class="wsign" id="wsignmsg"><b>Sign-up opens when Shop Command goes live.</b> Until then, try the sample shop above. Anything you change stays in this browser.</div>`:''}
+ </div></div></section>`;
+
+ const foot=`<footer class="wfoot"><div class="wwrap"><span>© ${new Date().getFullYear()} Shop Command</span><span>Made for sign and wrap shops</span>
+  <span class="wr"><button type="button" data-act="wgo" data-v="whow">How it works</button><button type="button" data-act="wgo" data-v="wfeat">Features</button><button type="button" data-act="wgo" data-v="wtry">Try it</button></span></div></footer>`;
+ return `<div class="wl">${nav}${hero}${steps}${feats}${tell}${roles}${start}${fin}${foot}</div>`;
+}
+function wAct(a,v){
+ if(a==='wgo'){const el=document.getElementById(v);if(el){const y=el.getBoundingClientRect().top+scrollY-70;window.scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}return false}
+ if(a==='wsign'){ui.wsign=1;render();setTimeout(()=>{const m=document.getElementById('wsignmsg');if(m)m.scrollIntoView({block:'center'})},0);return false}
+ if(a==='wdemo'){const p=people.find(x=>x.id===v&&x.active);if(!p)return false;state.me=p.id;ui.sheet=null;ui.istop=null;ui.ci=null;ui.ticket=null;ui.fbFor=null;ui.doc=null;ui.cust=null;ui.open=null;ui.modal=false;ui.f.who='all';ui.wsign=0;save();location.hash='#'+home();return false}
+}
+addEventListener('scroll',()=>{const n=document.querySelector('.wnav');if(n)n.classList.toggle('sc',scrollY>8)},{passive:true});
 /* ---------- online store: a public page where anyone can order your price-template products ---------- */
 const storeUrl=()=>location.href.split('#')[0]+'#store';
 const SDEF={open:1,title:'Order online',intro:'Pick a product, choose the size and how many, and see your price right away. We check every order and email you to confirm before we print.',pick:1,deliv:1,dfee:35,inst:1,lead:3};
@@ -2918,6 +3280,7 @@ function featMove(j,st){
  else j.doneAt=null;
 }
 function featAct(a,v,el){
+ {const r=wAct(a,v,el);if(r!==undefined)return r}
  {const r=etAct(a,v,el);if(r!==undefined)return r}
  {const r=bkAct(a,v,el);if(r!==undefined)return r}
  {const r=stAct(a,v,el);if(r!==undefined)return r}
@@ -3593,13 +3956,14 @@ function modal(){
 
 function render(){
  applyCust();
- document.body.classList.toggle('pmode',!!(ui.portal||ui.req||ui.store));
- if(ui.portal||ui.req||ui.store){$('#view').innerHTML=ui.req?vRequest():ui.store?vStore():vPortal();const dr=$('#drawer');dr.hidden=true;dr.innerHTML='';const mo=$('#modal');mo.hidden=true;mo.innerHTML='';ui.mail=null;mailBox();document.body.style.overflow='';save();return}
+ document.body.classList.toggle('pmode',!!(ui.portal||ui.req||ui.store||ui.welcome));
+ if(ui.portal||ui.req||ui.store||ui.welcome){$('#view').innerHTML=ui.welcome?vWelcome():ui.req?vRequest():ui.store?vStore():vPortal();const dr=$('#drawer');dr.hidden=true;dr.innerHTML='';const mo=$('#modal');mo.hidden=true;mo.innerHTML='';ui.mail=null;mailBox();document.body.style.overflow='';save();return}
  const r=ui.route;
  document.querySelectorAll('#side nav a').forEach(a=>{const h=a.getAttribute('href').slice(1);a.classList.toggle('on',h===r);a.hidden=!allowed(h)});
+ {const sd=document.getElementById('side'),on=sd&&sd.querySelector('nav a.on');if(on&&sd.scrollWidth>sd.clientWidth+4&&sd.dataset.at!==r){sd.dataset.at=r;const a=on.getBoundingClientRect(),b=sd.getBoundingClientRect();if(a.left<b.left+8||a.right>b.right-8)sd.scrollLeft+=a.left-b.left-(b.width-a.width)/2}}
  $('#navadmin').hidden=!can('reports')&&!can('grant');
  $('#navsales').hidden=!can('sales');
- $('#me').innerHTML=people.filter(p=>p.active).map(p=>`<option value="${p.id}">${esc(p.name)} · ${acctN[p.acct]}</option>`).join('');
+ $('#me').innerHTML=people.filter(p=>p.active).map(p=>`<option value="${p.id}">${esc(p.name)} · ${acctN[p.acct]}</option>`).join('')+'<option value="__out">Sign out (front page)</option>';
  $('#newbtn').hidden=!can('create');
  $('#meav').innerHTML=av(state.me);
  {const ck=clockOf(state.me),cl=$('#clock');cl.hidden=!ck;cl.innerHTML=ck?`<i></i><span>On the clock</span><b data-since="${ck.s}">${hm(Date.now()-ck.s)}</b>`:''}
@@ -3715,6 +4079,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('change',e=>{
  const t=e.target,j=ui.open&&job(ui.open);
  if(featChange(t))return;
+ if(t.id==='me'&&t.value==='__out'){t.value=state.me;location.hash='#welcome';return}
  if(t.id==='me'){state.me=t.value;ui.sheet=null;ui.istop=null;ui.ci=null;ui.ticket=null;ui.fbFor=null;ui.doc=null;ui.cust=null;ui.open=null;ui.modal=false;ui.f.who='all';route()}
  else if(t.id==='f-who'){ui.f.who=t.value;render()}
  else if(j&&t.id==='j-due'&&t.value){j.due=t.value;log(j,`Due date set to ${fmtD(t.value)}`);render()}
@@ -3784,7 +4149,7 @@ document.addEventListener('drop',e=>{const col=e.target.closest?.('.col');if(!co
 addEventListener('claude:export',e=>e.detail.setRows('#view',vis().map(j=>({Job:'#'+j.id,Title:j.title,Customer:j.cust,Type:typeN[j.type],Stage:sN(j.stage),Due:j.due,Install:j.install||'',Crew:j.who.map(w=>P(w).name).join(', '),Rush:j.rush?'Yes':'',...(can('price')?{Price:money(j.price||0)}:{})}))));
 
 setInterval(()=>document.querySelectorAll('[data-since]').forEach(e=>{e.textContent=hm(Date.now()-+e.dataset.since)}),20000);
-const route=()=>{const r=location.hash.slice(1);ui.req=r==='request';ui.store=r==='store';if(ui.store&&ui.sstep==='done'){ui.sstep='shop';ui.sdone=null}if(ui.req||ui.store){ui.portal=null;render();window.scrollTo(0,0);return}if(r.startsWith('portal/')){ui.portal=decodeURIComponent(r.slice(7));ui.pmode=null;if(!ui.keepTab){ui.ptab='home';ui.wodone=null}ui.keepTab=false;render();window.scrollTo(0,0);return}ui.portal=null;if(!views[r]||!allowed(r)){location.replace('#'+home());return}if(r!==ui.route&&!ui.keep){ui.open=null;ui.doc=null;ui.cust=null;ui.ticket=null;ui.prev=false;ui.sheet=null;ui.istop=null;if(r!=='checkin')ui.ci=null}ui.keep=0;ui.route=r;render();window.scrollTo(0,0)};
+const route=()=>{const r=location.hash.slice(1);ui.req=r==='request';ui.store=r==='store';ui.welcome=r===''||r==='welcome';if(ui.welcome){ui.req=ui.store=false;ui.portal=null;render();window.scrollTo(0,0);return}if(ui.store&&ui.sstep==='done'){ui.sstep='shop';ui.sdone=null}if(ui.req||ui.store){ui.portal=null;render();window.scrollTo(0,0);return}if(r.startsWith('portal/')){ui.portal=decodeURIComponent(r.slice(7));ui.pmode=null;if(!ui.keepTab){ui.ptab='home';ui.wodone=null}ui.keepTab=false;render();window.scrollTo(0,0);return}ui.portal=null;if(!views[r]||!allowed(r)){location.replace('#'+home());return}if(r!==ui.route&&!ui.keep){ui.open=null;ui.doc=null;ui.cust=null;ui.ticket=null;ui.prev=false;ui.sheet=null;ui.istop=null;if(r!=='checkin')ui.ci=null}ui.keep=0;ui.route=r;render();window.scrollTo(0,0)};
 addEventListener('hashchange',route);
 
 const start=d=>{

@@ -2,13 +2,15 @@
 
 A central command portal for a sign shop that also prints vehicle wraps. Everyone in the shop uses it to keep jobs, production, the schedule and teamwork in one place.
 
-This is a **clickable prototype**: a single `index.html` with sample jobs, customers and staff. Open the file in a browser to try it. There's nothing to install or build.
+This is a **clickable prototype**: a single `index.html` with sample jobs, customers and staff. Open the file in a browser to try it. There's nothing to install or build. It starts on a front page that explains what Shop Command does, with buttons to look around as a sample owner, manager or employee.
+
+![Front page](docs/screenshots/front-page.jpg)
 
 ![Dashboard](docs/screenshots/dashboard.jpg)
 
 ## Accounts
 
-Use the account picker at the top right to switch between the three levels:
+Pick a sample person on the front page, or use the account picker at the top right to switch between the three levels. "Sign out" at the bottom of the picker goes back to the front page. The levels:
 
 | Level | Sample people | Can see and do |
 | --- | --- | --- |
