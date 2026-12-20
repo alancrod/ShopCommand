@@ -45,6 +45,7 @@ Use the account picker at the top right to switch between the three levels:
 - Customer page (a private link for each customer): approve proofs and quotes, see invoices and where each job stands, place an order with an estimated price from your price templates, order again from past jobs, see order history, and message the shop
 - Email templates: send quotes, invoices, proofs, install reminders and pickup notices from the right template with the customer's details filled in, open it in your email app or copy it, mark the quote or invoice as sent, and keep a record of every email. Edit the wording in Customize, Emails; follow-ups use the same templates.
 - Accounting: send invoices and customers to QuickBooks Online or Xero as import files, see what is new or changed since you last sent, untick anything to hold back, keep a history with undo, and work through payments to record. Owner only.
+- Online store: a public page where customers pick products from your price templates, type a size and quantity, see the price, add to a cart and check out with pickup, delivery or install, artwork files and a needed-by date. Nothing is charged online; orders land on Quotes and one click makes the quote and the customer. Choose what is for sale, the wording and the delivery fee on the Online store page.
 - Online orders land on the Quotes page, where one click turns an order into a draft quote
 - Leads, and a "Get a quote" form for your website
 - Follow-ups for quotes, proofs, overdue invoices and new leads, with messages already written
@@ -77,6 +78,7 @@ Use the account picker at the top right to switch between the three levels:
 | ![Price templates](docs/screenshots/price-templates.jpg) | ![Customer page: place an order](docs/screenshots/customer-order.jpg) |
 | ![Email a customer](docs/screenshots/email-compose.jpg) | ![Email templates](docs/screenshots/email-templates.jpg) |
 | ![Accounting](docs/screenshots/accounting.jpg) | ![Accounting file preview](docs/screenshots/accounting-file.jpg) |
+| ![Online store](docs/screenshots/online-store.jpg) | ![Store orders on Quotes](docs/screenshots/online-store-orders.jpg) |
 | ![Vehicle check-in](docs/screenshots/vehicle-check-in.jpg) | ![Follow-ups](docs/screenshots/follow-ups.jpg) |
 | ![Leads](docs/screenshots/leads.jpg) | ![Gallery](docs/screenshots/gallery.jpg) |
 | ![Time off](docs/screenshots/time-off.jpg) | ![Job profit](docs/screenshots/job-profit.jpg) |
