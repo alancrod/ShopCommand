@@ -1613,6 +1613,29 @@ body.locked{overflow:hidden}
 .jbar{height:6px;border-radius:4px;background:#e4e9f2;margin:-4px 0 10px;overflow:hidden}.jbar i{display:block;height:100%;background:var(--ok);border-radius:4px}
 .jchat .note.me{flex-direction:row-reverse}.jchat .note.me .bub{background:var(--pur2);border-radius:16px 4px 16px 16px}
 @media(max-width:600px){.jfacts{grid-template-columns:repeat(2,minmax(0,1fr))}.jseg span{display:none}.jseg{gap:4px}.jpa .btn{flex:1}.jcon{width:100%}.jci{flex:1;justify-content:center}.jph b{font-size:17px}}
+/* bank and reports */
+.bkwrap{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr)}.bkside{display:grid;gap:20px}
+.bkmain .ch{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}.bkmain .stabs{margin:0}
+.bklist{display:grid}.bkl{display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}.bkl:last-child{border-bottom:0}
+.bkd{font-weight:700;font-size:14px;display:grid;line-height:1.25}.bkd small{font-weight:500;color:var(--mute);font-size:12px}
+.bkn{display:grid;gap:5px;min-width:0}.bkn>b{font-size:14.5px;font-weight:600;overflow-wrap:anywhere}.bks{display:block;font-size:13.5px;color:var(--mute);line-height:1.9}.bks .chip{margin-right:6px}
+.bka{font-size:15px;white-space:nowrap;text-align:right}.bkb{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.bkl.dn .bka{color:var(--mute)}
+.bksel{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);max-width:100%}.bksel span{font-size:13px;color:var(--mute);flex:none}.bksel select{min-height:36px;padding:4px 30px 4px 10px;font-size:13.5px;width:auto;max-width:330px}
+.btn.sm,.pill.sm{min-height:36px;padding:6px 14px;font-size:13.5px}
+.bksure{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:color-mix(in srgb,var(--ok) 9%,transparent);border-radius:14px;padding:12px 16px;margin:8px 0 6px;font-size:14px}.bksure span{flex:1;min-width:220px}
+.bkmsg{font-size:14px;font-weight:600;color:var(--ok);margin:4px 0}.bkmsg.err{color:var(--rush)}
+.bkacc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.bkacc>span{display:grid}.bkacc small{color:var(--mute);font-size:13px}
+.bkop{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}.bkop input{width:120px;min-height:34px;padding:4px 8px}.bkacc .x{grid-row:1;grid-column:2}
+.bkadd{display:grid;grid-template-columns:minmax(0,1fr) 80px auto;gap:8px;margin-top:14px}.bkadd input,.bkadd select{min-height:40px;width:100%}.bkadd #bnka-n{grid-column:1/-1}
+.rpbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.rpbar .stabs{margin-bottom:18px}.rpopt{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:18px}.rpopt input[type=date]{min-height:40px;width:auto}
+.kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rpwrap{grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr)}.rpwrap .ch{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rpt tr.rh td{font-weight:700;color:var(--ink);padding-top:18px;border-bottom:0;text-align:left!important;font-size:13px;letter-spacing:.02em;text-transform:uppercase}
+.rpt tr.r td:first-child{padding-left:14px}.rpt tr.tot td{font-weight:700}.rpt tr.grand td{font-weight:800;font-size:15.5px;border-top:2px solid var(--ink);border-bottom:0;padding-top:12px}
+.ptab.rpt tr.rh td{color:#1d1c2f;border-color:#ebebf2}.ptab.rpt tr.grand td{border-top-color:#1d1c2f}
+.bsxh{font-size:14px;margin:14px 0 6px}.bsx{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:8px;align-items:center;margin-bottom:8px}.bsx input{min-height:40px}.bsx .bsxa{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:1000px){.bkwrap,.rpwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bkl{grid-template-columns:52px minmax(0,1fr) auto;gap:6px 10px}.bkb{grid-column:2/-1;justify-content:flex-start}.bksel select{max-width:100%}.bksel{flex-wrap:wrap}.kpis.k3{grid-template-columns:minmax(0,1fr)}.bsx{grid-template-columns:minmax(0,1fr) 120px auto}}
 </style>
 </head>
 <body>
@@ -1708,7 +1731,7 @@ const acctN={owner:'Owner',manager:'Manager',employee:'Employee'};
 const prices={1042:[4850,2425],1043:[9600,4800],1044:[2280,1140],1045:[1150,0],1046:[3900,1950],1047:[1240,620],1048:[185,0],1049:[5400,0],1050:[6200,3100],1051:[650,0],1052:[3450,1725],1053:[1120,1120],1054:[2600,0],1055:[1450,1450],1056:[480,0]};
 const stages=[
  {id:'intake',n:'Intake',c:'#8a8d93'},{id:'design',n:'Design',c:'#009fe3'},{id:'proof',n:'Proof out',c:'#e5007d'},
- {id:'ready',n:'Approved',c:'#ffcc00'},{id:'print',n:'Print',c:'#3b5bdb'},{id:'finish',n:'Lam & cut',c:'#7a49d6'},
+ {id:'ready',n:'Approved',c:'#ffcc00'},{id:'print',n:'In production',c:'#3b5bdb'},
  {id:'install',n:'Install',c:'#ff7a00'},{id:'done',n:'Done',c:'#1f9d55'}];
 const stations=[{id:'latex',n:'Latex printer',st:'print'},{id:'solvent',n:'Solvent printer',st:'print'},{id:'lam',n:'Laminator',st:'finish'},{id:'plotter',n:'Plotter',st:'finish'}];
 const typeN={wrap:'Wrap',sign:'Sign',graphics:'Graphics'},typeP={wrap:'Wraps',sign:'Signs',graphics:'Graphics'};
@@ -1747,11 +1770,11 @@ function seed(){
   files:[['OakSt_site_photos.zip','luis',2900],['OakSt_shop_drawing_v1.pdf','sara',400]],
   notes:[['charlie','Permit office said 7 to 10 business days. Do not order letters until it is approved.',1300]],
   log:[['sara','Uploaded OakSt_shop_drawing_v1.pdf',400],['charlie','Permit submitted',1400],['maya','Created job',7000]]}),
- mk({id:1044,title:'Fleet decals, 6 Ram ProMaster vans',cust:'GreenLeaf Lawn Care',type:'graphics',stage:'finish',station:'plotter',due:off(1),install:off(2),time:'7:30 AM',bay:'Bay 3',paint:'#f4f4f2',accent:'#2e8b3e',rush:true,who:['jay','dre'],
+ mk({id:1044,title:'Fleet decals, 6 Ram ProMaster vans',cust:'GreenLeaf Lawn Care',type:'graphics',stage:'print',station:'plotter',due:off(1),install:off(2),time:'7:30 AM',bay:'Bay 3',paint:'#f4f4f2',accent:'#2e8b3e',rush:true,who:['jay','dre'],
   spec:{Vehicle:'2023 Ram ProMaster 1500 (1 of 6)',Graphics:'Logo on doors and rear, phone number on sides',Film:'Oracal 751 cut vinyl, white and green'},
   check:[['Proof approved',1],['Vinyl cut',1],['Weeded',0],['Masked',0],['Install vans 1 to 3',0],['Install vans 4 to 6',0]],
   notes:[['maya','@Jay customer moved pickup up a day. They need all six vans done by Friday.',220]],
-  log:[['jay','Moved from Print to Lam & cut',260],['maya','Marked as rush',230],['maya','Created job',4000]]}),
+  log:[['jay','Finished on Latex printer, sent to Plotter',260],['maya','Marked as rush',230],['maya','Created job',4000]]}),
  mk({id:1045,title:'Window perf, 4 storefront panes',cust:'Brew House Coffee',type:'graphics',stage:'proof',due:off(5),install:off(6),time:'6:00 AM',who:['sara','dre'],
   spec:{Size:'4 panes, 48 × 72 in. each',Material:'50/50 window perf with optically clear laminate',Note:'Install before the 7 AM opening'},
   check:[['Measurements',1],['Proof sent',1],['Proof approved',0],['Printed',0],['Installed',0]],
@@ -1762,7 +1785,7 @@ function seed(){
   check:[['Check-in photos and signature',1],['Wash and clay bar',1],['Hardware removed',1],['Hood and roof',1],['Doors',0],['Bumpers',0],['Door jambs',0],['Post-heat and QC',0]],
   files:[['checkin_photos_12.zip','luis',300]],
   notes:[['luis','Small rock chip on the hood noted at check-in, customer signed off. Photos uploaded.',290]],
-  log:[['luis','Checked “Hood and roof”',50],['luis','Moved from Lam & cut to Install',320],['maya','Created job',9000]]}),
+  log:[['luis','Checked “Hood and roof”',50],['luis','Moved from In production to Install',320],['maya','Created job',9000]]}),
  mk({id:1047,title:'Real estate riders × 40',cust:'Summit Realty',type:'sign',stage:'ready',station:'solvent',due:off(2),who:['jay'],
   spec:{Size:'6 × 24 in. riders',Material:'.040 aluminum, two sided',Quantity:'40'},
   check:[['Proof approved',1],['Material in stock',1],['Printed',0],['Cut',0]],log:[['sara','Proof approved by customer',700],['maya','Created job',4200]]}),
@@ -1786,7 +1809,7 @@ function seed(){
   spec:{Vehicle:'2022 Chevy Silverado 2500 crew cab',Coverage:'Doors, bed sides and tailgate'},
   notes:[['maya','Customer emailed their logo, but it is low resolution. @Sara we will need a vector.',150]]}),
  mk({id:1055,title:'Grand opening yard signs × 100',cust:'Bloom Florist',type:'sign',stage:'done',due:off(-3),who:['jay'],check:[['Printed',1],['Picked up',1]]}),
- mk({id:1056,title:'Door hours and frosted film',cust:'Main St. Barber',type:'graphics',stage:'finish',station:'plotter',due:off(2),install:off(3),time:'9:00 AM',who:['jay','dre'],
+ mk({id:1056,title:'Door hours and frosted film',cust:'Main St. Barber',type:'graphics',stage:'print',station:'plotter',due:off(2),install:off(3),time:'9:00 AM',who:['jay','dre'],
   spec:{Size:'Door, 36 × 80 in.',Material:'Oracal 8500 frosted with white 751 lettering'},check:[['Proof approved',1],['Cut',0],['Weeded',0],['Installed',0]]})];
  jobs.forEach(j=>{const x=prices[j.id]||[0,0];j.price=x[0];j.dep=x[1]});
  const sales=seedSales(jobs);
@@ -1805,10 +1828,11 @@ const job=id=>state.jobs.find(j=>j.id===id);
 const log=(j,text,pv)=>j.log.unshift({who:state.me,text,t:Date.now(),...(pv?{p:1}:{})});
 const match=j=>{const q=ui.q.trim().toLowerCase();return !q||[j.id,j.title,j.cust,...Object.values(j.spec)].join(' ').toLowerCase().includes(q.replace(/^#/,''))};
 
+/* the finishing machine a job goes to after printing */
+const finOf=j=>{const fs=stations.filter(x=>x.st==='finish').map(x=>x.id),ft=j&&TY(j.type).fst;return fs.includes(ft)?ft:fs[0]||null};
 function move(j,st){
  if(j.stage===st)return;const from=sN(j.stage);j.stage=st;j.run=null;
- {const ps=stations.filter(x=>x.st==='print').map(x=>x.id),pt=TY(j.type).pst;if(st==='print'&&!ps.includes(j.station))j.station=ps.includes(pt)?pt:ps[0]||null}
- {const fs=stations.filter(x=>x.st==='finish').map(x=>x.id),ft=TY(j.type).fst;if(st==='finish'&&!fs.includes(j.station))j.station=fs.includes(ft)?ft:fs[0]||null}
+ {const ps=stations.filter(x=>x.st==='print').map(x=>x.id),pt=TY(j.type).pst;if(st==='print'&&!stations.some(x=>x.id===j.station))j.station=ps.includes(pt)?pt:ps[0]||null}
  log(j,`Moved from ${from} to ${sN(st)}`);
  featMove(j,st);
 }
@@ -1989,9 +2013,9 @@ function undoResched(){const u=ui.undo;if(!u)return false;const j=job(u.id);if(!
 })();
 function vFloor(){
  const s=stations.find(x=>x.id===ui.station)||stations[0];
- const qOf=x=>vis().filter(j=>j.stage===x.st&&j.station===x.id).sort(byDue);
+ const qOf=x=>vis().filter(j=>j.stage==='print'&&j.station===x.id).sort(byDue);
  const q=qOf(s),up=vis().filter(j=>j.stage==='ready').sort(byDue);
- const nextN=s.st==='print'?'Lam & cut':'Install or Done';
+ const fin1=finOf(null),nextN=s.st==='print'&&fin1?'finishing ('+stations.filter(x=>x.st==='finish').map(x=>x.n).join(' or ')+')':'Install or Done';
  return `<div class="vh"><h1>Shop floor</h1><p class="mute">Big-button mode for a tablet at each station. Pick your station, start a job, tap Done to pass it on.</p></div>
  ${machBoard()}<h2 class="sec">Station queues <span>pick a station</span></h2><div class="stations">${stations.map(x=>`<button class="st${x.id===s.id?' on':''}" data-act="station" data-v="${x.id}"><b>${x.n}</b><span>${qOf(x).length} in queue</span></button>`).join('')}</div>
  <h2 class="sec">${s.n} queue <span>Done sends it to ${nextN}</span></h2>
@@ -2188,7 +2212,7 @@ const durOf=t=>(t.e||Date.now())-t.s;
 const clockOf=who=>state.time.find(t=>t.who===who&&!t.e);
 const hm=ms=>{const m=Math.max(0,Math.floor(ms/6e4));return Math.floor(m/60)+':'+pad(m%60)};
 const jobHrs=id=>state.time.filter(t=>t.job===id).reduce((a,t)=>a+hrs(durOf(t)),0);
-const taskFor=j=>({design:'Design',proof:'Design',ready:'Printing',print:'Printing',finish:'Lam and cut',install:'Install'}[j&&j.stage]||'Prep');
+const taskFor=j=>({design:'Design',proof:'Design',ready:'Printing',print:'Production',finish:'Production',install:'Install'}[j&&j.stage]||'Prep');
 const wkStart=n=>{const d=today();d.setDate(d.getDate()-(d.getDay()+6)%7+n*7);return d};
 const ICON={box:'<svg viewBox="0 0 24 24"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/></svg>',
  eye:'<svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>',
@@ -2353,13 +2377,13 @@ const pct=(a,b)=>b>0?Math.round(a/b*100)+'%':'–';
 const kM=n=>(n<=-0.5?'−':'')+(Math.abs(n)>=1000?'$'+(Math.round(Math.abs(n)/100)/10).toLocaleString()+'k':'$'+Math.round(Math.abs(n)));
 
 function vReports(){
- const tabs=[['over','Overview'],...(can('sales')||can('money')?[['owed','Owed to you']]:[]),['cust','Customers and products'],...(can('contractors')?[['con','Contractors']]:[]),...(can('money')?[['exp','Expenses and mileage'],['cash','Cash ahead'],['tax','Taxes']]:[])];
+ const tabs=[['over','Overview'],...(can('sales')||can('money')?[['owed','Owed to you']]:[]),['cust','Customers and products'],...(can('contractors')?[['con','Contractors']]:[]),...(can('money')?[['exp','Expenses and mileage'],['cash','Cash ahead'],['tax','Taxes'],['bank','Bank'],['rep','Reports']]:[])];
  let tab=ui.fint||'over';if(!tabs.some(t=>t[0]===tab))tab='over';
  const y=finY(),yrs=[...new Set([String(today().getFullYear()),y,...state.invoices.filter(v=>v.sent).map(v=>yrOf(v.issued))])].filter(Boolean).sort().reverse();
  return `<div class="vh"><h1>Finances</h1><p class="mute">What the shop sold, what it cost, what's left, and who it came from. Change the year to look back.</p></div>
  <div class="fintop"><div class="stabs" role="tablist" aria-label="Finances">${tabs.map(([k,n])=>`<button class="pill${tab===k?' on':''}" role="tab" aria-selected="${tab===k}" data-act="fint" data-v="${k}">${n}</button>`).join('')}</div>
- ${tab==='cash'?'':`<label class="fyear"><span>Year</span><select id="fin-y" aria-label="Year">${yrs.map(x=>`<option${x===y?' selected':''}>${x}</option>`).join('')}</select></label>`}</div>
- ${{over:finOver,owed:finOwed,cust:finCust,con:finCon,exp:finExp,cash:finCash,tax:finTax}[tab](y)}`}
+ ${tab==='cash'||tab==='bank'||tab==='rep'?'':`<label class="fyear"><span>Year</span><select id="fin-y" aria-label="Year">${yrs.map(x=>`<option${x===y?' selected':''}>${x}</option>`).join('')}</select></label>`}</div>
+ ${{over:finOver,owed:finOwed,cust:finCust,con:finCon,exp:finExp,cash:finCash,tax:finTax,bank:finBank,rep:finRep}[tab](y)}`}
 
 function finOver(y){const {M,t,inv}=finYear(y),own=can('money'),ly=String(+y-1),lt=sentY(ly).length?finYear(ly).t:null;
  const chg=lt&&lt.s?Math.round((t.s-lt.s)/lt.s*100):null;
@@ -2637,11 +2661,11 @@ function cashItems(){const t0=iso(today()),end=iso(new Date(today().getTime()+62
  [[`${y}-04-15`,y,0,3],[`${y}-06-15`,y,3,5],[`${y}-09-15`,y,5,8],[`${+y+1}-01-15`,y,8,12],[`${y}-01-15`,String(+y-1),8,12]].forEach(([due,yy,a,b])=>{if(due<t0||due>end)return;const M=finYear(yy).M,pr=M.slice(a,b).reduce((x,m)=>x+m.s-m.c,0);if(pr>0)out.push({d:due,amt:pr*pct0/100,k:'out',t:'Estimated income tax payment'})});
  [[`${y}-01-20`,String(+y-1),9],[`${y}-04-20`,y,0],[`${y}-07-20`,y,3],[`${y}-10-20`,y,6],[`${+y+1}-01-20`,y,9]].forEach(([due,yy,m0])=>{if(due<t0||due>end)return;const M=finYear(yy).M,tx=M.slice(m0,m0+3).reduce((x,m)=>x+m.txin,0);if(tx>0)out.push({d:due,amt:tx,k:'out',t:'Sales tax to the state (about)'})});
  return out.filter(x=>x.amt>0.005&&x.d<=end).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.k==='in'?-1:1)}
-function finCash(){const it=cashItems(),cash=+S().cash||0,t0=today(),W=[...Array(9)].map((_,i)=>{const a=new Date(t0.getTime()+i*7*864e5),b=new Date(a.getTime()+6*864e5);return {a:iso(a),b:iso(b),in:0,out:0,l:[]}});
+function finCash(){const it=cashItems(),bc=bankCash(),cash=bc!=null?bc:+S().cash||0,t0=today(),W=[...Array(9)].map((_,i)=>{const a=new Date(t0.getTime()+i*7*864e5),b=new Date(a.getTime()+6*864e5);return {a:iso(a),b:iso(b),in:0,out:0,l:[]}});
  it.forEach(x=>{const w=W.find(w=>x.d>=w.a&&x.d<=w.b);if(w){w[x.k]+=x.amt;w.l.push(x)}});let bal=cash;W.forEach(w=>{bal+=w.in-w.out;w.bal=bal});
  const tin=W.reduce((a,w)=>a+w.in,0),tout=W.reduce((a,w)=>a+w.out,0),low=W.reduce((m,w)=>w.bal<m.bal?w:m,W[0]),mx=Math.max(1,...W.map(w=>Math.max(w.in,w.out))),cush=+S().cushion||0;
  const late=it.filter(x=>x.late),open=ui.cw;
- return `<div class="kpis"><div class="kpi"><span class="t">Cash in the bank now</span><label class="fcash"><span>$</span><input id="fin-cash" type="number" step="100" value="${cash||''}" placeholder="0" aria-label="Cash in the bank now"></label></div>${kpi('Coming in',money(tin),'next 60 days','up')}${kpi('Going out',money(tout),'next 60 days','o')}${kpi('In 60 days',money(W[8].bal),low.bal<cush?`lowest ${money(low.bal)}`:'lowest '+money(low.bal),low.bal<cush?'dn':'up')}</div>
+ return `<div class="kpis">${bc!=null?kpi('Cash in the bank now',money(cash),'from the Bank tab','n'):`<div class="kpi"><span class="t">Cash in the bank now</span><label class="fcash"><span>$</span><input id="fin-cash" type="number" step="100" value="${cash||''}" placeholder="0" aria-label="Cash in the bank now"></label></div>`}${kpi('Coming in',money(tin),'next 60 days','up')}${kpi('Going out',money(tout),'next 60 days','o')}${kpi('In 60 days',money(W[8].bal),low.bal<cush?`lowest ${money(low.bal)}`:'lowest '+money(low.bal),low.bal<cush?'dn':'up')}</div>
  ${low.bal<cush?`<p class="cwarn"><b>Tight week ahead:</b> the week of ${fmtD(low.a)} drops to ${money(low.bal)}${cush?`, under your ${money(cush)} cushion`:''}. ${late.length?`Chasing the ${late.length} late invoice${late.length>1?'s':''} (${money(late.reduce((a,x)=>a+x.amt,0))}) would help.`:''}</p>`:''}
  <section class="cardx"><div class="ch"><h2 class="sec">Week by week <span>click a week to see what's in it</span></h2><label class="fcush">Warn me under $<input id="fin-cush" type="number" step="500" min="0" value="${cush||''}" placeholder="0" aria-label="Warn me when cash drops under"></label></div>
  <div class="cweeks">${W.map((w,i)=>`<button class="cwk${w===low&&w.bal<cush?' low':''}${open===i?' on':''}" data-act="cwk" data-v="${i}" aria-expanded="${open===i}"><span class="cbars"><i class="in" style="height:${w.in/mx*100}%"></i><i class="out" style="height:${w.out/mx*100}%"></i></span><small>${i===0?'This week':parse(w.a).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</small><b class="${w.bal<0?'late':''}">${kM(w.bal)}</b></button>`).join('')}</div>
@@ -2716,6 +2740,223 @@ function initFin2(st){if(st.fin2)return;st.fin2=1;const t0=today(),y=t0.getFullY
  const nj=st.jobs.filter(j=>j.type==='wrap'&&j.install&&j.install>=iso(t0)&&j.stage!=='done').sort((a,b)=>a.install<b.install?-1:1)[0];
  if(nj&&!(st.subs||[]).some(s=>s.jobId===nj.id&&s.con==='k1'))st.subs.push({id:'s'+(st.subs.length+1)+'n',con:'k1',svc:'Wrap install, second installer',amt:360,jobId:nj.id,date:nj.install,paid:false,paidOn:null});
 }
+
+/* ---------- bank: statements, matching, accountant reports ---------- */
+const bank=()=>state.bank||(state.bank={accts:[],lines:[],rules:{}});
+const BA=id=>bank().accts.find(a=>a.id===id);
+const baName=a=>a?`${a.n||(a.kind==='card'?'Card':'Bank account')}${a.last4?' ••'+a.last4:''}`:'Account';
+const baBal=(a,upTo)=>r2((+(a.open&&a.open.amt)||0)+bank().lines.filter(l=>l.acct===a.id&&(!upTo||l.d<=upTo)).reduce((t,l)=>t+l.amt,0));
+const bankCash=()=>{const b=bank().accts.filter(a=>a.kind==='bank');return b.length?r2(b.reduce((t,a)=>t+baBal(a),0)):null};
+const dDays=(a,b)=>Math.abs(Math.round((parse(a)-parse(b))/864e5));
+const dAdd=(d,n)=>iso(new Date(parse(d).getTime()+n*864e5));
+const ivWho=v=>(v.cid&&C(v.cid)&&C(v.cid).name)||v.title||v.id;
+/* the payee part of a bank line, for remembering categories */
+const payee=s=>String(s||'').toUpperCase().replace(/[#*]\S*|\d+/g,' ').replace(/\b(POS|ACH|DEBIT|CREDIT|PURCHASE|CARD|PMT|ONLINE|WEB|ID|REF|PAYMENT|RECURRING|AUTOPAY)\b/g,' ').replace(/[^A-Z& ]/g,' ').replace(/\s+/g,' ').trim().split(' ').slice(0,3).join(' ');
+const BKW=[[/rent|lease|propert/i,'Rent'],[/utilit|electric|water|internet|wireless|phone/i,'Utilities'],[/insur/i,'Insurance'],[/fuel|gas station|oil|tire|auto loan|car wash|parking|toll/i,'Vehicles and fuel'],[/software|subscr|hosting|cloud|domain/i,'Software'],[/supply|supplies|vinyl|film|hardware|depot|ink/i,'Supplies'],[/\bads\b|advert|marketing|promo|booth|expo/i,'Marketing'],[/fee|charge|accountant|cpa|legal/i,'Fees and services'],[/equipment|machine|printer|plotter|parts/i,'Equipment']];
+const bkGuess=d=>bank().rules[payee(d)]||(BKW.find(([r])=>r.test(d))||[0,'Other'])[1];
+const niceD=s=>String(s||'').replace(/\s+/g,' ').trim().toLowerCase().replace(/(^|\s)\S/g,m=>m.toUpperCase());
+function bkUsed(skip){const u=new Set();bank().lines.forEach(l=>{if(l.st==='ok'&&l.ref&&l.id!==skip)u.add(l.ref)});return u}
+/* what a bank line most likely is; sure ones match by themselves */
+function bkSug(l){const used=bkUsed(l.id),a=Math.abs(l.amt),eq=x=>Math.abs(Math.abs(+x||0)-a)<0.005;
+ if(/transfer|payment thank|card payment|payment to card/i.test(l.desc)){const o=bank().lines.find(x=>x.id!==l.id&&x.acct!==l.acct&&eq(x.amt)&&Math.sign(x.amt)!==Math.sign(l.amt)&&dDays(x.d,l.d)<=4);
+  if(o)return {k:'xfer',ref:'x:'+o.id,t:`Transfer ${l.amt<0?'to':'from'} ${baName(BA(o.acct))}`,sure:1}}
+ if(l.amt>0){let best=null;
+  state.invoices.forEach(v=>(v.pay||[]).forEach((p,i)=>{const r=v.id+'#'+i;if(used.has(r)||!eq(p.amt)||!p.date||p.bank)return;const dd=dDays(p.date,l.d);if(dd<=7&&(!best||dd<best.dd))best={dd,v,r}}));
+  if(best)return {k:'pay',ref:best.r,t:`Payment on ${best.v.id}, ${ivWho(best.v)}`,sure:1};
+  const un=state.invoices.filter(v=>v.sent&&balOf(v)>0.005&&eq(balOf(v)));
+  return un.length?{k:'rec',inv:un[0].id,t:`Pays ${un[0].id}, ${ivWho(un[0])}`}:{k:'in',t:'Money in'}}
+ const oc=expOcc(dAdd(l.d,-7),dAdd(l.d,3)).filter(o=>!o.e.bank&&eq(o.amt)&&!used.has('e:'+o.e.id+'@'+o.d)).sort((p,q)=>dDays(p.d,l.d)-dDays(q.d,l.d))[0];
+ if(oc)return {k:'exp',ref:'e:'+oc.e.id+'@'+oc.d,t:`${oc.e.d} (${oc.e.cat})`,sure:1};
+ const s=subs().find(s=>s.paid&&eq(s.amt)&&s.paidOn&&dDays(s.paidOn,l.d)<=10&&!used.has('s:'+s.id));
+ if(s)return {k:'sub',ref:'s:'+s.id,t:`Paid ${kName(KN(s.con))}: ${s.svc}`,sure:1};
+ const us=subs().find(s=>!s.paid&&eq(s.amt)&&!used.has('s:'+s.id));
+ if(us)return {k:'subp',ref:'s:'+us.id,t:`Pays ${kName(KN(us.con))}: ${us.svc}`};
+ return {k:'new',cat:l.cat||bkGuess(l.desc),t:'New cost'}}
+function bkTake(l,sg){sg=sg||bkSug(l);
+ if(sg.k==='rec'||sg.k==='in'){const v=state.invoices.find(x=>x.id===(l.inv||sg.inv));if(!v)return false;v.pay=v.pay||[];v.pay.push({date:l.d,amt:l.amt,method:'Bank deposit',bank:l.id});
+  l.ref=v.id+'#'+(v.pay.length-1);l.how='rec';l.t=`Payment on ${v.id}, ${ivWho(v)}`;const j=v.jobId&&job(v.jobId);if(j)log(j,`Payment of ${money2(l.amt)} on ${v.id}, from the bank statement`,1)}
+ else if(sg.k==='new'){const cat=l.cat||sg.cat,e={id:'e'+Date.now().toString(36)+l.id,d:niceD(payee(l.desc)||l.desc)||'Bank cost',cat,amt:Math.abs(l.amt),every:'once',date:l.d,end:null,rc:null,by:state.me,t:Date.now(),bank:l.id};
+  exps().push(e);if(payee(l.desc))bank().rules[payee(l.desc)]=cat;l.ref='n:'+e.id;l.how='new';l.t=`New cost: ${cat}`}
+ else if(sg.k==='subp'){const s=subs().find(x=>'s:'+x.id===sg.ref);if(s){s.paid=true;s.paidOn=l.d}l.ref=sg.ref;l.how='subp';l.t=sg.t.replace(/^Pays /,'Paid ')}
+ else{l.ref=sg.ref;l.how=sg.k;l.t=sg.t}
+ l.st='ok';return true}
+function bkUndo(l){if(l.how==='rec'){const v=state.invoices.find(x=>x.id===String(l.ref).split('#')[0]);if(v)v.pay=(v.pay||[]).filter(p=>p.bank!==l.id)}
+ if(l.how==='new')state.exp=exps().filter(e=>e.bank!==l.id);
+ if(l.how==='subp'){const s=subs().find(x=>'s:'+x.id===l.ref);if(s){s.paid=false;s.paidOn=null}}
+ l.st='new';l.ref=l.how=l.t=null}
+function bkAuto(old){let n=0;bank().lines.slice().sort((a,b)=>a.d<b.d?-1:1).forEach(l=>{if(l.st!=='new'||(old&&l.d>old))return;const sg=bkSug(l);if(sg.sure&&bkTake(l,sg))n++});return n}
+
+/* reading a statement file */
+function csvRead(text){const rows=[];let r=[],c='',q=false;text=String(text||'').replace(/^\uFEFF/,'');
+ for(let i=0;i<text.length;i++){const ch=text[i];
+  if(q){if(ch==='"'){if(text[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch==='"')q=true;else if(ch===','||ch===';'&&!text.includes(',')){r.push(c);c=''}
+  else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;r.push(c);rows.push(r);r=[];c=''}else c+=ch}
+ if(c!==''||r.length){r.push(c);rows.push(r)}return rows.filter(x=>x.some(y=>String(y).trim()))}
+const toISO=s=>{s=String(s||'').trim();let m;if((m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/)))return `${m[1]}-${pad(+m[2])}-${pad(+m[3])}`;
+ if((m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})\b/))){let y=+m[3];if(y<100)y+=2000;if(+m[1]>12)return `${y}-${pad(+m[2])}-${pad(+m[1])}`;return `${y}-${pad(+m[1])}-${pad(+m[2])}`}return null};
+const numOf=s=>{s=String(s??'').trim();if(!s||!/\d/.test(s))return null;const neg=/^\(.*\)$/.test(s)||/^-|^\$-|-$/.test(s.replace(/\s/g,''))||/\bDR\b/i.test(s);const n=parseFloat(s.replace(/[^\d.]/g,''));return isNaN(n)?null:(neg?-n:n)};
+function bkImport(text,acctId){const a=BA(acctId);if(!a)return {err:'Add an account first.'};const rows=csvRead(text);if(!rows.length)return {err:'This file is empty.'};
+ let hi=rows.slice(0,12).findIndex(r=>r.some(c=>/date/i.test(c))&&r.some(c=>/amount|debit|credit|withdraw|deposit/i.test(c))),D=-1,Ds=-1,A=-1,Db=-1,Cr=-1;
+ if(hi>=0){const h=rows[hi].map(c=>String(c).trim()),f=re=>h.findIndex(c=>re.test(c));D=f(/posted|post date/i);if(D<0)D=f(/date/i);Ds=f(/desc|payee|memo|name|details|merchant|narrative|transaction$/i);A=f(/^amount|amount$|^amt$/i);Db=f(/debit|withdraw|money out|paid out/i);Cr=f(/credit|deposit|money in|paid in/i);
+  if(Ds<0)Ds=h.findIndex((c,i)=>i!==D&&i!==A&&i!==Db&&i!==Cr&&!/balance|type|status|check/i.test(c))}
+ else{hi=-1;const r0=rows[0];D=r0.findIndex(c=>toISO(c));Ds=r0.findIndex((c,i)=>i!==D&&numOf(c)==null&&String(c).trim());A=r0.findIndex((c,i)=>i!==D&&numOf(c)!=null)}
+ if(D<0||(A<0&&Db<0&&Cr<0))return {err:"We couldn't find the date and amount in this file. It needs a Date column and an Amount column, or Debit and Credit columns."};
+ const out=rows.slice(hi+1).map(r=>{const d=toISO(r[D]);let amt=A>=0?numOf(r[A]):null;
+  if(amt==null&&(Db>=0||Cr>=0)){const db=Db>=0?numOf(r[Db]):null,cr=Cr>=0?numOf(r[Cr]):null;amt=db==null&&cr==null?null:(cr?Math.abs(cr):0)-(db?Math.abs(db):0)}
+  return d&&amt!=null&&Math.abs(amt)>0.004?{d,amt:r2(amt),desc:String(Ds>=0?r[Ds]:'').trim()||'Bank line'}:null}).filter(Boolean);
+ if(!out.length)return {err:"We couldn't read any lines with a date and an amount in this file."};
+ /* card files often list charges as positive numbers */
+ if(a.kind==='card'&&A>=0&&out.filter(x=>x.amt>0).length/out.length>.6)out.forEach(x=>{x.amt=-x.amt});
+ const key=x=>[x.d,x.amt.toFixed(2),payee(x.desc)].join('|'),have={},seen={};bank().lines.filter(l=>l.acct===a.id).forEach(l=>{const k=key(l);have[k]=(have[k]||0)+1});
+ let dup=0;const add=[],t=Date.now().toString(36);
+ out.forEach((x,i)=>{const k=key(x);seen[k]=(seen[k]||0)+1;if(seen[k]<=(have[k]||0)){dup++;return}add.push({id:'L'+t+i,acct:a.id,d:x.d,desc:x.desc.slice(0,120),amt:x.amt,st:'new'})});
+ bank().lines.push(...add);const auto=bkAuto();return {add:add.length,dup,auto}}
+
+/* sample statements: the last six weeks of the sample shop */
+function initBank(st){if(st.bank)return;const t0=today(),D=n=>iso(new Date(t0.getTime()-n*864e5)),from=D(42),to=D(1),L=[];let n=0;
+ const add=(acct,d,desc,amt)=>{if(d>to)d=to;L.push({id:'L'+(++n),acct,d,desc,amt:r2(amt),st:'new'})};
+ st.bank={accts:[{id:'ba1',n:'Business checking',kind:'bank',last4:'4821',open:{amt:0}},{id:'ba2',n:'Business card',kind:'card',last4:'0937',open:{amt:-1842.18}}],lines:L,rules:{}};
+ st.invoices.forEach(v=>(v.pay||[]).forEach(p=>{if(!p.date||p.date<from||p.date>to||/cash/i.test(p.method||''))return;const m=p.method||'';
+  add('ba1',/card/i.test(m)?dAdd(p.date,1):p.date,/check/i.test(m)?'MOBILE CHECK DEPOSIT':/card/i.test(m)?'CARD SETTLEMENT DEPOSIT':'ACH CREDIT '+String(ivWho(v)).toUpperCase().slice(0,22),+p.amt||0)}));
+ const EX={Rent:['ba1','ACH DEBIT RIVERSIDE PROPERTIES'],Utilities:['ba1','CITY UTILITIES AUTOPAY'],Insurance:['ba1','SHIELD MUTUAL INS PREMIUM'],Software:['ba2','DESIGNSUITE SUBSCRIPTION'],'Vehicles and fuel':['ba1','AUTO LOAN PMT FIRST STATE'],Marketing:['ba2','EXPO BOOTH RENTAL'],Supplies:['ba2','SIGN SUPPLY WAREHOUSE'],Equipment:['ba2','GRAPHIC EQUIPMENT PARTS'],'Fees and services':['ba1','CPA SERVICES']};
+ expOcc(from,to).forEach(o=>{const [ac,ds]=EX[o.e.cat]||['ba1',String(o.e.d).toUpperCase()];add(ac,dAdd(o.d,1),ds,-o.amt)});
+ (st.subs||[]).forEach(s=>{if(s.paid&&s.paidOn&&s.paidOn>=from&&s.paidOn<=to)add('ba1',dAdd(s.paidOn,1),'ZELLE TO '+kName(KN(s.con)).toUpperCase(),-(+s.amt||0))});
+ add('ba1',D(20),'MONTHLY SERVICE FEE',-15);add('ba1',D(15),'ONLINE TRANSFER TO CARD 0937',-1500);add('ba2',D(14),'PAYMENT THANK YOU',1500);
+ add('ba1',D(8),'TRANSFER FROM SAVINGS',3000);add('ba2',D(12),'SIGN SUPPLY WAREHOUSE #114',-412.80);add('ba2',D(9),'HARDWARE DEPOT 0457',-54.17);
+ add('ba2',D(6),'QUICKFUEL #2231',-68.40);add('ba2',D(4),'SOCIAL ADS BOOST',-150);add('ba2',D(3),'LUNCH SPOT CAFE',-38.25);
+ const un=st.invoices.filter(v=>v.sent&&balOf(v)>100).sort((a,b)=>balOf(a)-balOf(b))[0];if(un)add('ba1',D(2),'MOBILE CHECK DEPOSIT',r2(balOf(un)));
+ L.sort((a,b)=>a.d<b.d?-1:1);
+ {const sum=L.filter(l=>l.acct==='ba1').reduce((t,l)=>t+l.amt,0),want=+st.settings.cash||18500;st.bank.accts[0].open.amt=r2(want-sum>=2000?want-sum:6400+(-sum%1000+1000)%1000)}
+ bkAuto(D(5));
+ if(!st.settings.bsx)st.settings.bsx=[{id:'x1',k:'a',n:'Van and trailer',amt:26000},{id:'x2',k:'a',n:'Printers, plotter and laminator',amt:18500},{id:'x3',k:'l',n:'Van loan',amt:14200},{id:'x4',k:'l',n:'Equipment loan',amt:6800}]}
+
+function finBank(){const B=bank(),f=ui.bf||'new',ac=ui.bacct&&BA(ui.bacct)?ui.bacct:'all',ls=B.lines.filter(l=>ac==='all'||l.acct===ac),bd=(a,b)=>a.d<b.d?1:a.d>b.d?-1:0;
+ const todo=ls.filter(l=>l.st==='new').sort(bd),done=ls.filter(l=>l.st!=='new').sort(bd),sg=new Map(todo.map(l=>[l.id,bkSug(l)])),sure=todo.filter(l=>sg.get(l.id).sure).length;
+ const allTodo=B.lines.filter(l=>l.st==='new').length,bc=B.accts.filter(a=>a.kind==='bank'),cc=B.accts.filter(a=>a.kind==='card');
+ const amt=l=>`<b class="bka ${l.amt>0?'cin':'cout'}">${l.amt>0?'+':'−'}${money2(Math.abs(l.amt))}</b>`;
+ const when=l=>`<span class="bkd">${esc(parse(l.d).toLocaleDateString(undefined,{month:'short',day:'numeric'}))}<small>${esc(BA(l.acct)?(BA(l.acct).kind==='card'?'Card':'Bank'):'')}</small></span>`;
+ const unpaid=state.invoices.filter(v=>v.sent&&balOf(v)>0.005).sort((a,b)=>a.issued<b.issued?1:-1);
+ const row=l=>{const s=sg.get(l.id),id=esc(l.id);let what,go;
+  if(s.sure){what=`<span class="chip up">Found it</span> ${esc(s.t)}`;go=`<button class="btn sm" data-act="bkok" data-v="${id}">Match</button>`}
+  else if(s.k==='subp'){what=`<span class="chip n">Looks like</span> ${esc(s.t)}`;go=`<button class="btn sm" data-act="bkok" data-v="${id}">Mark paid</button>`}
+  else if(s.k==='rec'||s.k==='in'){const pick=l.inv||s.inv||'';what=`<label class="bksel"><span>Pays</span><select id="bnki-${id}" aria-label="Which invoice it pays"><option value="">Pick the invoice…</option>${unpaid.map(v=>`<option value="${esc(v.id)}"${v.id===pick?' selected':''}>${esc(v.id)} · ${esc(ivWho(v))} · ${money2(balOf(v))} due</option>`).join('')}</select></label>`;go=`<button class="btn sm" data-act="bkok" data-v="${id}"${pick?'':' disabled'}>Record payment</button>`}
+  else{what=`<label class="bksel"><span>Cost</span><select id="bnkc-${id}" aria-label="Kind of cost">${ECAT.map(c=>`<option${c===s.cat?' selected':''}>${c}</option>`).join('')}</select></label>`;go=`<button class="btn sm" data-act="bkok" data-v="${id}">Add cost</button>`}
+  return `<div class="bkl">${when(l)}<span class="bkn"><b>${esc(l.desc)}</b><span class="bks">${what}</span></span>${amt(l)}<span class="bkb">${go}<button class="pill sm" data-act="bkskip" data-v="${id}" title="${l.amt>0?'Money in that is not a sale, like a loan or money you put in':'Personal, or not a shop cost'}">${l.amt>0?'Not a sale':'Skip'}</button></span></div>`};
+ const drow=l=>`<div class="bkl dn">${when(l)}<span class="bkn"><b>${esc(l.desc)}</b><span class="bks"><span class="chip ${l.st==='skip'?'':'up'}">${l.st==='skip'?'Skipped':'Matched'}</span> ${esc(l.st==='skip'?(l.amt>0?'Not a sale':'Not a shop cost'):l.t||'')}</span></span>${amt(l)}<span class="bkb"><button class="pill sm" data-act="bkundo" data-v="${esc(l.id)}">Undo</button></span></div>`;
+ const kp=B.accts.slice(0,3).map(a=>{const b=baBal(a);return a.kind==='card'?kpi(baName(a),money2(Math.max(0,-b)),'you owe','o'):kpi(baName(a),money2(b),'balance',b<0?'dn':'n')}).join('')+kpi('To check',allTodo,allTodo?'lines':'all caught up',allTodo?'o':'up');
+ const shown=ui.ball?done:done.slice(0,30);
+ return `<div class="kpis">${kp}</div>
+ <div class="dash2 bkwrap"><section class="cardx bkmain"><div class="ch"><div class="stabs" role="tablist" aria-label="Bank lines"><button class="pill${f==='new'?' on':''}" role="tab" aria-selected="${f==='new'}" data-act="bkf" data-v="new">To check (${todo.length})</button><button class="pill${f==='done'?' on':''}" role="tab" aria-selected="${f==='done'}" data-act="bkf" data-v="done">Done (${done.length})</button></div>
+  ${B.accts.length>1?`<label class="fyear"><span>Account</span><select id="bnk-view" aria-label="Show account"><option value="all">All accounts</option>${B.accts.map(a=>`<option value="${esc(a.id)}"${a.id===ac?' selected':''}>${esc(baName(a))}</option>`).join('')}</select></label>`:''}</div>
+  ${f==='new'?`${sure>1?`<div class="bksure"><span><b>${sure} lines match by themselves.</b> Each one has the same amount and a close date as a payment or cost already in Shop Command.</span><button class="btn" data-act="bkall">Match all ${sure}</button></div>`:''}
+   <div class="bklist">${todo.map(row).join('')||`<p class="empty">${B.lines.length?'All caught up. Every bank line is matched or skipped.':'No bank lines yet. Bring in a statement to start.'}</p>`}</div>`
+  :`<div class="bklist">${shown.map(drow).join('')||'<p class="empty">Nothing matched yet.</p>'}</div>${done.length>30?`<button class="linkb" data-act="ball">${ui.ball?'Show fewer':`Show all ${done.length}`}</button>`:''}`}
+ </section>
+ <div class="bkside"><section class="cardx"><h2 class="sec">Bring in a statement <span>a CSV file</span></h2>
+  ${B.accts.length?`<label class="f">Which account<select id="bnk-acct">${B.accts.map(a=>`<option value="${esc(a.id)}"${a.id===(ui.bimp||B.accts[0].id)?' selected':''}>${esc(baName(a))}</option>`).join('')}</select></label>
+  <label class="f">Statement file<span class="filep"><input type="file" id="bnk-file" accept=".csv,text/csv,text/plain"></span></label>
+  ${ui.bmsg?`<p class="bkmsg${ui.bmsg.err?' err':''}" role="status">${esc(ui.bmsg.err||`Added ${ui.bmsg.add} line${ui.bmsg.add===1?'':'s'}${ui.bmsg.dup?`, skipped ${ui.bmsg.dup} already here`:''}. ${ui.bmsg.auto} matched by themselves.`)}</p>`:''}
+  <p class="note-s">On your bank's website, open the account, then Download or Export, and pick CSV. Lines you already have are skipped, so bring in the same month twice if you like.</p>`:'<p class="note-s">Add your bank account and any business card first.</p>'}</section>
+ <section class="cardx"><h2 class="sec">Your accounts <span>${B.accts.length}</span></h2>
+  ${B.accts.map(a=>`<div class="bkacc"><span><b>${esc(baName(a))}</b><small>${a.kind==='card'?`Card · you owe ${money2(Math.max(0,-baBal(a)))}`:`Bank · ${money2(baBal(a))}`}</small></span><label class="bkop">Balance before the first line $<input id="bnkb-${esc(a.id)}" type="number" step="0.01" value="${a.kind==='card'?r2(-(+(a.open&&a.open.amt)||0)):r2(+(a.open&&a.open.amt)||0)}" aria-label="Starting balance for ${esc(baName(a))}"></label>${B.lines.some(l=>l.acct===a.id)?'':`<button class="x sm" data-act="bkdel" data-v="${esc(a.id)}" aria-label="Remove ${esc(baName(a))}">×</button>`}</div>`).join('')}
+  <form id="bnkacct" class="bkadd"><input id="bnka-n" placeholder="Business checking" aria-label="Account name" required><select id="bnka-k" aria-label="Kind"><option value="bank">Bank</option><option value="card">Credit card</option></select><input id="bnka-4" placeholder="Last 4" maxlength="4" inputmode="numeric" aria-label="Last 4 digits"><button class="pill">Add account</button></form>
+  <p class="note-s">For a card, the starting balance is what you owed. Shop Command never connects to your bank or moves money.</p></section></div></div>`}
+
+/* Profit and Loss and Balance Sheet */
+const bsx=()=>S().bsx||(S().bsx=[]);
+const PLP=[['y','Whole year'],['q1','Jan to Mar'],['q2','Apr to Jun'],['q3','Jul to Sep'],['q4','Oct to Dec'],...MN.map((m,i)=>['m'+(i+1),m])];
+function plRange(y,p){const L=d=>new Date(y,d+1,0).getDate();if(p[0]==='q'){const q=+p[1]-1;return [`${y}-${pad(q*3+1)}-01`,`${y}-${pad(q*3+3)}-${L(q*3+2)}`]}
+ if(p[0]==='m'){const m=+p.slice(1);return [`${y}-${pad(m)}-01`,`${y}-${pad(m)}-${L(m-1)}`]}return [`${y}-01-01`,`${y}-12-31`]}
+function plData(from,to,basis){const tyOf=v=>v.type||(v.jobId&&job(v.jobId)||{}).type||'other',tN={...typeP,other:'Other sales'},inc={};let mat=0,lab=0,con=0,oth=0;
+ state.invoices.filter(v=>v.sent&&v.issued>=from&&v.issued<=to).forEach(v=>{const c=invCost(v);mat+=c.mat;lab+=c.lab;con+=c.con;oth+=c.oth;if(basis!=='cash'){const k=tN[tyOf(v)]||'Other sales';inc[k]=(inc[k]||0)+netOf(v)}});
+ if(basis==='cash')state.invoices.forEach(v=>{const T=calc(v),r=T.total>0?T.tax/T.total:0,k=tN[tyOf(v)]||'Other sales';(v.pay||[]).forEach(p=>{if(p.date>=from&&p.date<=to)inc[k]=(inc[k]||0)+(+p.amt||0)*(1-r)})});
+ const run={},end=[to,iso(today())].sort()[0];if(end>=from)expOcc(from,end).forEach(o=>{run[o.e.cat]=(run[o.e.cat]||0)+o.amt});
+ const I=inc,ti=Object.values(I).reduce((a,x)=>a+x,0),C2={'Materials':mat,'Contractors':con,'Shop labor':lab,'Other job costs':oth},tc=mat+con+lab+oth,O=run,tr=Object.values(O).reduce((a,x)=>a+x,0);
+ return {I,ti,C:C2,tc,gp:ti-tc,O,tr,np:ti-tc-tr}}
+function taxOwed(d){const dd=parse(d),start=iso(dd.getDate()<=20?new Date(dd.getFullYear(),dd.getMonth()-1,1):new Date(dd.getFullYear(),dd.getMonth(),1));let t=0;
+ state.invoices.forEach(v=>{const T=calc(v),r=T.total>0?T.tax/T.total:0;(v.pay||[]).forEach(p=>{if(p.date&&p.date>=start&&p.date<=d)t+=(+p.amt||0)*r})});return {t,start}}
+function bsData(d){const A=[],Lb=[],acc=bank().accts;
+ acc.filter(a=>a.kind==='bank').forEach(a=>A.push([baName(a),baBal(a,d)]));if(!acc.some(a=>a.kind==='bank'))A.push(['Cash in the bank',+S().cash||0]);
+ A.push(['Owed to you by customers',state.invoices.filter(v=>v.sent&&v.issued<=d).reduce((t,v)=>t+Math.max(0,calc(v).total-(v.pay||[]).filter(p=>!p.date||p.date<=d).reduce((a,p)=>a+(+p.amt||0),0)),0)]);
+ A.push(['Materials in stock',state.stock.reduce((t,s)=>t+(+s.qty||0)*(+s.cost||0),0)]);
+ bsx().filter(x=>x.k==='a').forEach(x=>A.push([x.n||'Something you own',+x.amt||0]));
+ acc.filter(a=>a.kind==='card').forEach(a=>Lb.push([baName(a),Math.max(0,-baBal(a,d))]));
+ const tx=taxOwed(d);Lb.push(['Sales tax to pay',tx.t]);
+ Lb.push(['Contractors not paid yet',subs().filter(s=>!s.paid&&(s.date||'')<=d).reduce((t,s)=>t+(+s.amt||0),0)]);
+ bsx().filter(x=>x.k==='l').forEach(x=>Lb.push([x.n||'Loan',+x.amt||0]));
+ const ta=A.reduce((t,x)=>t+x[1],0),tl=Lb.reduce((t,x)=>t+x[1],0),ytd=plData(d.slice(0,4)+'-01-01',d,'acc').np;
+ return {A,Lb,ta,tl,eq:ta-tl,ytd,tx}}
+const rpM=x=>x==null?'':x<0?'−'+money2(-x):money2(x);
+function rpData(k,y){
+ if(k==='bs'){const d=ui.bsd||iso(today()),B=bsData(d);
+  return {k,title:'Balance sheet',sub:'as of '+fmtDY(d),cols:['Amount'],kp:[['The shop has',B.ta,'assets','n'],['The shop owes',B.tl,'liabilities','o'],["Owner's equity",B.eq,'has minus owes',B.eq>=0?'up':'dn']],
+   rows:[{t:'h',n:'What the shop has (assets)'},...B.A.map(([n,v])=>({t:'r',n,v:[v]})),{t:'tot',n:'Total assets',v:[B.ta]},
+    {t:'h',n:'What the shop owes (liabilities)'},...B.Lb.map(([n,v])=>({t:'r',n,v:[v]})),{t:'tot',n:'Total liabilities',v:[B.tl]},
+    {t:'h',n:"Owner's equity"},{t:'r',n:'Profit this year so far',v:[B.ytd]},{t:'r',n:'Earlier profits, and money put in or taken out',v:[B.eq-B.ytd]},{t:'tot',n:"Total owner's equity",v:[B.eq]},
+    {t:'grand',n:"Liabilities and owner's equity",v:[B.tl+B.eq]}],
+   note:`Bank and card balances come from the Bank tab. Owed to you counts invoices sent by then, less payments. Materials are today's count at your cost. Sales tax to pay is what customers paid since ${fmtDY(B.tx.start)}, assuming you file by the 20th of each month.`}}
+ const p=ui.plp||'y',basis=ui.plb||'acc',[f,t]=plRange(+y,p),[f2,t2]=plRange(+y-1,p),A=plData(f,t,basis),Bp=plData(f2,t2,basis),pn=(PLP.find(x=>x[0]===p)||PLP[0])[1];
+ const keys=(a,b,order)=>[...new Set([...(order||[]),...Object.keys(a),...Object.keys(b)])].filter(n=>(a[n]||0)>0.004||(b[n]||0)>0.004);
+ const R=(a,b,order)=>keys(a,b,order).map(n=>({t:'r',n,v:[a[n]||0,b[n]||0]}));
+ return {k,title:'Profit and loss',sub:`${pn==='Whole year'?'':pn+' '}${y}${basis==='cash'?', cash basis':''}`,cols:[p==='y'?String(y):`${pn} ${y}`,p==='y'?String(+y-1):`${pn} ${+y-1}`],
+  kp:[['Income',A.ti,'before sales tax','n'],['Cost of jobs',A.tc,pct(A.tc,A.ti)+' of income','o'],['Gross profit',A.gp,pct(A.gp,A.ti)+' margin',A.gp>=0?'up':'dn'],['Net profit',A.np,pct(A.np,A.ti)+' of income',A.np>=0?'up':'dn']],
+  rows:[{t:'h',n:'Income'},...R(A.I,Bp.I),{t:'tot',n:'Total income',v:[A.ti,Bp.ti]},
+   {t:'h',n:'Cost of jobs'},...R(A.C,Bp.C,['Materials','Contractors','Shop labor','Other job costs']),{t:'tot',n:'Total cost of jobs',v:[A.tc,Bp.tc]},
+   {t:'grand',n:'Gross profit',v:[A.gp,Bp.gp]},
+   {t:'h',n:'Running costs'},...R(A.O,Bp.O,ECAT),{t:'tot',n:'Total running costs',v:[A.tr,Bp.tr]},
+   {t:'grand',n:'Net profit',v:[A.np,Bp.np]}],
+  note:`${basis==='cash'?'Income is the money customers paid in this period, less sales tax.':'Income is what you invoiced in this period, before sales tax.'} Cost of jobs follows those invoices: real material and contractor costs where you have them, estimates where you don't. Running costs come from Expenses and mileage. Mileage is not in here: your accountant uses it in place of vehicle costs.`}}
+const rpTable=(R,cls)=>`<table class="${cls} rpt"><thead><tr><th></th>${R.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${R.rows.map(r=>r.t==='h'?`<tr class="rh"><td colspan="${R.cols.length+1}">${esc(r.n)}</td></tr>`:`<tr class="${r.t}"><td>${esc(r.n)}</td>${r.v.map(x=>`<td>${rpM(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const rpCSV=R=>toCSV([[`${S().shop||'Shop'} ${R.title.toLowerCase()} ${R.sub}`],[],['',...R.cols],...R.rows.map(r=>r.t==='h'?[r.n]:[r.n,...r.v.map(x=>(+x).toFixed(2))])]);
+function finRep(y){const k=ui.rp||'pl',R=rpData(k,y);
+ return `<div class="rpbar"><div class="stabs" role="tablist" aria-label="Report"><button class="pill${k==='pl'?' on':''}" role="tab" aria-selected="${k==='pl'}" data-act="rpk" data-v="pl">Profit and loss</button><button class="pill${k==='bs'?' on':''}" role="tab" aria-selected="${k==='bs'}" data-act="rpk" data-v="bs">Balance sheet</button></div>
+  <div class="rpopt">${k==='pl'?`<label class="fyear"><span>Year</span><select id="fin-y" aria-label="Year">${[...new Set([String(today().getFullYear()),y,...state.invoices.filter(v=>v.sent).map(v=>yrOf(v.issued))])].filter(Boolean).sort().reverse().map(x=>`<option${x===y?' selected':''}>${x}</option>`).join('')}</select></label><label class="fyear"><span>Period</span><select id="rp-per">${PLP.map(([v,n])=>`<option value="${v}"${v===(ui.plp||'y')?' selected':''}>${n}</option>`).join('')}</select></label><label class="fyear"><span>Count income</span><select id="rp-basis"><option value="acc"${ui.plb!=='cash'?' selected':''}>When invoiced</option><option value="cash"${ui.plb==='cash'?' selected':''}>When paid</option></select></label>`
+  :`<label class="fyear"><span>As of</span><input type="date" id="rp-bsd" value="${esc(ui.bsd||iso(today()))}"></label>`}</div></div>
+ <div class="kpis${R.kp.length===3?' k3':''}">${R.kp.map(([t,v,c,cl])=>kpi(t,rpM(v).replace(/\.\d\d$/,''),c,cl)).join('')}</div>
+ <div class="dash2 rpwrap"><section class="cardx"><div class="ch"><h2 class="sec">${R.title} <span>${esc(R.sub)}</span></h2><div class="fconb"><button class="pill" data-act="rppr">Print or save as PDF</button><button class="pill" data-act="rpdl">Download for Excel</button></div></div>
+  <div class="scroll">${rpTable(R,'ftab')}</div><p class="note-s">${esc(R.note)}</p></section>
+ ${k==='bs'?`<section class="cardx"><h2 class="sec">Things you own and owe</h2>
+  <p class="note-s" style="margin-top:0">Vehicles, machines and loans. Put what they're worth today, and each loan's balance from its last statement.</p>
+  ${['a','l'].map(kk=>`<h3 class="bsxh">${kk==='a'?'You own':'You owe'}</h3>${bsx().filter(x=>x.k===kk).map(x=>`<div class="bsx"><input id="bsx-n-${esc(x.id)}" value="${esc(x.n)}" aria-label="Name" placeholder="${kk==='a'?'Van':'Van loan'}"><input id="bsx-a-${esc(x.id)}" class="bsxa" type="number" step="100" min="0" value="${esc(x.amt)}" aria-label="Amount in dollars for ${esc(x.n||'this line')}"><button class="x sm" data-act="bsxdel" data-v="${esc(x.id)}" aria-label="Remove ${esc(x.n)}">×</button></div>`).join('')}<button class="linkb" data-act="bsxadd" data-v="${kk}">${kk==='a'?'+ Add something you own':'+ Add a loan'}</button>`).join('')}</section>`
+ :`<section class="cardx"><h2 class="sec">What's left of each dollar <span>${esc(R.sub)}</span></h2>${(()=>{const A=R.rows,g=n=>((A.find(r=>r.n===n)||{}).v||[0])[0],ti=g('Total income')||0;return ti>0?fHb([['Cost of jobs',g('Total cost of jobs')],['Running costs',g('Total running costs')],['Net profit',Math.max(0,g('Net profit'))]],v=>pct(v,ti)):'<p class="empty">No income in this period yet.</p>'})()}
+  <p class="note-s">Send both reports to your accountant at year end with the summary on the Taxes tab.</p></section>`}</div>`}
+function rpSheet(k){const R=rpData(k,finY());
+ return `<div class="acts noprint"><button class="btn" data-act="print">Print or save as PDF</button><button class="pill" data-act="close">Close</button></div>
+ <div class="paper">${shopHead(R.title,R.sub)}${rpTable(R,'ptab')}<p class="note-s">${esc(R.note)}</p></div>`}
+
+function bankAct(a,v,el){if(!/^(bk|rp|bsx|ball)/.test(a))return;if(!can('money'))return false;const l=bank().lines.find(x=>x.id===v);switch(a){
+ case 'bkf':ui.bf=v;return true;
+ case 'ball':ui.ball=!ui.ball;return true;
+ case 'bkok':{if(!l)return false;const sg=bkSug(l);if((sg.k==='rec'||sg.k==='in')&&!(l.inv||sg.inv)){ui.toast='Pick the invoice this pays first.';return true}if(bkTake(l,sg)){ui.toast=`Done: ${l.t}.`;save()}return true}
+ case 'bkskip':{if(!l)return false;l.st='skip';l.ref=l.how=null;l.t=null;save();return true}
+ case 'bkundo':{if(!l)return false;bkUndo(l);save();return true}
+ case 'bkall':{const n=bkAuto();ui.toast=`Matched ${n} line${n===1?'':'s'}.`;save();return true}
+ case 'bkdel':{if(bank().lines.some(x=>x.acct===v))return false;bank().accts=bank().accts.filter(x=>x.id!==v);save();return true}
+ case 'rpk':ui.rp=v;return true;
+ case 'rppr':ui.sheet=['r',ui.rp||'pl'];return true;
+ case 'rpdl':{const R=rpData(ui.rp||'pl',finY()),name=`${R.k==='bs'?'balance-sheet':'profit-and-loss'}-${R.sub.replace(/[^\w]+/g,'-').toLowerCase()}.csv`;bkSave(name,rpCSV(R)).then(r=>{ui.toast=r==='saved'?'Saved '+name+'.':bkErrT(r);render()});return false}
+ case 'bsxadd':bsx().push({id:'x'+Date.now().toString(36),k:v,n:'',amt:0});save();setTimeout(()=>{const e=document.querySelectorAll('.bsx input[id^="bsx-n-"]');const t=[...e].pop();if(t)t.focus()},40);return true;
+ case 'bsxdel':S().bsx=bsx().filter(x=>x.id!==v);save();return true;
+ }}
+function bankInput(t){const id=t.id||'';if(!/^(bnk|rp-|bsx-)/.test(id))return false;if(!can('money'))return true;
+ let m;
+ if((m=id.match(/^bnkc-(.+)$/))){const l=bank().lines.find(x=>x.id===m[1]);if(l){l.cat=t.value;save()}return true}
+ if((m=id.match(/^bnki-(.+)$/))){const l=bank().lines.find(x=>x.id===m[1]);if(l){l.inv=t.value;save();render()}return true}
+ if((m=id.match(/^bnkb-(.+)$/))){const a=BA(m[1]);if(a){const n=+t.value||0;a.open={amt:a.kind==='card'?-n:n};save();if(t.dataset.r!=='1'){t.dataset.r='1';setTimeout(()=>keepFocus(t,render),500)}}return true}
+ if(id==='bnk-view'){ui.bacct=t.value;render();return true}
+ if(id==='bnk-acct'){ui.bimp=t.value;return true}
+ if(id==='rp-per'){ui.plp=t.value;render();return true}
+ if(id==='rp-basis'){ui.plb=t.value;render();return true}
+ if(id==='rp-bsd'){if(toISO(t.value)){ui.bsd=t.value;render()}return true}
+ if((m=id.match(/^bsx-([na])-(.+)$/))){const x=bsx().find(z=>z.id===m[2]);if(x){if(m[1]==='n')x.n=t.value;else{x.amt=Math.max(0,+t.value||0);if(t.dataset.r!=='1'){t.dataset.r='1';setTimeout(()=>keepFocus(t,render),500)}}save()}return true}
+ return true}
+function bankFile(t){const id=t.id||'';if(id!=='bnk-file')return /^(bnk|rp-|bsx-)/.test(id);const f=t.files&&t.files[0];if(!f||!can('money'))return true;
+ if(f.size>5e6){ui.bmsg={err:'That file is too big for a statement. Pick a CSV file from your bank.'};render();return true}
+ const ac=($('#bnk-acct')||{}).value||ui.bimp||(bank().accts[0]||{}).id;
+ f.text().then(tx=>{const r=bkImport(tx,ac);ui.bmsg=r;if(!r.err){ui.bf='new';save()}render()},()=>{ui.bmsg={err:"We couldn't open that file."};render()});return true}
+function bankSubmit(t){if(t.id!=='bnkacct')return false;if(!can('money'))return true;const n=$('#bnka-n').value.trim();if(!n)return true;
+ const a={id:'ba'+Date.now().toString(36),n,kind:$('#bnka-k').value==='card'?'card':'bank',last4:$('#bnka-4').value.replace(/\D/g,'').slice(-4),open:{amt:0}};bank().accts.push(a);ui.bimp=a.id;save();render();return true}
 
 /* settings */
 function vSettings(){
@@ -4065,7 +4306,7 @@ function mbBackup(){const text=JSON.stringify({format:'shopcommand-backup',versi
 function mbRestoreRead(text,name){let o;try{o=JSON.parse(text)}catch(e){return {err:'This file is not a Shop Command backup.'}}
  if(!o||o.format!=='shopcommand-backup'||!o.state||o.state.v!==2||!Array.isArray(o.state.jobs))return {err:'This file is not a Shop Command backup.'};
  return {name,at:o.at,shop:o.shop,data:o.state,jobs:o.state.jobs.length,inv:(o.state.invoices||[]).length,cust:(o.state.customers||[]).length}}
-function mbReplace(st){state=st;if(!state.people)state.people=seedPeople.map(p=>({...p}));initTeam(state);initReq(state);initGrant(state);initPortal2(state);initStore(state);initFin(state);initFin2(state);initMB(state);applyCust();people=state.people;
+function mbReplace(st){state=st;if(!state.people)state.people=seedPeople.map(p=>({...p}));initTeam(state);initReq(state);initGrant(state);initPortal2(state);initStore(state);initFin(state);initFin2(state);initBank(state);initMB(state);applyCust();people=state.people;
  if(!people.some(p=>p.id===state.me&&p.active))state.me=(people.find(p=>p.acct==='owner')||people[0]).id;ui.open=ui.doc=ui.cust=null;save()}
 
 /* alerts on Home and the bell */
@@ -4228,7 +4469,7 @@ const newTok=()=>Math.random().toString(36).slice(2,8)+Math.random().toString(36
 const portalUrl=c=>location.href.split('#')[0]+'#portal/'+c.tok;
 const custOf=j=>C(j.cid);
 const cStage=st=>({intake:0,design:0,proof:1,ready:2,print:2,finish:2,install:3,done:4}[st]??0);
-const cStageN=j=>({intake:'Getting started',design:'In design',proof:'Waiting on your proof approval',ready:'Approved, in the print queue',print:'Printing',finish:'Laminating and cutting',install:'Install day',done:'Complete'}[j.stage]||sN(j.stage));
+const cStageN=j=>({intake:'Getting started',design:'In design',proof:'Waiting on your proof approval',ready:'Approved, in the print queue',print:'In production',finish:'In production',install:'Install day',done:'Complete'}[j.stage]||sN(j.stage));
 function cAct(cid,text,kind,ref){state.cact.unshift({cid,text,kind,ref,t:Date.now()})}
 function proofArt(j,p){
  const c=custOf(j),nm=(c?c.name:j.cust).replace(/\s*\(.*\)/,''),a=j.accent||'#0749a6';
@@ -4853,7 +5094,7 @@ const hhmm=h=>{let t=new Date(),left=h*60;const open=HOURS.open,close=HOURS.clos
  while(left>0){const room=close-mins(t);if(left<=room){t=new Date(t.getTime()+left*6e4);left=0}else{left-=room;adv()}}
  const d=Math.round((new Date(t).setHours(0,0,0,0)-today())/864e5);return (d===0?'':d===1?'tomorrow ':t.toLocaleDateString(undefined,{weekday:'short'})+' ')+t.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})};
 const hrsTxt=h=>h<1?Math.round(h*60)+' min':(Math.round(h*2)/2).toString().replace('.5','½')+' h';
-function machInfo(x){const q=state.jobs.filter(j=>j.stage===x.st&&j.station===x.id).sort(byDue),run=q.find(j=>j.run),ms=state.mach[x.id]||{};
+function machInfo(x){const q=state.jobs.filter(j=>j.stage==='print'&&j.station===x.id).sort(byDue),run=q.find(j=>j.run),ms=state.mach[x.id]||{};
  const left=run?Math.max(.25,estH(run,x)-(Date.now()-run.run)/36e5):0,rest=q.filter(j=>j!==run).reduce((a,j)=>a+estH(j,x),0);
  return {q,run,left,rest,total:left+rest,down:!!ms.down,note:ms.note||''}}
 function machBoard(){
@@ -5086,12 +5327,14 @@ const goalSet=()=>`<h2 class="sec" style="margin-top:24px">Monthly goals <span>s
 /* ---------- shared: drawer sheets, alerts, events ---------- */
 function sheetPanel(){const [k,id]=ui.sheet;
  if(k==='u')return updSheet();
+ if(k==='r')return can('money')?rpSheet(id):'';
  if(k==='g'){const g=state.gallery.find(x=>x.id===id);return g?galSheet(g):''}
  if(k==='ci'){const j=vis().find(x=>x.id===+id);return j&&j.checkin&&j.checkin.done?ciSheet(j):''}
  return ''}
 function featAlerts(a){
  teamAlerts(a);
  mbAlerts(a);
+ if(can('money')){const n=state.bank?bank().lines.filter(l=>l.st==='new').length:0;if(n)a.push(['#reports/bank','o',`${n} bank line${n>1?'s':''} to check`,'Match them to invoices and costs',ICO.pct])}
  if(can('sales')){const nl=state.leads.filter(l=>l.st==='new');if(nl.length)a.push(['#leads','up',`${nl.length} new lead${nl.length>1?'s':''}`,nl.slice(0,2).map(l=>l.company||l.name).join(', '),ICO.inbox]);
   const fu=fuItems().filter(x=>!(state.fu[x.key]&&Date.now()-state.fu[x.key].t<RULES.snooze*864e5)).length+careDue().length+(state.auto?aoList().length:0);if(fu)a.push(['#follow','o',`${fu} follow-up${fu>1?'s':''} to send`,'Quotes, proofs, invoices and wrap care',ICO.bell])}
  if(can('edit')){const p=state.off.filter(o=>o.st==='pending');if(p.length){const cl=p.filter(o=>offClash(o).length).length;a.push(['#time','o',`${p.length} time-off request${p.length>1?'s':''}`,cl?`${cl} clash${cl>1?'':'es'} with an install`:p.map(o=>fN(P(o.who).name)).join(', '),ICO.cal])}}
@@ -5105,6 +5348,7 @@ function featAct(a,v,el){
  {const r=mbAct(a,v,el);if(r!==undefined)return r}
  {const r=finAct(a,v,el);if(r!==undefined)return r}
  {const r=fin2Act(a,v,el);if(r!==undefined)return r}
+ {const r=bankAct(a,v,el);if(r!==undefined)return r}
  {const r=aoAct(a,v,el);if(r!==undefined)return r}
  {const r=wAct(a,v,el);if(r!==undefined)return r}
  {const r=etAct(a,v,el);if(r!==undefined)return r}
@@ -5177,7 +5421,7 @@ function featAct(a,v,el){
 }
 const featChange=t=>{
  if(mbChange(t))return true;
- if(t.dataset&&(t.dataset.bks!=null||t.dataset.bkm)||/^bk-/.test(t.id||''))return true;
+ if(bankFile(t))return true;
  if(t.id&&/^(pt|tq|po|pte|ptt|pto|wo|pm|cm|et|ml|so|sc|ao|au|bn)-/.test(t.id)&&t.id!=='wo-files')return true;
  if(t.id==='ausum')return true;
  if(t.name==='sc-how'||t.dataset&&(t.dataset.so||t.dataset.sot||t.dataset.sod))return true;
@@ -5202,6 +5446,7 @@ const featInput=t=>{
  if(aoInput(t))return true;
  if(finInput(t))return true;
  if(fin2Input(t))return true;
+ if(bankInput(t))return true;
  if(stInput(t))return true;
  if(etInput(t))return true;
  if(ptInput(t))return true;
@@ -5233,6 +5478,7 @@ const featSubmit=t=>{
  if(mbSubmit(t))return true;
  if(finSubmit(t))return true;
  if(fin2Submit(t))return true;
+ if(bankSubmit(t))return true;
  if(t.id==='scform'){stPlace();window.scrollTo(0,0);return true}
  if(cpSubmit(t))return true;
  if(teSubmit(t))return true;
@@ -5543,7 +5789,9 @@ function custDef(){const b=custBase(),col={wrap:'#0749a6',sign:'#c27400',graphic
   hours:{open:'07:00',close:'17:00',days:[1,2,3,4,5]},rules:{fuQuote:3,fuProof:2,snooze:3,warr:5},
   look:{color:'#0749a6',accent:'#ffa61a',logo:''},
   perms:{manager:[...b.perms.manager],employee:[...b.perms.employee]}}}
-function cz(){const s=state.settings;if(s.cust&&s.cust.perms&&!s.cust.pv2){['contractors','hours','clockedit','timeoff','grant'].forEach(k=>{if(!s.cust.perms.manager.includes(k))s.cust.perms.manager.push(k)});s.cust.pv2=1}if(!s.cust||s.cust._v!==1){const d=custDef(),c=s.cust||{};Object.keys(d).forEach(k=>{if(c[k]==null)c[k]=d[k]});c._v=1;s.cust=c}if(s.cust.veh&&s.cust.veh.length&&s.cust.veh[0].g==null)s.cust.veh=custDef().veh;return s.cust}
+function cz(){const s=state.settings;if(s.cust&&s.cust.stages&&!s.cust.prod1){const c=s.cust;c.stages=c.stages.filter(x=>x.id!=='finish');const pr=c.stages.find(x=>x.id==='print');if(pr&&(!pr.n||/^print$/i.test(pr.n)))pr.n='In production';c.prod1=1}
+ if(state.jobs&&!s.prod1){state.jobs.forEach(j=>{if(j.stage==='finish')j.stage='print'});s.prod1=1}
+ if(s.cust&&s.cust.perms&&!s.cust.pv2){['contractors','hours','clockedit','timeoff','grant'].forEach(k=>{if(!s.cust.perms.manager.includes(k))s.cust.perms.manager.push(k)});s.cust.pv2=1}if(!s.cust||s.cust._v!==1){const d=custDef(),c=s.cust||{};Object.keys(d).forEach(k=>{if(c[k]==null)c[k]=d[k]});c._v=1;s.cust=c}if(s.cust.veh&&s.cust.veh.length&&s.cust.veh[0].g==null)s.cust.veh=custDef().veh;return s.cust}
 const TY=id=>cz().types.find(t=>t.id===id)||{id,n:id,p:id,c:'#8a8d93',veh:false,spec:'Size',chk:[],inst:[]};
 const setO=(o,n)=>{Object.keys(o).forEach(k=>delete o[k]);Object.assign(o,n)},setA=(a,n)=>a.splice(0,a.length,...n);
 const czHM=x=>{const [h,m]=String(x||'0:0').split(':');return (+h||0)*60+(+m||0)};
@@ -5586,7 +5834,7 @@ function vCustom(){const c=cz(),tab=ui.ctab||'types',rs=k=>`<button class="pill 
    <small class="mute">${[n?`${n} job${n>1?'s':''}`:'',s.base?'built in':'your stage'].filter(Boolean).join(' · ')}</small>
    ${mv?`<button class="x sm" data-act="czup" data-v="stages|${i}" aria-label="Move up"${i>1?'':' disabled'}>↑</button><button class="x sm" data-act="czdn" data-v="stages|${i}" aria-label="Move down"${i<c.stages.length-2?'':' disabled'}>↓</button><button class="x sm" data-act="czdel" data-v="stages|${i}" aria-label="Remove ${esc(s.n)}">×</button>`:'<span class="czsp"></span><span class="czsp"></span><span class="czsp"></span>'}</div>`}).join('')}</div>
   <div class="acts"><button class="btn" data-act="czaddstage">+ Add a stage</button>${rs('stages')}</div></section>`;
- if(tab==='mach')body=`<div class="cols czcols"><section class="cardx"><h2 class="sec">Machines <span>printers, laminators, plotters, routers</span></h2><p class="note-s">Print machines take jobs in the Print stage, finish machines take jobs in the finishing stage. They show on Shop floor.</p>
+ if(tab==='mach')body=`<div class="cols czcols"><section class="cardx"><h2 class="sec">Machines <span>printers, laminators, plotters, routers</span></h2><p class="note-s">Jobs In production go through print machines first, then finish machines like the laminator and plotter. They show on Shop floor.</p>
   <div class="czst">${c.stations.map((s,i)=>{const n=czUse.stations(s.id);return `<div class="czmr"><input data-cz="stations.${i}.n" value="${esc(s.n)}" aria-label="Machine name"><select data-cz="stations.${i}.st" aria-label="Kind of machine"><option value="print"${s.st==='print'?' selected':''}>Print</option><option value="finish"${s.st==='finish'?' selected':''}>Finish</option></select><small class="mute">${n?n+' job'+(n>1?'s':''):''}</small><button class="x sm" data-act="czdel" data-v="stations|${i}" aria-label="Remove ${esc(s.n)}">×</button></div>`}).join('')}</div>
   <div class="acts"><button class="pill" data-act="czaddst">+ Add machine</button>${rs('stations')}</div></section>
   <section class="cardx"><h2 class="sec">Bays <span>where vehicles and installs go</span></h2>${czList('bays','Bay')}</section></div>`;
@@ -5832,7 +6080,7 @@ function drawer(){
   if(!html){ui.doc=null;ui.cust=null}
   else{const dr=$('#drawer'),old=dr.querySelector('.panel'),key=ui.sheet?'s:'+ui.sheet.join(':'):ui.ticket?'t:'+ui.ticket:(ui.doc?ui.doc.join(':'):'c:'+ui.cust)+(ui.prev?':p':''),keep=old&&old.dataset.key===key?old.scrollTop:0;
    dr.hidden=false;document.body.style.overflow='hidden';
-   dr.innerHTML=`<div class="scrim" data-act="close"></div><aside class="panel wide" data-key="${esc(key)}" role="dialog" aria-label="${ui.sheet?(ui.sheet[0]==='g'?'Photo':ui.sheet[0]==='u'?'Updates':'Check-in sheet'):ui.ticket?'Work order':ui.doc?'Quote or invoice':'Customer'}">${html}</aside>`;
+   dr.innerHTML=`<div class="scrim" data-act="close"></div><aside class="panel wide" data-key="${esc(key)}" role="dialog" aria-label="${ui.sheet?(ui.sheet[0]==='g'?'Photo':ui.sheet[0]==='r'?'Report':ui.sheet[0]==='u'?'Updates':'Check-in sheet'):ui.ticket?'Work order':ui.doc?'Quote or invoice':'Customer'}">${html}</aside>`;
    if(keep)dr.querySelector('.panel').scrollTop=keep;return}}
  const d=$('#drawer'),j=ui.open&&vis().find(x=>x.id===ui.open);
  if(!j){d.hidden=true;d.innerHTML='';document.body.style.overflow='';return}
@@ -6013,7 +6261,7 @@ function act(a,v,el){
  case 'frush':ui.f.rush=!ui.f.rush;break;
  case 'station':ui.station=v;break;
  case 'start':{const x=job(+v);x.run=Date.now();log(x,`Started on ${stN(x.station)}`);break}
- case 'fin':{const x=job(+v);const from=stN(x.station);x.stage==='print'?move(x,'finish'):move(x,x.install?'install':'done');x.log[0].text=`Finished on ${from}, moved to ${sN(x.stage)}`;break}
+ case 'fin':{const x=job(+v);const from=stN(x.station),m=stations.find(s=>s.id===x.station),f=m&&m.st==='print'&&finOf(x);if(f){x.station=f;x.run=null;log(x,`Finished on ${from}, sent to ${stN(f)}`)}else{move(x,x.install?'install':'done');x.log[0].text=`Finished on ${from}, moved to ${sN(x.stage)}`}break}
  case 'toq':{const x=job(+v);x.station=ui.station;move(x,'print');break}
  case 'week':ui.week=v==='0'?0:ui.week+ +v;break;
  case 'smode':ui.smode=v==='month'?'month':'week';break;
@@ -6138,7 +6386,7 @@ const start=d=>{
  initFeat(state);
  if(!state.people)state.people=seedPeople.map(p=>({...p}));
  seedCelina(state);
- initTeam(state);initReq(state);initGrant(state);initPortal2(state);initStore(state);initFin(state);initFin2(state);initMB(state);if(S().lock)ui.locked=true;applyCust();
+ initTeam(state);initReq(state);initGrant(state);initPortal2(state);initStore(state);initFin(state);initFin2(state);initBank(state);initMB(state);if(S().lock)ui.locked=true;applyCust();
  state.jobs.forEach(j=>{if(j.price==null){const x=prices[j.id]||[0,0];j.price=x[0];j.dep=x[1]}});
  people=state.people;
  if(!people.some(p=>p.id===state.me&&p.active))state.me=(people.find(p=>p.acct==='owner')||people[0]).id;
