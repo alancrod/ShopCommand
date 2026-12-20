@@ -44,7 +44,7 @@ The sample shop is a complete template: every person has jobs, hours, to-dos and
 **Jobs and production**
 - Your shop's name at the top of the menu; the owner clicks the pencil next to it to change it (the same name as in Settings)
 - Home: a greeting with today's date, a big time clock card next to it so people can clock in and out as they walk in, four soft colored cards with progress bars (jobs in progress, due in 7 days, installs this week, money owed or your own jobs), today's tasks with round checks to tick them off, things that need a look, and a side panel with your time clock, a month calendar with each day's installs, drop-offs and due dates, and the shop board. Goals, the production pipeline, install bays and latest activity sit below.
-- Job board by stage: Intake, Design, Proof out, Approved, In production, Install and Done (drag and drop), with rush, type and crew filters; arrows move it sideways and empty stages fold into narrow strips
+- Job board by stage: Intake, Design, Proof out, Approved, In production, Install and Done (drag and drop), with rush, type and crew filters. Every stage fits on the screen with no sideways scrolling, late dates show in red and today or tomorrow in orange, on-hold jobs show the reason, and done jobs fold into a bar at the bottom (drop a card there to finish it). On a phone you pick one stage at a time
 - Job panel: a progress bar of the stages with a one-tap "Move to the next step" button, a due-date badge, call, text and email buttons for the customer, due, install, bay and station cards, rush and "On hold" (with the reason), and tabs for the job, chat, files, time and materials, money and history
 - My day for each person (your jobs, to-dos, mentions and installs), and a schedule of installs, drop-offs and due dates by week or by month. Drag a job to another day to reschedule it (press and hold on a phone): the crew gets a note, the job history records it, and Undo puts it back. If a customer cancels, drag it to "Waiting for a new date" until they pick one
 - Shop floor mode with big buttons for each machine: Done on a printer sends the job on to the laminator or plotter, still In production, and Done there moves it to Install. Plus a printer and cutter status board
@@ -61,7 +61,7 @@ The sample shop is a complete template: every person has jobs, hours, to-dos and
 **Sales and customers**
 - Customers, quotes and invoices with line items, payments, and printable copies
 - Product prices: set how each product is priced once (by size, each, by length or by letter height), with quantity breaks, options, minimum order, setup fee, your cost and profit, right in its price calculator tab, and use them inside a quote
-- Customer page (a private link for each customer): approve proofs and quotes, see invoices and where each job stands, place an order with an estimated price from your product prices, order again from past jobs, see order history, and message the shop
+- Customer page (a private link for each customer): approve proofs and quotes, see invoices and where each job stands, place an order with an estimated price from your product prices, order again from past jobs, see order history, and message the shop On the Shop Command website the link works with your real shop: the customer opens it without a login, sees only their own jobs, proofs, quotes, sent invoices, orders and messages, and their answers show up in the shop within a few seconds. The server keeps only what a customer is allowed to do (answer a proof or quote, place an order, send a message) and never sends your notes, costs, other customers or finances to their browser.
 - Email templates: send quotes, invoices, proofs, install reminders and pickup notices from the right template with the customer's details filled in, open it in your email app or copy it, mark the quote or invoice as sent, and keep a record of every email. Edit the wording in Customize, Emails; follow-ups use the same templates.
 - Your books are built in: invoices, payments, costs, profit and taxes all live in Shop Command, so you don't need QuickBooks or another bookkeeping app
 - Online store: a public page where customers pick products from your product prices, type a size and quantity, see the price, add to a cart and check out with pickup, delivery or install, artwork files and a needed-by date. Nothing is charged online; orders land on Quotes and one click makes the quote and the customer. Choose what is for sale, the wording and the delivery fee on the Online store page.
@@ -103,8 +103,8 @@ The sample shop is a complete template: every person has jobs, hours, to-dos and
 
 - The sample shop is saved only in the browser where it was used (`localStorage`). **Reset sample data** in the sidebar starts over. A signed-in shop is saved on the server.
 - Photos, receipts and signatures are stored inside the shop's data, so a shop with many photos gets slow. Moving files to file storage is a later step.
-- The customer page, online store, "Get a quote" form and contractor page links don't show a real shop's data yet; they need their own public pages on the server.
-- Automations run in each signed-in browser, so with several people signed in an automation can now and then do its job twice.
+- The online store, "Get a quote" form and contractor page links don't show a real shop's data yet; they need their own public pages on the server, like the customer page has.
+- Automations run in each signed-in browser, so they only run while someone in the shop has Shop Command open (a proof a customer approves at night moves to production when the shop opens it the next morning), and with several people signed in an automation can now and then do its job twice.
 - Every signed-in person's browser receives the whole shop's data, money included, even when their account level hides it on screen.
 - Text and email buttons open the phone's own messaging and email apps. Nothing is sent from the portal.
 - "Pay online" is a placeholder. There is no payment processing.
@@ -130,7 +130,7 @@ It makes its tables on first start. On Render it's a web service (build `npm ins
 | ![My day for a manager](docs/screenshots/my-day-manager.jpg) | ![My day for an employee](docs/screenshots/my-day-employee.jpg) |
 | ![Price calculator: vehicle wrap](docs/screenshots/price-calculator.jpg) | ![Price calculator: product tabs](docs/screenshots/price-calculator-products.jpg) |
 | ![Schedule by month](docs/screenshots/schedule-month.jpg) | ![Shop floor](docs/screenshots/shop-floor.jpg) |
-| ![Customer page: place an order](docs/screenshots/customer-order.jpg) | |
+| ![Customer page: place an order](docs/screenshots/customer-order.jpg) | ![Customer page with a real shop](docs/screenshots/customer-page-live.jpg) |
 | ![Email a customer](docs/screenshots/email-compose.jpg) | ![Email templates](docs/screenshots/email-templates.jpg) |
 | ![Job panel](docs/screenshots/job-panel.jpg) | ![Job on hold](docs/screenshots/job-panel-hold.jpg) |
 | ![Online store](docs/screenshots/online-store.jpg) | ![Store orders on Quotes](docs/screenshots/online-store-orders.jpg) |

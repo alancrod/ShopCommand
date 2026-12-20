@@ -4,6 +4,7 @@
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
 const {Pool}=require('pg');
 const SYNC=require('./sync.js');
+const PORTAL=require('./portal.js');
 
 const PORT=+process.env.PORT||3000;
 const DB=process.env.DATABASE_URL;
@@ -22,6 +23,7 @@ async function setup(){
  create table if not exists users(id serial primary key,shop_id integer not null references shops(id) on delete cascade,email text not null unique,pass text not null,person text not null,created_at timestamptz not null default now(),last_login timestamptz);
  create table if not exists sessions(token text primary key,user_id integer not null references users(id) on delete cascade,expires timestamptz not null);
  create index if not exists users_shop on users(shop_id);
+ create index if not exists shops_customers on shops using gin ((data->'customers') jsonb_path_ops);
  delete from sessions where expires<now();`)}
 
 /* passwords: scrypt with a random salt */
@@ -38,8 +40,8 @@ setInterval(()=>{const now=Date.now();for(const [k,l] of tries)if(!l.some(t=>now
 
 const send=(res,code,obj,head)=>{const body=obj===undefined?'':JSON.stringify(obj);res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',...(head||{})});res.end(body)};
 const fail=(res,code,msg)=>send(res,code,{error:msg});
-function readJSON(req){return new Promise((res,rej)=>{let n=0;const parts=[];
- req.on('data',c=>{n+=c.length;if(n>MAX_BODY){rej(Object.assign(new Error('too big'),{code:413}));req.destroy();return}parts.push(c)});
+function readJSON(req,max){max=max||MAX_BODY;return new Promise((res,rej)=>{let n=0;const parts=[];
+ req.on('data',c=>{n+=c.length;if(n>max){rej(Object.assign(new Error('too big'),{code:413}));req.destroy();return}parts.push(c)});
  req.on('end',()=>{try{res(n?JSON.parse(Buffer.concat(parts).toString('utf8')):{})}catch(e){rej(Object.assign(new Error('bad json'),{code:400}))}});
  req.on('error',rej)})}
 const cookies=req=>Object.fromEntries(String(req.headers.cookie||'').split(';').map(x=>x.trim().split('=')).filter(x=>x[0]).map(([k,...v])=>[k,decodeURIComponent(v.join('='))]));
@@ -67,6 +69,27 @@ function ownerOnly(op){const p=op.p||[];
  return false}
 /* employees also leave shop settings, the bank and who can do what alone */
 function staffOnly(op){const p=op.p||[];return p[0]==='settings'||p[0]==='bank'||(p[0]==='people'&&(p.includes('extra')||p.includes('deny')))}
+
+/* customer page: read their part of the shop, or send their answers */
+const portalTries=new Map();
+setInterval(()=>{const now=Date.now();for(const [k,l] of portalTries)if(!l.some(t=>now-t<10*6e4))portalTries.delete(k)},10*6e4).unref();
+const shopByTok=(q,tok,lock)=>q.query(`select id,version,data from shops where data->'customers' @> $1::jsonb order by id limit 1${lock?' for update':''}`,[JSON.stringify([{tok}])]);
+async function portalApi(req,res,url,tok){const m=req.method;
+ if(m==='GET'){const r=await shopByTok(pool,tok),s=r.rows[0],c=s&&PORTAL.findCustomer(s.data,tok);
+  if(!c)return fail(res,404,'This link no longer works. Ask the shop to send you a new one.');
+  const v=+url.searchParams.get('v')||0;if(v&&v===s.version){res.writeHead(204,{'Cache-Control':'no-store'});return res.end()}
+  return send(res,200,{version:s.version,state:PORTAL.slice(s.data,c)})}
+ if(m!=='POST')return fail(res,405,'Not allowed.');
+ const now=Date.now(),k=tok+'|'+ip(req),l=(portalTries.get(k)||[]).filter(t=>now-t<10*6e4);
+ if(l.length>=60)return fail(res,429,'Too many changes at once. Wait a few minutes and try again.');l.push(now);portalTries.set(k,l);
+ const b=await readJSON(req,512*1024),c0=await pool.connect();
+ try{await c0.query('begin');const r=await shopByTok(c0,tok,true),s=r.rows[0],c=s&&PORTAL.findCustomer(s.data,tok);
+  if(!c){await c0.query('rollback');return fail(res,404,'This link no longer works. Ask the shop to send you a new one.')}
+  const out=PORTAL.merge(s.data,c,b.ops);let ver=s.version;
+  if(out.changed){ver++;await c0.query('update shops set data=$1,version=$2,updated_at=now() where id=$3',[s.data,ver,s.id])}
+  await c0.query('commit');
+  return send(res,200,{version:ver,state:PORTAL.slice(s.data,c),ren:out.ren})}
+ catch(e){await c0.query('rollback').catch(()=>{});throw e}finally{c0.release()}}
 
 async function api(req,res,url){
  const m=req.method,route=url.pathname;
@@ -98,6 +121,9 @@ async function api(req,res,url){
   if(!p||p.active===false)return fail(res,403,'This login is turned off. Ask the shop owner.');
   await pool.query('update users set last_login=now() where id=$1',[u.id]);
   return send(res,200,{ok:1},{'Set-Cookie':await newSession(req,res,u.id)})}
+
+ /* the customer page: a private link per customer, no login */
+ {const pm=route.match(/^\/api\/portal\/([A-Za-z0-9_-]{6,64})$/);if(pm)return portalApi(req,res,url,pm[1])}
 
  if(route==='/api/logout'&&m==='POST'){const t=cookies(req).sc_session;if(t)await pool.query('delete from sessions where token=$1',[tokHash(t)]);
   return send(res,200,{ok:1},{'Set-Cookie':sessCookie(req,'',0)})}
