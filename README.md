@@ -10,7 +10,7 @@ This is a **clickable prototype**: a single `index.html` with sample jobs, custo
 
 ## Accounts
 
-Pick a sample person on the front page, or use the account picker under your name at the top of the menu (in the top bar on a phone) to switch between the three levels. "Sign out" at the bottom of the picker goes back to the front page. The levels:
+Pick a sample person on the front page, or use the account picker under your name at the top of the menu (in the top bar on a phone) to switch between the three levels. The menu is split into Shop, Sales and Admin tabs, so it fits on the screen; each person only sees the tabs they can use. "Sign out" at the bottom of the picker goes back to the front page. The levels:
 
 | Level | Sample people | Can see and do |
 | --- | --- | --- |
@@ -28,8 +28,9 @@ Pick a sample person on the front page, or use the account picker under your nam
 - Shop board everyone can post to, with "seen by" on each post
 
 **Jobs and production**
-- Home: a greeting with today's date, four colored cards with progress bars (jobs in progress, due in 7 days, installs this week, money owed or your own jobs), today's tasks with round checks to tick them off, things that need a look, and a side panel with your time clock, a month calendar with each day's installs, drop-offs and due dates, and the shop board. Goals, the production pipeline, install bays and latest activity sit below.
-- Job board by production stage (drag and drop), with rush, type and crew filters
+- Your shop's name at the top of the menu; the owner clicks the pencil next to it to change it (the same name as in Settings)
+- Home: a greeting with today's date, a big time clock card next to it so people can clock in and out as they walk in, four soft colored cards with progress bars (jobs in progress, due in 7 days, installs this week, money owed or your own jobs), today's tasks with round checks to tick them off, things that need a look, and a side panel with your time clock, a month calendar with each day's installs, drop-offs and due dates, and the shop board. Goals, the production pipeline, install bays and latest activity sit below.
+- Job board by production stage (drag and drop), with rush, type and crew filters; arrows move it sideways and empty stages fold into narrow strips
 - Job panel with specs, checklist, files, proofs, time logged, crew and team chat
 - My day for each person (your jobs, to-dos, mentions and installs), and a weekly schedule of installs, drop-offs and due dates
 - Shop floor mode with big buttons for print, laminate and cut, plus a printer and cutter status board
@@ -89,4 +90,4 @@ Pick a sample person on the front page, or use the account picker under your nam
 | ![Time off](docs/screenshots/time-off.jpg) | ![Job profit](docs/screenshots/job-profit.jpg) |
 | ![Install app on a phone](docs/screenshots/phone-installs.jpg) | ![Install stop on a phone](docs/screenshots/phone-install-stop.jpg) |
 | ![Automations](docs/screenshots/automations.jpg) | ![Home for an installer](docs/screenshots/home-employee.jpg) |
-| ![Home on a phone](docs/screenshots/home-phone.jpg) | |
+| ![Home on a phone](docs/screenshots/home-phone.jpg) | ![Job board](docs/screenshots/job-board.jpg) |
