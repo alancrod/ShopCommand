@@ -1131,12 +1131,19 @@ html{scrollbar-width:thin;scrollbar-color:#cdd5e2 transparent}
 .bscr{margin-left:auto;display:flex;gap:6px}.bscr[hidden]{display:none}
 .bscr .pill{width:44px;padding:0;font-size:22px;line-height:1;display:grid;place-items:center}
 .bscr .pill:disabled{opacity:.4;cursor:default}
+/* vehicles as clean outline icons, not drawings */
+.vico{width:48px;height:48px;border-radius:14px;background:var(--pur2);color:var(--purtext);display:grid;place-items:center;flex:none}
+.vico svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.vico.open{background:none;border:1.5px dashed #c9d3e3;color:var(--mute)}.vico.open svg{width:22px;height:22px;stroke-width:2}
+.bveh{display:flex;align-items:center;gap:12px;margin:16px 0 2px;text-align:left}.bveh>span:last-child{display:grid;gap:2px;min-width:0}
+.bay{gap:6px}.bay .bar2{margin-top:10px}
+.ci-r .vico{width:44px;height:44px}
 /* shop name in the menu */
 #side .brand{display:flex;align-items:center;gap:11px;padding:0 4px 18px 8px}
 .blogo{display:block;flex:none;border-radius:12px}
-.bn{display:grid;flex:1;line-height:1.15}.bn b{font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}.bn b.fill{color:var(--mute)}
-.bn small{font-size:11.5px;color:var(--mute);font-weight:600}
-.bn b.fill{font-style:normal;font-weight:700}
+.shopn{display:grid;flex:1;line-height:1.15}.shopn b{font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}.shopn b.fill{color:var(--mute)}
+.shopn small{font-size:11.5px;color:var(--mute);font-weight:600}
+.shopn b.fill{font-style:normal;font-weight:700}
 #bn-name{min-height:34px;padding:4px 8px;font-size:15px;font-weight:700;border-radius:8px;width:100%}
 .bedit{flex:none;width:32px;height:32px;border:0;border-radius:9px;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer;opacity:.7}
 .bedit:hover,.bedit:focus-visible{background:var(--panel);color:var(--purtext);opacity:1}
@@ -1222,12 +1229,78 @@ html{scrollbar-width:thin;scrollbar-color:#cdd5e2 transparent}
  .tk li{grid-template-columns:auto minmax(0,1fr);padding:12px}.tk .tko{grid-column:2;justify-self:start;min-height:36px;padding:6px 12px}
  #side nav a.on{background:var(--pur2);color:var(--purtext);box-shadow:none}
  #top .me small#merole{display:block;font-size:11px;font-weight:600;color:var(--mute);padding-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:118px}}
+
+/* ---------- wrap planner 3: panels, lettering, past jobs */
+.plrows{display:grid;gap:6px;margin-top:12px}
+.plrow{display:grid;grid-template-columns:22px minmax(0,1fr) auto 92px;gap:8px 14px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--panel)}
+.plrow.off{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}.plrow.off .pln b{color:var(--mute)}.plrow.off .plsq{color:var(--mute);font-weight:500}
+.plrow>input[type=checkbox]{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--pur);cursor:pointer}
+.pln{display:grid;gap:2px;min-width:0}.pln b{display:flex;align-items:center;gap:8px;font-size:14.5px}.pln b i{width:10px;height:10px;border-radius:3px;flex:none}.pln small{color:var(--mute);font-size:12.5px}
+.plsz{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:13px}.plsz input{width:62px;min-height:36px;padding:6px 8px;text-align:right;background:var(--card);font-variant-numeric:tabular-nums}
+.plrow.off .plsz input{background:var(--panel)}
+.plsq{text-align:right;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plhint{margin:4px 0 0}.plsf{max-width:300px;margin-top:12px}.plfrom{margin:-4px 0 0}
+.plset{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--panel);border-radius:14px;padding:10px 14px;font-size:13.5px;color:var(--mute)}.plset .linkb{font-weight:700}
+.plsum small{color:var(--mute);font-size:12px}.plsum small.neg{color:var(--rush);font-weight:600}
+.wppast{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.wppast h3{font-size:15px;margin:0 0 4px}.wppast p{margin:0 0 12px;font-size:14px;color:var(--mute)}.wppast p b{color:var(--ink)}.wppast .chip{margin-left:4px}
+.wppast ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.wppast li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}.wppast li small{display:block;color:var(--mute);font-size:12.5px}.wppast .wpr{text-align:right}
+.lits{display:grid;gap:12px;margin-top:4px}
+.lit{background:var(--panel);border-radius:16px;padding:12px 14px;display:grid;gap:10px}
+.lit-h{display:flex;gap:10px;align-items:center}.litn{flex:1;min-width:0;font-weight:700;background:var(--card);min-height:40px}
+.lit-sum{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}.lit-sum b{color:var(--ink)}
+.lidel{width:36px;height:36px;border-radius:10px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--mute);flex:none}.lidel:hover{background:var(--card);color:var(--rush)}
+.lidel svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.lit-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.lit-g .lt{grid-column:span 4}.lit-g .f{font-size:13px}.lit-g input,.lit-g select{background:var(--card)}
+.lit-g .lt{grid-column:1/-1}@media(min-width:1180px){.lit-g{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.liadd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}.liadd>span{font-weight:700;font-size:13.5px;margin-right:4px}
+.czvl{display:grid;gap:8px}
+.czvr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 10px;align-items:center;padding:10px 12px 10px 16px;border-radius:14px;background:var(--panel)}
+.czvt{display:grid;gap:1px;min-width:0}.czvt small{color:var(--mute);font-size:12.5px}
+.czvf{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:10px;padding:6px 0 4px}.czvf .czw2{grid-column:span 2}.czvf .czw9{grid-column:1/-1}.czvf input,.czvf select{background:var(--card);min-height:40px}
+@media(max-width:760px){.lit-g{grid-template-columns:repeat(2,minmax(0,1fr))}.lit-g .lt{grid-column:span 2}.lit-h{flex-wrap:wrap}.lit-sum{order:3;flex-basis:100%;white-space:normal}
+ .plrow{grid-template-columns:22px minmax(0,1fr) auto}.plsz{grid-column:2/-1;grid-row:2}.plsq{grid-column:3;grid-row:1}
+.czvf .czw2{grid-column:1/-1}}
+.pltabs{align-items:center}.plgb{display:inline-flex;align-items:center;gap:6px;border-style:dashed}.plgb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.plng{display:inline-flex;gap:6px;align-items:center}.plng input{min-height:38px;width:200px;padding:6px 12px}
+
+/* ---------- schedule: month view, drag to reschedule */
+.smode{display:inline-flex;gap:4px;background:var(--panel);border-radius:999px;padding:4px;margin-right:6px}.smode .pill{border:0;background:transparent;min-height:34px}.smode .pill.on{background:var(--card);color:var(--purtext);box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.stip{margin:0 0 0 auto;font-size:13px}
+.mgrid{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:10px;margin-bottom:20px}
+.mhd,.mdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.mhd span{font-size:12.5px;font-weight:700;color:var(--mute);text-align:center;padding:4px 0 8px}
+.mc{background:var(--panel);border-radius:14px;min-height:118px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:0;transition:background .15s,box-shadow .15s}
+.mc.out{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}.mc.out .mcd span{color:var(--mute)}
+.mc.now .mcd span{background:var(--pur);color:#fff}.mc.on{box-shadow:inset 0 0 0 2px var(--pur)}
+.mcd{display:flex;align-items:center;justify-content:space-between;border:0;background:transparent;padding:0;cursor:pointer;width:100%;color:var(--ink)}
+.mcd span{font-weight:700;font-size:13.5px;min-width:26px;height:26px;border-radius:999px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.mdots{display:none;gap:3px}.mdots em{width:6px;height:6px;border-radius:999px;background:#7b879c}
+.dk-install{background:#2f9e6e!important}.dk-drop{background:#3b93c4!important}.dk-due{background:#e2a24f!important}
+.mcl{display:grid;gap:3px;min-width:0}
+.mev{display:block;width:100%;text-align:left;border:0;border-radius:8px;padding:3px 7px;font-size:12px;font-weight:600;cursor:pointer;min-width:0;line-height:1.35}
+.mev span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mev.k-install{background:#e3f4ec;color:#0b6b43}.mev.k-drop{background:#e2f1f9;color:#0b5f86}.mev.k-due{background:#fcf0de;color:#7d4a00}
+.mev:hover{filter:brightness(.97)}
+.mmore{border:0;background:transparent;font-size:12px;font-weight:700;color:var(--purtext);text-align:left;padding:2px 7px;cursor:pointer}
+.mday .sec span{font-size:13px;color:var(--mute);font-weight:600}.mdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}.mdl .ev{margin:0}
+[data-drag]{cursor:grab;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.dragsrc{opacity:.35}
+.dragghost{position:fixed;left:0;top:0;z-index:300;pointer-events:none;box-shadow:0 14px 34px rgba(16,24,40,.22);opacity:.96;margin:0!important;cursor:grabbing}
+body.dragging,body.dragging *{cursor:grabbing!important}
+.dropok{box-shadow:inset 0 0 0 2px var(--pur),0 0 0 4px color-mix(in srgb,var(--pur) 14%,transparent)!important;background:color-mix(in srgb,var(--pur) 7%,var(--card))!important}
+.stray{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:12px 16px;margin-bottom:16px;display:grid;gap:10px;border:1.5px dashed var(--line)}
+.stray.empty{display:none}body.dragging:not([data-dk="due"]) .stray.empty{display:grid;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:240;width:min(560px,calc(100vw - 24px));margin:0;box-shadow:0 14px 34px rgba(16,24,40,.18)}
+.stray-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.stray-h small{color:var(--mute);font-size:13px}
+.stray-l{display:flex;gap:8px;flex-wrap:wrap}.ev.mini{width:auto;min-width:200px;max-width:280px;margin:0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:250;background:var(--navy);color:#fff;border-radius:14px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 12px 30px rgba(8,44,99,.28);font-size:14px;max-width:calc(100vw - 24px)}
+#toast[hidden]{display:none}#toast .linkb{color:#ffd28a;font-weight:700}#toast .tx{border:0;background:transparent;color:#fff;width:30px;height:30px;display:grid;place-items:center;cursor:pointer;border-radius:8px}#toast .tx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media(max-width:760px){.mgrid{padding:6px}.mhd,.mdays{gap:3px}.mc{min-height:54px;padding:4px 2px;border-radius:10px}.mcl{display:none}.mdots{display:flex}.mcd{flex-direction:column;gap:3px;height:100%;justify-content:flex-start}.mcd span{font-size:12.5px;min-width:24px;height:24px}
+ .stip{margin:4px 0 0;flex-basis:100%}#toast{bottom:84px}.mdl{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <div id="app">
 <aside id="side">
- <div class="brand"><a class="blogo" href="#welcome" title="Shop Command front page"><span class="logo"><i></i><i></i><i></i><i></i></span></a><span class="bn"><b id="bname">Your shop name</b><small>Shop Command</small></span><button class="bedit" id="bedit" data-act="bname" aria-label="Change the shop name" title="Change the shop name" hidden><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
+ <div class="brand"><a class="blogo" href="#welcome" title="Shop Command front page"><span class="logo"><i></i><i></i><i></i><i></i></span></a><span class="shopn"><b id="bname">Your shop name</b><small>Shop Command</small></span><button class="bedit" id="bedit" data-act="bname" aria-label="Change the shop name" title="Change the shop name" hidden><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
  <div class="sprof" id="sprof"></div>
  <div class="ntabs" id="ntabs" role="tablist" aria-label="Menu groups"><button role="tab" data-act="ntab" data-v="0">Shop</button><button role="tab" data-act="ntab" data-v="1">Sales</button><button role="tab" data-act="ntab" data-v="2">Admin</button></div>
  <div class="navh">Workspace</div>
@@ -1240,7 +1313,7 @@ html{scrollbar-width:thin;scrollbar-color:#cdd5e2 transparent}
   <a href="#installs"><svg viewBox="0 0 24 24"><path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3.5v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Installs</span></a>
   <a href="#floor"><svg viewBox="0 0 24 24"><path d="M7 9V4h10v5M5 9h14a1.5 1.5 0 0 1 1.5 1.5V16H16v4H8v-4H3.5v-5.5A1.5 1.5 0 0 1 5 9zM8 15h8"/></svg><span>Shop floor</span></a>
   <a href="#checkin"><svg viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9 4.5V3.5h6v1M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Vehicle check-in</span></a>
-  <a href="#plan"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 7v4M11 7v3M15 7v4M19 7v3"/></svg><span>Wrap planner</span></a>
+  <a href="#plan"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h3.5"/></svg><span>Price calculator</span></a>
   <a href="#proofs"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>Proofs</span></a>
   <a href="#time"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Time clock</span></a>
   <a href="#stock"><svg viewBox="0 0 24 24"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/></svg><span>Inventory</span></a>
@@ -1250,7 +1323,6 @@ html{scrollbar-width:thin;scrollbar-color:#cdd5e2 transparent}
  <nav data-g="1">
   <a href="#leads"><svg viewBox="0 0 24 24"><path d="M3.5 13.5 6 5.5h12l2.5 8V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="M3.5 13.5H8l1.5 2.5h5l1.5-2.5h4.5"/></svg><span>Leads</span></a>
   <a href="#quotes"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M14 3.5V8h4M9.5 12h5M9.5 15.5h5"/></svg><span>Quotes</span></a>
-  <a href="#pricing"><svg viewBox="0 0 24 24"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1 1 0 0 1 0 1.4l-7.7 7.7a1 1 0 0 1-1.4 0z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg><span>Price templates</span></a>
   <a href="#estore"><svg viewBox="0 0 24 24"><path d="M4 9.5 5.5 4.5h13L20 9.5"/><path d="M4 9.5c0 1.4 1.1 2.5 2.7 2.5s2.6-1.1 2.6-2.5c0 1.4 1.1 2.5 2.7 2.5s2.7-1.1 2.7-2.5c0 1.4 1 2.5 2.6 2.5S20 10.9 20 9.5"/><path d="M5.5 12v7.5h13V12M10 19.5v-4.5h4v4.5"/></svg><span>Online store</span></a>
   <a href="#invoices"><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2.5-1.5-2 1.5-1.5-1.5-1.5 1.5-2-1.5L6 20.5z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg><span>Invoices</span></a>
   <a href="#customers"><svg viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17"/></svg><span>Customers</span></a>
@@ -1428,6 +1500,9 @@ const card=(j,drag)=>{const dn=j.check.filter(c=>c.d).length,late=j.stage!=='don
  <div class="prog" title="${dn} of ${j.check.length} steps done"><i style="width:${j.check.length?dn/j.check.length*100:0}%"></i></div>
  <div class="c-bot"><span class="due${late?' late':''}">${j.stage==='done'?'Delivered':'Due '+rel(j.due)}</span><span class="avs">${j.who.map(av).join('')}</span></div></article>`};
 
+const VICO={car:'<path d="M2.5 15.5v-3.1l2.3-4.2A1.5 1.5 0 0 1 6.1 7.4h9a1.5 1.5 0 0 1 1.1.5l3.3 3.6 1.5.5a1.5 1.5 0 0 1 1 1.4v2.1"/><path d="M2.5 15.5h2.4M9.2 15.5h5.6M19.1 15.5h2.4M6 11.5h13"/><circle cx="7" cy="15.8" r="2"/><circle cx="17" cy="15.8" r="2"/>',
+ van:'<path d="M2.5 15.5V7.5A1.5 1.5 0 0 1 4 6h10.5l4.2 4.3 1.9.7a1.5 1.5 0 0 1 .9 1.4v3.1"/><path d="M2.5 15.5h2.4M9.2 15.5h5.6M19.1 15.5h2.4M14.5 6v4.8h4.2"/><circle cx="7" cy="15.8" r="2"/><circle cx="17" cy="15.8" r="2"/>'};
+const vIco=(kind,cl)=>`<span class="vico${cl?' '+cl:''}" aria-hidden="true"><svg viewBox="0 0 24 24">${VICO[kind]||VICO.van}</svg></span>`;
 const veh=(kind,paint,accent)=>{const p=paint||'#e8ecf1',a=accent||'#e5007d';
  const body=kind==='car'
  ?`<path d="M12 68Q12 56 24 54L60 47Q78 31 102 29H128Q148 31 164 47L184 51Q192 53 192 63V68Q192 72 188 72H16Q12 72 12 68Z" fill="${p}" stroke="rgba(0,0,0,.15)" stroke-width="1"/><path d="M68 48Q82 36 102 35H113V48ZM119 35H128Q142 37 155 48H119Z" fill="#9fc0d6"/><path d="M22 57H186" stroke="rgba(255,255,255,.28)" stroke-width="2"/><path d="M60 47Q78 31 102 29H128Q148 31 164 47" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>`
@@ -1451,9 +1526,9 @@ function vCommand(h){
  const upcoming=shopAct.filter(j=>j.dropoff&&!j.bay&&diff(j.dropoff)>=0).sort((a,b)=>a.dropoff<b.dropoff?-1:1)[0];
  const used=bays.filter(b=>shopAct.some(x=>x.bay===b)).length;
  const bayH=bays.map(b=>{const j=shopAct.find(x=>x.bay===b);
-  if(!j)return `<div class="bay open"><span class="bn">${b}<span class="chip n">Open</span></span><svg class="veh" viewBox="0 0 200 92" aria-hidden="true"><rect x="12" y="14" width="176" height="66" rx="14" fill="none" style="stroke:var(--line)" stroke-width="2" stroke-dasharray="7 7"/><path d="M92 47h16M100 39v16" style="stroke:var(--mute)" stroke-width="2.5" stroke-linecap="round"/></svg><b>Ready for a vehicle</b><small>${upcoming?`Next: ${esc(upcoming.cust)}, ${esc(rel(upcoming.dropoff))}${upcoming.dtime?' at '+esc(upcoming.dtime):''}`:'No drop-offs scheduled'}</small></div>`;
+  if(!j)return `<div class="bay open"><span class="bn">${b}<span class="chip n">Open</span></span><span class="bveh"><span class="vico open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v10M7 12h10"/></svg></span><span><b>Ready for a vehicle</b><small>${upcoming?`Next: ${esc(upcoming.cust)}, ${esc(rel(upcoming.dropoff))}${upcoming.dtime?' at '+esc(upcoming.dtime):''}`:'No drop-offs scheduled'}</small></span></span></div>`;
   const dn=j.check.filter(c=>c.d).length;
-  return `<button class="bay" data-job="${j.id}"><span class="bn">${b}<span class="chip up">${sN(j.stage)}</span></span>${veh(j.kind,j.paint,j.accent)}<b>${esc(j.spec.Vehicle||j.title)}</b><small>${esc(j.cust)} · ${j.who.map(w=>esc(P(w).name.split(' ')[0])).join(', ')}</small><span class="bar2" title="${dn} of ${j.check.length} steps"><i style="width:${j.check.length?dn/j.check.length*100:0}%"></i></span></button>`}).join('');
+  return `<button class="bay" data-job="${j.id}"><span class="bn">${b}<span class="chip up">${sN(j.stage)}</span></span><span class="bveh">${vIco(j.kind)}<span><b>${esc(j.spec.Vehicle||j.title)}</b><small>${esc(j.cust)} · ${j.who.map(w=>esc(P(w).name.split(' ')[0])).join(', ')}</small></span></span><span class="bar2" title="${dn} of ${j.check.length} steps"><i style="width:${j.check.length?dn/j.check.length*100:0}%"></i></span></button>`}).join('');
  const v=act.reduce((t,j)=>t+(+j.price||0),0),d=act.reduce((t,j)=>t+(+j.dep||0),0);
  const typeC=`<section class="cardx"><h2 class="sec">Jobs by type</h2>
    <div class="donut"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="${R}" fill="none" style="stroke:var(--pur2)" stroke-width="15"/><g transform="rotate(-90 80 80)">${segs}</g></svg><div class="dc"><small>Total</small><b>${act.length}</b></div></div>
@@ -1522,20 +1597,75 @@ function vToday(){
  <ul class="list">${inst.map(j=>`<li class="li" data-job="${j.id}" tabindex="0"><span class="dchip">${esc(rel(j.install))}</span><span class="grow"><b>${esc(j.title)}</b><small>${esc(j.cust)} · ${esc(j.time||'')}</small></span></li>`).join('')||'<li class="empty">No installs for you this week.</li>'}</ul></div></div>`;
 }
 
-function vSchedule(){
- const base=today();base.setDate(base.getDate()+ui.week*7);
- const days=[...Array(7)].map((_,i)=>{const d=new Date(base);d.setDate(d.getDate()+i);return iso(d)});
- const ev=[];const order={drop:0,install:1,due:2};
+/* ---------- schedule: week or month, drag a job to a new day ---------- */
+const SK={install:'Install',drop:'Drop-off',due:'Due'};
+function schedEvents(){const ev=[];
  vis().forEach(j=>{if(j.install&&j.stage!=='done')ev.push({d:j.install,k:'install',l:'Install',time:j.time,j});if(j.dropoff)ev.push({d:j.dropoff,k:'drop',l:'Drop-off',time:j.dtime,j});if(j.stage!=='done'&&j.due!==j.install)ev.push({d:j.due,k:'due',l:'Due',time:'',j})});
- const t=iso(today());
- const end=parse(days[6]);
+ const order={drop:0,install:1,due:2};return ev.sort((a,b)=>order[a.k]-order[b.k]||tmin(a.time)-tmin(b.time))}
+const canDrag=()=>can('edit');
+const dragA=e=>canDrag()&&!(e.k==='drop'&&e.j.checkin&&e.j.checkin.done)?` data-drag="${e.j.id}|${e.k}" title="Drag to another day to reschedule"`:'';
+const evBtn=(e,d)=>`<button class="ev"${dragA(e)} data-job="${e.j.id}"><span class="k k-${e.k}"><span>${e.l}</span><span>${esc(e.time||'')}</span></span><b>${esc(e.j.title)}</b><span class="cust">${esc(e.j.cust)}</span>${e.k==='install'?offConf(e.j,d):''}<span class="avs" style="margin-top:4px">${e.j.who.map(av).join('')}</span></button>`;
+function schedTray(){if(!canDrag())return '';const w=vis().filter(j=>j.unsched&&!j.install&&j.stage!=='done');
+ return `<section class="stray${w.length?'':' empty'}" data-day="none" aria-label="Waiting for a new date"><div class="stray-h"><b>Waiting for a new date</b><small>${w.length?'Drag one onto a day when the customer picks a new date.':'Drag an install or drop-off here when a customer cancels or wants to reschedule.'}</small></div>
+ ${w.length?`<div class="stray-l">${w.map(j=>`<button class="ev mini" data-drag="${j.id}|${j.unsched}" data-job="${j.id}"><span class="k k-${j.unsched}"><span>${SK[j.unsched]||'Install'}</span><span>${esc(j.unsched==='drop'?j.dtime||'':j.time||'')}</span></span><b>${esc(j.title)}</b><span class="cust">${esc(j.cust)}${j.unschedFrom?` · was ${esc(parse(j.unschedFrom).toLocaleDateString(undefined,{month:'short',day:'numeric'}))}`:''}</span></button>`).join('')}</div>`:''}</section>`}
+function vSchedule(){
+ const mode=ui.smode==='month'?'month':'week',ev=schedEvents(),t=iso(today());
+ const sw=`<div class="seg smode" role="tablist" aria-label="Schedule view">${[['week','Week'],['month','Month']].map(([k,n])=>`<button class="pill${mode===k?' on':''}" role="tab" aria-selected="${mode===k}" data-act="smode" data-v="${k}">${n}</button>`).join('')}</div>`;
+ const tip=canDrag()?'<span class="note-s stip">Drag a job to another day to reschedule it. On a phone or tablet, press and hold first.</span>':'';
+ if(mode==='month'){
+  const m0=new Date(today().getFullYear(),today().getMonth()+(ui.smon||0),1),dim=new Date(m0.getFullYear(),m0.getMonth()+1,0).getDate(),lead=m0.getDay(),rows=Math.ceil((lead+dim)/7);
+  const days=[...Array(rows*7)].map((_,i)=>{const d=new Date(m0);d.setDate(1-lead+i);return d});
+  const sel=ui.sday&&parse(ui.sday).getMonth()===m0.getMonth()?ui.sday:(ui.smon?iso(m0):t);
+  const cell=dt=>{const d=iso(dt),es=ev.filter(e=>e.d===d),out=dt.getMonth()!==m0.getMonth(),max=3;
+   return `<div class="mc${out?' out':''}${d===t?' now':''}${d===sel?' on':''}" data-day="${d}"><button class="mcd" data-act="sday" data-v="${d}" aria-label="${esc(fmtD(d))}, ${es.length?es.length+' booked':'nothing booked'}"><span>${dt.getDate()}</span>${es.length?`<i class="mdots">${es.slice(0,4).map(e=>`<em class="dk-${e.k}"></em>`).join('')}</i>`:''}</button>
+   <div class="mcl">${es.slice(0,max).map(e=>`<button class="mev k-${e.k}"${dragA(e)} data-job="${e.j.id}" title="${esc(e.l+': '+e.j.title)}"><span>${e.time?esc(e.time.replace(':00','').replace(' ','').toLowerCase())+' ':''}${esc(e.j.title)}</span></button>`).join('')}${es.length>max?`<button class="mmore" data-act="sday" data-v="${d}">${es.length-max} more</button>`:''}</div></div>`};
+  const dEv=ev.filter(e=>e.d===sel),wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  return `<div class="vh"><h1>${can('viewAll')?'Schedule':'My schedule'}</h1><p class="mute">${can('viewAll')?'Installs':'Your installs'}, vehicle drop-offs and due dates for ${m0.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</p></div>
+  <div class="wk">${sw}<button class="pill" data-act="smon" data-v="-1">← ${new Date(m0.getFullYear(),m0.getMonth()-1,1).toLocaleDateString(undefined,{month:'long'})}</button><button class="pill${!ui.smon?' on':''}" data-act="smon" data-v="0">This month</button><button class="pill" data-act="smon" data-v="1">${new Date(m0.getFullYear(),m0.getMonth()+1,1).toLocaleDateString(undefined,{month:'long'})} →</button>${tip}</div>
+  ${schedTray()}
+  <div class="mgrid" role="grid"><div class="mhd">${wd.map(x=>`<span>${x}</span>`).join('')}</div><div class="mdays">${days.map(cell).join('')}</div></div>
+  <section class="cardx mday" data-day="${sel}"><h2 class="sec">${esc(parse(sel).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}))}${sel===t?' <span>today</span>':''}</h2>${offLine(sel)}
+  <div class="mdl">${dEv.map(e=>evBtn(e,sel)).join('')||'<p class="empty">Nothing booked</p>'}</div></section>`}
+ const base=today();base.setDate(base.getDate()+ui.week*7);
+ const days=[...Array(7)].map((_,i)=>{const d=new Date(base);d.setDate(d.getDate()+i);return iso(d)}),end=parse(days[6]);
  return `<div class="vh"><h1>${can('viewAll')?'Schedule':'My schedule'}</h1><p class="mute">${can('viewAll')?'Installs':'Your installs'}, vehicle drop-offs and due dates for ${parse(days[0]).toLocaleDateString(undefined,{month:'long',day:'numeric'})} to ${end.toLocaleDateString(undefined,{month:'long',day:'numeric'})}</p></div>
- <div class="wk"><button class="pill" data-act="week" data-v="-1">← Back 7 days</button><button class="pill${ui.week===0?' on':''}" data-act="week" data-v="0">From today</button><button class="pill" data-act="week" data-v="1">Forward 7 days →</button></div>
- <div class="week">${days.map(d=>{const es=ev.filter(e=>e.d===d).sort((a,b)=>order[a.k]-order[b.k]);const dt=parse(d);
-  return `<div class="day${d===t?' now':''}"><h3>${dt.toLocaleDateString(undefined,{weekday:'long'})}<span>${dt.toLocaleDateString(undefined,{month:'short',day:'numeric'})}${d===t?' · today':''}</span>${offLine(d)}</h3>
-  ${es.map(e=>`<button class="ev" data-job="${e.j.id}"><span class="k k-${e.k}"><span>${e.l}</span><span>${esc(e.time||'')}</span></span><b>${esc(e.j.title)}</b><span class="cust">${esc(e.j.cust)}</span>${e.k==='install'?offConf(e.j,d):''}<span class="avs" style="margin-top:4px">${e.j.who.map(av).join('')}</span></button>`).join('')||'<p class="empty">Nothing booked</p>'}</div>`}).join('')}</div>`;
+ <div class="wk">${sw}<button class="pill" data-act="week" data-v="-1">← Back 7 days</button><button class="pill${ui.week===0?' on':''}" data-act="week" data-v="0">From today</button><button class="pill" data-act="week" data-v="1">Forward 7 days →</button>${tip}</div>
+ ${schedTray()}
+ <div class="week">${days.map(d=>{const es=ev.filter(e=>e.d===d);const dt=parse(d);
+  return `<div class="day${d===t?' now':''}" data-day="${d}"><h3>${dt.toLocaleDateString(undefined,{weekday:'long'})}<span>${dt.toLocaleDateString(undefined,{month:'short',day:'numeric'})}${d===t?' · today':''}</span>${offLine(d)}</h3>
+  ${es.map(e=>evBtn(e,d)).join('')||'<p class="empty">Nothing booked</p>'}</div>`}).join('')}</div>`;
 }
-
+/* move a job's install, drop-off or due date; null takes it off the schedule */
+function resched(id,k,to){const j=job(+id);if(!j||!canDrag())return false;const key={install:'install',drop:'dropoff',due:'due'}[k];if(!key)return false;
+ const from=j[key]||null;if(from===to)return false;if(!to&&k==='due')return false;
+ const fd=d=>parse(d).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'}),nm=SK[k];
+ ui.undo={id:j.id,k,from,to,unsched:j.unsched||null,unschedFrom:j.unschedFrom||null,due:j.due};
+ if(to){j[key]=to;if(j.unsched===k){delete j.unsched;delete j.unschedFrom}
+  if(k==='install'&&diff(to)>diff(j.due)){j.due=to}
+  log(j,from?`${nm} moved from ${fd(from)} to ${fd(to)}`:`${nm} set for ${fd(to)}`)}
+ else{j[key]=null;j.unsched=k;j.unschedFrom=from;log(j,`${nm} taken off the schedule${from?`, was ${fd(from)}`:''}`)}
+ if(k!=='due'){const crew=j.who.filter(w=>w!==state.me&&P(w).active!==false).map(w=>'@'+fN(P(w).name));
+  j.notes.push({who:state.me,text:to?`${nm} moved to ${fd(to)}${from?` (was ${fd(from)})`:''}.${crew.length?' '+crew.join(' '):''}`:`${nm} is off the schedule until the customer picks a new date.${crew.length?' '+crew.join(' '):''}`,t:Date.now()})}
+ ui.toast=to?`${nm} for #${j.id} moved to ${fd(to)}.`:`${nm} for #${j.id} is waiting for a new date.`;save();return true}
+function undoResched(){const u=ui.undo;if(!u)return false;const j=job(u.id);if(!j)return false;const key={install:'install',drop:'dropoff',due:'due'}[u.k];
+ j[key]=u.from;j.due=u.due;if(u.unsched){j.unsched=u.unsched;j.unschedFrom=u.unschedFrom}else{delete j.unsched;delete j.unschedFrom}
+ if(j.notes.length&&j.notes[j.notes.length-1].who===state.me)j.notes.pop();log(j,`Undid the ${SK[u.k].toLowerCase()} change`);ui.undo=null;ui.toast=null;save();return true}
+/* pointer drag: mouse drags after a small move, touch after a short press */
+(()=>{let st=null,ghost=null,over=null,timer=null,just=0;
+ const clear=()=>{clearTimeout(timer);timer=null;if(ghost)ghost.remove();ghost=null;if(over)over.classList.remove('dropok');over=null;document.body.classList.remove('dragging');delete document.body.dataset.dk;if(st&&st.el)st.el.classList.remove('dragsrc');st=null};
+ const begin=()=>{if(!st)return;st.on=1;const r=st.el.getBoundingClientRect();ghost=st.el.cloneNode(true);ghost.className+=' dragghost';ghost.removeAttribute('data-job');ghost.style.width=Math.min(r.width,260)+'px';document.body.appendChild(ghost);st.el.classList.add('dragsrc');document.body.classList.add('dragging');document.body.dataset.dk=st.k;document.body.dataset.dk=st.k;move(st.x,st.y);if(navigator.vibrate&&st.touch)try{navigator.vibrate(15)}catch(e){}};
+ const move=(x,y)=>{if(!ghost)return;ghost.style.transform=`translate(${x+12}px,${y+10}px)`;const t=document.elementFromPoint(x,y),d=t&&t.closest('[data-day]');const okk=d&&!(d.dataset.day==='none'&&st.k==='due');if(over&&over!==d)over.classList.remove('dropok');over=okk?d:null;if(over)over.classList.add('dropok')};
+ document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('[data-drag]');if(!el||e.button>0)return;const [id,k]=el.dataset.drag.split('|');st={el,id,k,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,touch:e.pointerType!=='mouse',on:0};
+  if(st.touch)timer=setTimeout(begin,380)});
+ document.addEventListener('pointermove',e=>{if(!st)return;st.x=e.clientX;st.y=e.clientY;const far=Math.hypot(e.clientX-st.sx,e.clientY-st.sy);
+  if(!st.on){if(st.touch){if(far>10){clearTimeout(timer);st=null}}else if(far>6)begin();return}e.preventDefault();move(e.clientX,e.clientY)});
+ document.addEventListener('touchmove',e=>{if(st&&st.on)e.preventDefault()},{passive:false});
+ const up=()=>{if(!st)return;const was=st.on,d=over&&over.dataset.day,s0=st;clear();if(!was)return;just=Date.now();
+  if(d&&resched(s0.id,s0.k,d==='none'?null:d)){if(ui.smode==='month'&&d!=='none')ui.sday=d;render()}};
+ document.addEventListener('pointerup',up);document.addEventListener('pointercancel',clear);
+ document.addEventListener('click',e=>{if(Date.now()-just<400&&e.target.closest&&e.target.closest('[data-drag],[data-day]')){e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener('contextmenu',e=>{if(st&&e.target.closest&&e.target.closest('[data-drag]'))e.preventDefault()});
+})();
 function vFloor(){
  const s=stations.find(x=>x.id===ui.station)||stations[0];
  const qOf=x=>vis().filter(j=>j.stage===x.st&&j.station===x.id).sort(byDue);
@@ -2039,12 +2169,17 @@ const ptSeed=()=>[
  {id:'t2',n:'Yard sign, 4 mm coroplast',g:'Signs',ty:'sign',k:'unit',p:18,c:2.4,min:0,setup:0,hr:0.05,shr:0.25,w:24,h:18,tiers:[{min:10,p:12},{min:25,p:9},{min:50,p:7},{min:100,p:5.5}],opts:[{n:'Wire H-stake',k:'each',p:2.5,c:0.9,on:1},{n:'Printed both sides',k:'each',p:3,c:0.6}]},
  {id:'t3',n:'ACM panel, direct print',g:'Signs',ty:'sign',k:'area',p:18,c:5.5,min:60,setup:0,hr:0.05,shr:0.25,w:48,h:24,tiers:[{min:32,p:16},{min:96,p:14}],opts:[{n:'Gloss laminate',k:'area',p:2,c:0.6},{n:'Rounded corners',k:'each',p:5,c:0},{n:'Drill holes and hardware',k:'each',p:15,c:3},{n:'Printed both sides',k:'pct',p:60,c:50}]},
  {id:'t4',n:'Aluminum sign, .040',g:'Signs',ty:'sign',k:'unit',p:38,c:9,min:0,setup:0,hr:0.15,shr:0.25,w:18,h:12,tiers:[{min:10,p:31},{min:25,p:26}],opts:[{n:'Reflective film',k:'area',p:6,c:2.5},{n:'Drill holes and hardware',k:'each',p:6,c:1.5,on:1}]},
- {id:'t5',n:'Cut vinyl lettering',g:'Decals and lettering',ty:'graphics',k:'area',p:9,c:1.2,min:35,setup:0,hr:0.08,shr:0.25,w:48,h:12,tiers:[{min:25,p:8}],opts:[{n:'Small or detailed letters (extra weeding)',k:'pct',p:25,c:0},{n:'Install',k:'area',p:4,c:0}]},
- {id:'t6',n:'Window perf, 50/50',g:'Decals and lettering',ty:'graphics',k:'area',p:11,c:2.8,min:50,setup:0,hr:0.03,shr:0.25,w:60,h:40,tiers:[{min:50,p:10}],opts:[{n:'Optically clear laminate',k:'area',p:2,c:0.7,on:1},{n:'Install',k:'area',p:4,c:0}]},
+ {id:'t5',n:'Cut vinyl lettering',g:'Window graphics',ty:'graphics',k:'area',p:9,c:1.2,min:35,setup:0,hr:0.08,shr:0.25,w:48,h:12,tiers:[{min:25,p:8}],opts:[{n:'Small or detailed letters (extra weeding)',k:'pct',p:25,c:0},{n:'Install',k:'area',p:4,c:0}]},
+ {id:'t6',n:'Window perf, 50/50',g:'Window graphics',ty:'graphics',k:'area',p:11,c:2.8,min:50,setup:0,hr:0.03,shr:0.25,w:60,h:40,tiers:[{min:50,p:10}],opts:[{n:'Optically clear laminate',k:'area',p:2,c:0.7,on:1},{n:'Install',k:'area',p:4,c:0}]},
  {id:'t7',n:'Wall mural',g:'Wall graphics',ty:'graphics',k:'area',p:14,c:3.2,min:150,setup:0,hr:0.04,shr:0.5,w:144,h:96,tiers:[{min:100,p:12.5}],opts:[{n:'Matte laminate',k:'area',p:2,c:0.6,on:1},{n:'Install',k:'area',p:3,c:0,on:1},{n:'Wall prep and patching',k:'flat',p:150,c:0}]},
  {id:'t8',web:0,n:'Channel letters, front lit',g:'Channel letters',ty:'sign',k:'letter',p:14,c:5.5,min:1500,setup:0,hr:1.5,shr:2,lh:18,ln:10,tiers:[{min:200,p:12.5}],opts:[{n:'Raceway mount',k:'flat',p:450,c:180,on:1},{n:'Permit and drawings',k:'flat',p:250,c:75,on:1},{n:'Install',k:'each',p:35,c:0,on:1}]},
- {id:'t9',n:'Magnetic sign, 30 mil',g:'Vehicle',ty:'graphics',k:'unit',p:55,c:11,min:0,setup:0,hr:0.15,shr:0.25,w:24,h:12,tiers:[{min:2,p:45},{min:10,p:38}],opts:[{n:'Rounded corners',k:'each',p:0,c:0,on:1}]}];
-const ptpls=()=>{const s=state.settings;if(!Array.isArray(s.ptpl))s.ptpl=ptSeed();return s.ptpl};
+ {id:'t9',n:'Magnetic sign, 30 mil',g:'Magnets',ty:'graphics',k:'unit',p:55,c:11,min:0,setup:0,hr:0.15,shr:0.25,w:24,h:12,tiers:[{min:2,p:45},{min:10,p:38}],opts:[{n:'Rounded corners',k:'each',p:0,c:0,on:1}]},
+ {id:'t10',n:'T-shirt, screen print',g:'T-shirts',ty:'graphics',k:'unit',q:24,p:18,c:4.25,min:0,setup:0,hr:0.03,shr:0.5,w:12,h:14,tiers:[{min:24,p:14},{min:48,p:12.5},{min:100,p:10}],opts:[{n:'Print on the back too',k:'each',p:4,c:0.9},{n:'Each extra ink color',k:'each',p:1.25,c:0.25},{n:'2XL and bigger',k:'each',p:3,c:2},{n:'Screen setup, per color',k:'flat',p:25,c:8,on:1}]},
+ {id:'t11',n:'T-shirt, full color transfer',g:'T-shirts',ty:'graphics',k:'unit',q:12,p:20,c:7,min:0,setup:0,hr:0.06,shr:0.25,w:11,h:11,tiers:[{min:12,p:17},{min:48,p:14}],opts:[{n:'Print on the back too',k:'each',p:7,c:2},{n:'2XL and bigger',k:'each',p:3,c:2}]}];
+const ptpls=()=>{const s=state.settings;if(!Array.isArray(s.ptpl)){s.ptpl=ptSeed();s.ptg2=1}
+ if(!s.ptg2){s.ptg2=1;const ren={'Decals and lettering':'Window graphics','Vehicle':'Magnets'};s.ptpl.forEach(t=>{if(ren[t.g])t.g=ren[t.g]});if(!s.ptpl.some(t=>/shirt/i.test(t.g||'')))s.ptpl.push(...ptSeed().filter(t=>t.g==='T-shirts'))}
+ return s.ptpl};
+const ptGroups=()=>[...new Set(ptpls().map(t=>t.g||'Other'))];
 const PT=id=>ptpls().find(t=>t.id===id);
 const ptEdit=()=>P(state.me).acct!=='employee'&&can('price');
 const r2=n=>Math.round(n*100)/100;
@@ -2052,7 +2187,7 @@ const nF=n=>(+n||0).toLocaleString(undefined,{maximumFractionDigits:2});
 const ptLow=t=>Math.min(+t.p||0,...(t.tiers||[]).map(x=>+x.p||0));
 const ptFrom=t=>`${(t.tiers||[]).length?'from ':''}${money2(ptLow(t))} ${PTK[t.k][2]}`;
 function ptIn(t,b='pti'){const all=ui[b]||(ui[b]={});
- return all[t.id]||(all[t.id]={w:t.w||24,h:t.h||18,len:t.len||10,lh:t.lh||12,qty:t.k==='letter'?(t.ln||8):1,opt:Object.fromEntries((t.opts||[]).map((o,j)=>[j,o.on?1:0]))})}
+ return all[t.id]||(all[t.id]={w:t.w||24,h:t.h||18,len:t.len||10,lh:t.lh||12,qty:t.k==='letter'?(t.ln||8):(+t.q||1),opt:Object.fromEntries((t.opts||[]).map((o,j)=>[j,o.on?1:0]))})}
 function ptCalc(t,i){
  const q=Math.max(1,Math.min(100000,Math.round(+i.qty||1))),W=Math.max(0,+i.w||0),H=Math.max(0,+i.h||0);
  const per=t.k==='area'?W*H/144:t.k==='length'?Math.max(0,+i.len||0):t.k==='letter'?Math.max(0,+i.lh||0):1,meas=per*q;
@@ -2103,19 +2238,19 @@ function ptEditor(t){const u=PTK[t.k],groups=[...new Set(ptpls().map(x=>x.g).fil
  ${(t.opts||[]).map((o,j)=>`<div class="ptorow"><input id="pto-${j}-n" data-pto="${j}|n" value="${esc(o.n)}" aria-label="Option name"><select id="pto-${j}-k" data-pto="${j}|k" aria-label="How it is charged">${Object.entries(POK).map(([k,l])=>`<option value="${k}"${o.k===k?' selected':''}>${l}</option>`).join('')}</select><input type="text" inputmode="decimal" id="pto-${j}-p" data-pto="${j}|p" value="${esc(o.p)}" aria-label="Price"><input type="text" inputmode="decimal" id="pto-${j}-c" data-pto="${j}|c" value="${esc(o.c??0)}" aria-label="Your cost"><label class="ptcb"><input type="checkbox" id="pto-${j}-on" data-pto="${j}|on"${o.on?' checked':''}><span class="sr">Checked to start</span></label><button class="x sm" data-act="ptodel" data-v="${j}" aria-label="Remove ${esc(o.n)}">×</button></div>`).join('')}
  <button class="pill sm" data-act="ptoadd">+ Add an option</button>
  <div class="acts"><button class="pill" data-act="ptdup">Make a copy</button><button class="pill danger" data-act="ptdel">Delete this template</button></div></div>`}
-function vPricing(){const all=ptpls(),ed=ptEdit();
- const head=`<div class="vh"><h1>Price templates</h1><p class="mute">Set up how you price each product once. Pick one, type the size and how many, and it works out the price${can('price')?', your cost and profit':''}. On a quote, choose it under <b>Add from price list</b>. For vehicle wraps, use the <a class="linkb" href="#plan">Wrap planner</a>.</p></div>`;
- if(!all.length)return head+`<div class="nxe"><b>No price templates yet.</b>${ed?'<button class="btn" data-act="ptnew">+ New template</button>':''}</div>`;
- const t=PT(ui.ptsel)||all[0];ui.ptsel=t.id;const i=ptIn(t),x=ptCalc(t,i),groups=[...new Set(all.map(z=>z.g||'Other'))];
+function ptPanel(all,ed){
+ const t=all.find(z=>z.id===ui.ptsel)||all[0];ui.ptsel=t.id;const i=ptIn(t),x=ptCalc(t,i);
  const qs=state.quotes.filter(q=>['draft','sent'].includes(q.status));if(ui.ptq&&!qs.some(q=>q.id===ui.ptq))ui.ptq='';
- return head+`<div class="ptw"><aside class="cardx ptl">${groups.map(g=>`<h3 class="ptg">${esc(g)}</h3>${all.filter(z=>(z.g||'Other')===g).map(z=>`<button class="ptb${z.id===t.id?' on':''}" data-act="ptsel" data-v="${esc(z.id)}" aria-pressed="${z.id===t.id}"><b>${esc(z.n)}</b><small>${esc(ptFrom(z))}</small></button>`).join('')}`).join('')}
- ${ed?'<button class="pill" data-act="ptnew" style="margin-top:12px;width:100%">+ New template</button>':''}</aside>
- <section class="cardx ptm"><div class="ch"><h2 class="sec">${esc(t.n)} <span>${esc(PTK[t.k][0])}</span></h2>${ed?`<button class="pill sm" data-act="pted" aria-expanded="${!!ui.pted}">${ui.pted?'Done editing':'Edit template'}</button>`:''}</div>
+ return `<div class="ptw"><aside class="cardx ptl">${all.map(z=>`<button class="ptb${z.id===t.id?' on':''}" data-act="ptsel" data-v="${esc(z.id)}" aria-pressed="${z.id===t.id}"><b>${esc(z.n)}</b><small>${esc(ptFrom(z))}</small></button>`).join('')}
+ ${ed?'<button class="pill" data-act="ptnew" style="margin-top:12px;width:100%">+ New product</button>':''}</aside>
+ <section class="cardx ptm"><div class="ch"><h2 class="sec">${esc(t.n)} <span>${esc(PTK[t.k][0])}</span></h2>${ed?`<button class="pill sm" data-act="pted" aria-expanded="${!!ui.pted}">${ui.pted?'Done editing':'Edit prices'}</button>`:''}</div>
   ${ui.pted&&ed?ptEditor(t):''}
   <div class="ptin">${ptInputs('pt',t,i)}</div>
   ${ptResult(t,x)}${ptLines(x)}
   ${can('sales')?`<div class="acts ptqa"><label class="f">Add it to<select id="pt-q">${[['','A new quote'],...qs.map(q=>[q.id,`${q.id} · ${cName(q.cid)}${q.title?' · '+q.title:''}`])].map(([v,n])=>`<option value="${esc(v)}"${(ui.ptq||'')===v?' selected':''}>${esc(n)}</option>`).join('')}</select></label><button class="btn" data-act="ptq">Add to quote</button></div>`:''}
  </section></div>`}
+/* the old Price templates page now opens the matching tab of the price calculator */
+function vPricing(){const p=plOf(),g=ptGroups();if(!/^g:/.test(p.tab)&&g.length)p.tab='g:'+g[0];return vPlan()}
 function tqBox(isQ){const t=PT(ui.tqt);if(!t)return '';const i=ptIn(t),x=ptCalc(t,i);
  return `<div class="calc tqb"><div class="ch"><b>${esc(t.n)}</b><button class="x sm" data-act="tqx" aria-label="Close template">×</button></div>
  ${ptInputs('tq',t,i)}
@@ -2132,7 +2267,7 @@ const ptAct=(a,v)=>{
   const d0=getDoc('q',id);ptCalc(t,ptIn(t)).lines.forEach(l=>d0.items.push(L(l.d,l.qty,l.price,l.u)));ui.ptq=id;ui.doc=['q',id];ui.cust=null;ui.open=null;ui.prev=false;return true}
  if(!ptEdit())return false;
  const t=PT(ui.ptsel);
- if(a==='ptnew'){const n={id:'t'+Date.now().toString(36),n:'New product',g:t?t.g:'Other',ty:'sign',k:'area',p:10,c:2,min:0,setup:0,hr:0.03,shr:0.25,w:24,h:18,tiers:[],opts:[]};ptpls().push(n);ui.ptsel=n.id;ui.pted=true;return true}
+ if(a==='ptnew'){const pg=/^g:/.test(plOf().tab)?plOf().tab.slice(2):'';const n={id:'t'+Date.now().toString(36),n:'New product',g:pg||(t?t.g:'Other'),ty:'sign',k:'area',p:10,c:2,min:0,setup:0,hr:0.03,shr:0.25,w:24,h:18,tiers:[],opts:[]};ptpls().push(n);ui.ptsel=n.id;ui.pted=true;return true}
  if(!t)return false;
  if(a==='ptdup'){const n=JSON.parse(JSON.stringify(t));n.id='t'+Date.now().toString(36);n.n=t.n+' (copy)';ptpls().splice(ptpls().indexOf(t)+1,0,n);ui.ptsel=n.id;return true}
  if(a==='ptdel'){if(!confirm(`Delete the “${t.n}” template? Quotes you already made keep their prices.`))return false;ptpls().splice(ptpls().indexOf(t),1);ui.ptsel=null;ui.pted=false;return true}
@@ -2147,7 +2282,7 @@ const ptInput=t=>{const id=t.id||'';
  if(m){const tp=PT(m[1]==='pt'?ui.ptsel:m[1]==='tq'?ui.tqt:m[1]==='so'?ui.sot:ui.pot);if(!tp)return true;const i=ptIn(tp,m[1]==='po'?'poi':m[1]==='so'?'soi':'pti'),k=m[2];if(/^o\d+$/.test(k))i.opt[+k.slice(1)]=t.checked?1:0;else i[k]=t.value;keepFocus(t,render);return true}
  if(!/^pt[eto]-/.test(id))return false;
  const tp=PT(ui.ptsel);if(!tp||!ptEdit())return true;
- if(id.startsWith('pte-')){const k=id.slice(4);tp[k]=k==='web'?(t.checked?1:0):t.value;if(k==='k'){delete (ui.pti||{})[tp.id]}save();keepFocus(t,render);return true}
+ if(id.startsWith('pte-')){const k=id.slice(4);tp[k]=k==='web'?(t.checked?1:0):t.value;if(k==='g'&&/^g:/.test(plOf().tab))plOf().tab='g:'+(t.value||'Other');if(k==='k'){delete (ui.pti||{})[tp.id]}save();keepFocus(t,render);return true}
  if(t.dataset.ptt){const [j,k]=t.dataset.ptt.split('|'),x=tp.tiers[+j];if(x)x[k]=t.value;save();keepFocus(t,render);return true}
  if(t.dataset.pto){const [j,k]=t.dataset.pto.split('|'),o=tp.opts[+j];if(o)o[k]=k==='on'?(t.checked?1:0):t.value;save();keepFocus(t,render);return true}
  return true};
@@ -2454,7 +2589,7 @@ function vWelcome(){
     <div class="wproof"><div class="wvan"></div><div><b style="font-size:14px">Proof v2 · Van wrap</b><p style="margin:4px 0 8px;font-size:12.5px">Bayside Auto</p><span class="wstamp">APPROVED</span></div></div></article>
    <article class="wcard"><div><h3>Installs on a calendar</h3><p>The week's installs by crew, with the address and a route for the day.</p></div>
     <div class="wviz"><div class="wrow"><span class="wt">8:00</span><span><b>Pine Plumbing</b><small>Luis, Dre</small></span></div><div class="wrow"><span class="wt">1:30</span><span><b>Hale Dental</b><small>Luis</small></span></div></div></article>
-   <article class="wcard or"><div><h3>Wrap planner</h3><p>Pick the vehicle and the coverage, and get the panels, the vinyl and the price.</p></div>
+   <article class="wcard or"><div><h3>Price calculator</h3><p>Price a wrap or lettering job: pick the vehicle, check the sizes, and get the film, the shop time and the price.</p></div>
     <div class="wviz"><div class="wrow"><span><b>Ford Transit 148"</b><small>Full wrap · 3M IJ180</small></span><span class="wamt">$3,650</span></div><div class="wpills"><span>142 ft vinyl</span><span class="o">9 panels</span><span class="g">41% profit</span></div></div></article>
    <article class="wcard w3"><div><h3>Materials and inventory</h3><p>See what's on the shelf. Anyone on the crew can flag a roll that's running low, and you see the list to order.</p></div>
     <div class="wviz"><div class="wrow"><span><b>3M 1080 Gloss Black</b><small>1 roll left · flagged by Jay</small></span><span class="wch r">Order</span></div><div class="wrow"><span><b>Avery MPI 1105</b><small>4 rolls</small></span><span class="wch">OK</span></div></div></article>
@@ -2602,7 +2737,7 @@ function vEstore(){const st=sto(),ed=ptEdit(),ps=ptpls(),so=worders().filter(w=>
  <section class="cardx"><div class="ch"><h2 class="sec">Your store link</h2>${ed?`<button class="sosw${st.open?' on':''}" data-act="sotog" role="switch" aria-checked="${!!st.open}"><i></i>${st.open?'Store is open':'Store is closed'}</button>`:`<span class="chip ${st.open?'up':'dn'}">${st.open?'Open':'Closed'}</span>`}</div>
   <div class="plink"><input readonly value="${esc(storeUrl())}" aria-label="Store link"><button class="pill" data-act="socopy">Copy link</button><a class="btn" href="#store" data-sfrom="1">Open the store</a></div>
   <p class="note-s">Put this link on your website, in your email signature and on your social pages.</p></section>
- <section class="cardx"><div class="ch"><h2 class="sec">Products <span>${ps.filter(t=>t.web!==0).length} of ${ps.length} in the store</span></h2><a class="va" href="#pricing">Change prices →</a></div>
+ <section class="cardx"><div class="ch"><h2 class="sec">Products <span>${ps.filter(t=>t.web!==0).length} of ${ps.length} in the store</span></h2><a class="va" href="#pricing">Change prices in the price calculator →</a></div>
   <p class="note-s">Every price template can be sold here. Turn off the ones that need a site visit or a custom quote.</p>
   <ul class="list sol">${ps.map(t=>`<li class="li"><label class="soon"><input type="checkbox" data-sot="${esc(t.id)}"${t.web!==0?' checked':''}${ed?'':' disabled'} aria-label="Sell ${esc(t.n)} in the store"></label>${stTile(t)}<span class="grow"><b>${esc(t.n)}</b><small>${esc(t.g||'')} · ${esc(ptFrom(t))}</small>${ed?`<input class="sodesc" data-sod="${esc(t.id)}" value="${esc(t.sdesc||'')}" placeholder="Short description customers see" aria-label="Store description for ${esc(t.n)}">`:t.sdesc?`<small>${esc(t.sdesc)}</small>`:''}</span></li>`).join('')}</ul></section>
  <section class="cardx"><h2 class="sec">Store page and checkout</h2>
@@ -2891,7 +3026,7 @@ document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest(
 
 /* square footage calculator (quotes and invoices) */
 function calcRes(){
- const c=ui.calc||(ui.calc={m:'veh',veh:6,cov:0,w:48,h:96,n:1,it:'',waste:10});
+ const c=ui.calc||(ui.calc={m:'veh',veh:Math.max(0,VM.findIndex(v=>v[0]==='thr')),cov:0,w:48,h:96,n:1,it:'',waste:10});
  const sq=cat().map((x,i)=>({x,i})).filter(o=>/sq ?ft/i.test(o.x.u)),o=sq.find(o=>String(o.i)===String(c.it))||sq[0];
  let area,label;
  if(c.m==='veh'){const v=vehicles[+c.veh]||vehicles[0],cv=covs[+c.cov]||covs[0];area=v[1]*cv[1];label=`${v[0].toLowerCase()}, ${cv[0].toLowerCase()}`}
@@ -3147,10 +3282,75 @@ const imgOf=g=>g.src||(g.o?photo(g.o):'');
 /* machine time estimates */
 const estDef=j=>{const p=+j.price||800,r=j.type==='wrap'?1400:j.type==='sign'?1800:1600,pr=Math.min(8,Math.max(.5,Math.round(p/r*2)/2));return {print:pr,finish:Math.min(4,Math.max(.5,Math.round(pr*.5*2)/2))}};
 
-/* wrap planner data: name, side length ft, side height in, back [w,h] in, hood+roof sq ft */
-const WV=[['Compact car',13.5,44,[64,40],38],['Sedan',15.5,48,[68,42],46],['SUV or crossover',16,58,[70,50],52],['Pickup, crew cab',19,56,[70,36],48],['Minivan',16.5,62,[70,52],56],
- ['Cargo van, standard roof',19.5,78,[70,70],66],['Cargo van, high roof',22,92,[70,82],80],['Box truck, 16 ft',23,102,[92,96],0],['Step van, 18 ft',24,104,[88,94],92],['Trailer, 24 ft',24,96,[96,96],0]];
-const WC=[['Full wrap',1,1,1],['Three-quarter wrap',.75,1,0],['Half wrap',.5,1,0],['Spot graphics',.25,0,0]];
+/* wrap planner vehicles: id, group, name, side length in, side height in (flat, curves and pillars included), back w,h, hood w,l, roof w,l, bumper width, words that match it */
+const VG={car:'Cars',suv:'SUVs',pick:'Pickups',van:'Vans',box:'Box trucks and step vans',trl:'Trailers'};
+const VM=[
+ ['civic','car','Compact car (Civic, Corolla)',184,40,58,32,58,42,48,52,74,'civic, corolla, sentra, elantra, mazda 3, jetta'],
+ ['camry','car','Midsize car (Camry, Accord)',193,42,60,34,60,44,50,56,76,'camry, accord, altima, sonata, malibu, fusion, sedan'],
+ ['tm3','car','Tesla Model 3',185,42,58,32,58,38,0,0,74,'model 3'],
+ ['tmy','suv','Tesla Model Y',187,46,60,40,60,38,0,0,76,'model y'],
+ ['rav4','suv','Small SUV (RAV4, CR-V, Escape)',182,46,62,42,60,40,52,62,76,'rav4, crv, cr-v, escape, rogue, equinox, tucson, cx-5, crossover'],
+ ['wrang','suv','Jeep Wrangler, 4 door',188,44,62,44,58,38,56,60,74,'wrangler, jeep'],
+ ['bronco','suv','Ford Bronco, 4 door',190,44,64,44,62,40,56,64,76,'bronco'],
+ ['expl','suv','Midsize SUV (Explorer, Highlander)',199,48,64,44,62,46,56,74,78,'explorer, highlander, pilot, durango, traverse, suv'],
+ ['tahoe','suv','Large SUV (Tahoe, Expedition)',211,50,66,46,66,50,60,88,80,'tahoe, suburban, expedition, yukon, escalade'],
+ ['tacoma','pick','Midsize pickup (Tacoma, Colorado)',212,44,60,22,62,46,56,54,76,'tacoma, colorado, ranger, frontier, canyon, gladiator'],
+ ['f150','pick','Half-ton crew cab (F-150, Ram 1500, Silverado 1500)',232,46,64,22,68,52,60,58,80,'f-150, ram 1500, silverado 1500, sierra 1500, tundra, pickup, silverado, sierra'],
+ ['f250','pick','Heavy-duty crew cab (F-250, Ram 2500, Silverado 2500)',250,50,68,24,72,56,62,60,82,'f-250, f-350, f-450, ram 2500, ram 3500, silverado 2500, silverado 3500, sierra 2500, sierra 3500'],
+ ['tconn','van','Ford Transit Connect',190,50,56,48,56,30,58,100,72,'transit connect'],
+ ['smvan','van','Small cargo van (NV200, ProMaster City)',187,50,54,46,52,28,56,96,70,'nv200, city express, promaster city'],
+ ['tlr','van','Ford Transit, low roof 130 in.',219,60,66,56,64,26,66,150,78,'transit low roof, transit 150'],
+ ['tmr','van','Ford Transit, medium roof 148 in.',236,74,66,68,64,26,66,170,78,'transit medium roof, transit mid roof, transit 250, transit 350, ford transit'],
+ ['thr','van','Ford Transit, high roof 148 in.',236,88,66,76,64,26,66,170,78,'transit high roof'],
+ ['thrx','van','Ford Transit, high roof extended',264,88,66,76,64,26,66,198,78,'transit extended, transit 148 el'],
+ ['pm118','van','Ram ProMaster, low roof 118 in.',194,72,70,66,68,26,70,132,80,'promaster 118, promaster low roof'],
+ ['pm136','van','Ram ProMaster, high roof 136 in.',213,86,70,76,68,26,70,150,80,'promaster 136, promaster 1500, promaster'],
+ ['pm159','van','Ram ProMaster, high roof 159 in.',236,86,70,76,68,26,70,174,80,'promaster 159, promaster 2500, promaster 3500'],
+ ['pm159x','van','Ram ProMaster, 159 in. extended',250,86,70,76,68,26,70,188,80,'promaster extended'],
+ ['sp144','van','Mercedes Sprinter 144 in., standard roof',234,66,64,62,60,28,64,160,78,'sprinter standard roof, sprinter low roof'],
+ ['sp144h','van','Mercedes Sprinter 144 in., high roof',234,82,64,74,60,28,64,160,78,'sprinter 144, sprinter high roof, sprinter'],
+ ['sp170','van','Mercedes Sprinter 170 in., high roof',274,82,64,74,60,28,64,200,78,'sprinter 170'],
+ ['expr','van','Chevy Express or GMC Savana',224,58,64,52,62,36,64,150,80,'chevy express, express 2500, express 3500, savana, econoline'],
+ ['box12','box','Box truck, 12 ft',144,84,90,80,90,22,0,0,0,''],
+ ['box16','box','Box truck, 16 ft',192,90,92,86,92,26,0,0,0,''],
+ ['box20','box','Box truck, 20 ft',240,96,96,90,96,28,0,0,0,''],
+ ['box26','box','Box truck, 24 to 26 ft',306,102,98,96,98,30,0,0,0,''],
+ ['step14','box','Step van, 14 ft',252,92,86,90,86,40,0,0,0,''],
+ ['step18','box','Step van or food truck, 18 ft',300,96,88,94,88,42,0,0,0,''],
+ ['step22','box','Step van or food truck, 22 ft',348,98,90,96,90,44,0,0,0,''],
+ ['tr12','trl','Enclosed trailer, 6 × 12 ft',144,72,76,72,76,72,0,0,0,''],
+ ['tr16','trl','Enclosed trailer, 7 × 16 ft',192,78,84,78,84,78,0,0,0,''],
+ ['tr20','trl','Enclosed trailer, 8.5 × 20 ft',240,84,100,84,100,84,0,0,0,''],
+ ['tr24','trl','Enclosed trailer, 8.5 × 24 ft',288,84,100,84,100,84,0,0,0,''],
+ ['tr53','trl','Semi trailer, 53 ft',636,108,100,108,0,0,0,0,0,'']];
+const VCUST=['c','van','Custom size',200,60,66,60,60,30,64,140,76,''];
+const vmOf=id=>id==='c'?VCUST:VM.find(v=>v[0]===id);
+const vNorm=x=>String(x||'').toLowerCase().replace(/-/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+function vmMatch(t){const raw=String(t||'').toLowerCase(),T=vNorm(t).split(' ');if(!T[0])return null;
+ const ft=+((raw.match(/(\d{1,2})\s*(?:ft|foot|feet|')/)||[])[1]||0),len=v=>+(((v[2].match(/(\d+)\s*ft/g)||[]).pop()||'0').replace(/\D/g,''));
+ const fam=re=>{const l=VM.filter(v=>re.test(v[2].toLowerCase()));if(!l.length)return null;return (ft?l.reduce((a,b)=>Math.abs(len(b)-ft)<Math.abs(len(a)-ft)?b:a):l[Math.floor((l.length-1)/2)])[0]};
+ let r=null;
+ if(/step ?van|food truck|grumman|morgan olson|\bp-?\d{3,4}\b/.test(raw))r=fam(/step van|food truck/);
+ else if(/semi|dry van|53 ?ft/.test(raw))r=fam(/semi/);
+ else if(/trailer/.test(raw))r=fam(/^(?!.*semi).*trailer/);
+ else if(/box truck|box van|cube van|\bnpr\b|\bnqr\b|e-?450|cutaway|straight truck|moving truck/.test(raw))r=fam(/box truck/);
+ if(r)return r;
+ let best=null,bl=0;VM.forEach(v=>String(v[12]||'').split(',').map(vNorm).filter(Boolean).forEach(ph=>{const P=ph.split(' ');let i=0;for(const tk of T){if(tk===P[i])i++;if(i===P.length)break}if(i===P.length&&ph.length>bl){bl=ph.length;best=v[0]}}));return best}
+function vPanels(v){const g=v[1],P=[],a=(k,n,w,h)=>{if(w>0&&h>0)P.push({k,n,w,h})};
+ a('D','Driver side',v[3],v[4]);a('P','Passenger side',v[3],v[4]);
+ a('B',g==='pick'?'Tailgate':g==='car'?'Back and trunk':g==='suv'?'Back and liftgate':'Back doors',v[5],v[6]);
+ a('H',g==='box'?(/step|food/i.test(v[2])?'Front and nose':'Front of the box'):g==='trl'?'Front':'Hood',v[7],v[8]);
+ a('R','Roof',v[9],v[10]);
+ if(v[11]){a('F','Front bumper',v[11],16);a('RB','Rear bumper',v[11],14)}
+ if(g==='box'&&/box truck/i.test(v[2])){a('CD','Cab door, driver',34,38);a('CP','Cab door, passenger',34,38)}
+ return P}
+const vFull=v=>{const c=covSet(v,'full');return vPanels(v).reduce((a,x)=>a+(c.on[x.k]?x.w*x.h/144:0),0)};
+const WCV=[['full','Full wrap'],['noroof','Full wrap, no roof'],['34','Three-quarter wrap'],['half','Half wrap'],['sb','Sides and back'],['pick','Panels I pick']];
+function covSet(v,cov){const g=v[1],bump=g==='car'||g==='suv',all=vPanels(v).map(x=>x.k),on={},nb=k=>bump||!['F','RB'].includes(k);
+ const pick=ks=>all.forEach(k=>on[k]=ks.includes(k)?1:0);
+ if(cov==='full')pick(all.filter(nb));else if(cov==='noroof')pick(all.filter(k=>k!=='R'&&nb(k)));
+ else if(cov==='34')pick(['D','P','B'].concat(bump?['RB']:[]));else if(cov==='half'||cov==='sb')pick(['D','P','B']);else pick(all.filter(nb));
+ return {on,sf:cov==='34'?.75:cov==='half'?.5:1}}
 const matRate={'Printed wrap film with laminate':3.1,'Color change film':4.2,'Cut vinyl lettering':1.4,'Window perf with laminate':2.2,'ACM panel, direct print':4.6,'Aluminum sign, 2 sided':9.5,'Banner, hemmed and grommeted':1.1,'Wall mural film':2.6,'Yard sign with stake':3.4,'Fleet decal set, per van':70,'DOT numbers and door logos, per truck':45,'Channel letter, 18 in., lit':210};
 
 function seedFeat(st){
@@ -3227,125 +3427,238 @@ function initFeat(st){
 }
 
 /* ---------- 1. wrap job planner: panels, film, roll layout and price ---------- */
-const plDef=()=>({veh:6,cov:0,roll:54,ov:1,bl:2,waste:10,rl:150,film:'s1',lam:'s2',job:'',qty:1,clen:16,ch:56,cbw:68,cbh:44,croof:48,art:'new',dh:4,cx:'1',rem:0,perf:0,perfsq:20,chrome:0,rush:0,pst:'max',over:''});
-const plOf=()=>{if(!ui.pl)ui.pl=plDef();else if(ui.pl.qty==null)Object.assign(ui.pl,{...plDef(),...ui.pl});return ui.pl};
+const LPK=[['name','Company name','Company name, both sides',{t:'Your Company',h:8,q:2}],['phone','Phone number','Phone number, both sides',{t:'555-0100',h:5,q:2}],
+ ['web','Website','Website, back doors',{t:'yourcompany.com',h:3,q:1}],['dot','USDOT number','USDOT number, both doors',{t:'USDOT 1234567',h:3,q:2}],
+ ['logo','Door logo','Door logo, both doors',{t:'',w:24,h:18,q:2,k:'print'}],['lic','License number','License number, both sides',{t:'LIC #123456',h:2,q:2}],
+ ['rear','Rear window','Rear window lettering',{t:'yourcompany.com',h:3,q:1}],['gate','Tailgate','Tailgate lettering',{t:'Your Company',h:6,q:1}],['other','Something else','Lettering',{t:'',w:24,h:12,q:1}]];
+const liNew=k=>{const x=LPK.find(y=>y[0]===k)||LPK[LPK.length-1];return {n:x[2],t:'',w:'',h:6,q:1,c:1,k:'cut',d:0,...x[3]}};
+const plDef=()=>({tab:'wrap',vm:'thr',cov:'noroof',on:null,sf:1,sz:{},roll:54,ov:1,bl:2,waste:10,rl:150,film:'s1',lam:'s2',job:'',qty:1,art:'new',dh:4,cx:'1',rem:0,perf:0,perfsq:20,chrome:0,rush:0,pst:'max',over:'',
+ li:[liNew('name'),liNew('phone')],lq:1,lart:'have',ldh:1,lins:'1',lvin:'s6',lrush:0,lover:''});
+const plOf=()=>{let p=ui.pl;if(!p)p=ui.pl=plDef();else if(p.vm==null||!p.li){const d=plDef();Object.assign(p,{...d,...p,vm:p.vm||d.vm,li:p.li||d.li,tab:p.tab||'wrap'})}
+ if(!WCV.some(c=>c[0]===p.cov)){p.cov='full';p.on=null}
+ if(!p.on){const c=covSet(planVeh(p),p.cov);p.on=c.on;p.sf=c.sf}return p};
 const films=()=>state.stock.filter(s=>/wrap film|color change/i.test(s.cat));
 const lams=()=>state.stock.filter(s=>/laminate/i.test(s.cat));
+const cutV=()=>state.stock.filter(s=>/cut vinyl/i.test(s.cat));
 const WPR=[['sq','Printed wrap, per sq ft',12],['cc','Color change, per sq ft',10],['design','Design, per hour',85],['install','Install, per hour',95],['prep','Wash and prep, per vehicle',75],['rem','Remove old wrap, per sq ft',3],['perf','Window perf, per sq ft',9],['chrome','Chrome delete, per vehicle',150],
- ['spd','Install speed, sq ft per hour',30],['remspd','Removal speed, sq ft per hour',40],['prt','Print and laminate, sq ft per hour',120],['fleet','Fleet discount, 3+ vehicles (%)',10],['rush','Rush charge (%)',25],['margin','Target margin (%)',50]];
-const wpR=()=>{const s=state.settings;if(!s.wp){const pc=n=>(cat().find(x=>x.n===n)||{}).p;s.wp=Object.fromEntries(WPR.map(([k,,d])=>[k,d]));
- Object.assign(s.wp,{sq:pc('Printed wrap film with laminate')||12,cc:pc('Color change film')||10,design:pc('Design time')||85,install:pc('Install labor')||95,prep:pc('Vehicle wash and prep')||75})}return s.wp};
+ ['spd','Install speed, sq ft per hour',30],['remspd','Removal speed, sq ft per hour',40],['prt','Print and laminate, sq ft per hour',120],['fleet','Fleet discount, 3+ vehicles (%)',10],['rush','Rush charge (%)',25],['margin','Target margin (%)',50],
+ ['lcut','Cut vinyl lettering, per sq ft per color',9],['ldec','Printed decal, per sq ft',12],['ldet','Script or detailed cut, extra (%)',30],['lset','Art setup, per job',35],['lmin','Smallest lettering job',85],['weed','Weeding speed, sq ft per hour',20],['lpc','Install time, minutes per piece',15]];
+const RK={wrap:['sq','cc','design','install','prep','rem','perf','chrome','spd','remspd','prt','fleet','rush','margin'],let:['lcut','ldec','ldet','lset','lmin','design','install','weed','lpc','prt','fleet','rush','margin']};
+const wpR=()=>{const s=state.settings;if(!s.wp){const pc=n=>(cat().find(x=>x.n===n)||{}).p;s.wp={};
+ Object.assign(s.wp,{sq:pc('Printed wrap film with laminate')||12,cc:pc('Color change film')||10,design:pc('Design time')||85,install:pc('Install labor')||95,prep:pc('Vehicle wash and prep')||75})}
+ WPR.forEach(([k,,d])=>{if(s.wp[k]==null)s.wp[k]=d});return s.wp};
 const CXN={'0.8':'Easy, flat sides','1':'Normal','1.3':'Hard, deep curves and rivets'};
-function planVeh(p){return p.veh==='c'?['Custom vehicle',+p.clen||0,+p.ch||0,[+p.cbw||0,+p.cbh||0],+p.croof||0]:WV[+p.veh]||WV[0]}
+const nf=n=>(Math.round((+n||0)*10)/10).toLocaleString();
+function planVeh(p){return vmOf(p.vm)||vmOf('thr')}
+function planPanels(p){const sz=p.sz||{},on=p.on||{},sf=+p.sf||1;
+ return vPanels(planVeh(p)).map(x=>{const o=sz[x.k],w=o&&+o[0]>0?+o[0]:x.w,h=o&&+o[1]>0?+o[1]:x.h,side=x.k==='D'||x.k==='P',cw=side?Math.round(w*sf):w,u=!!on[x.k];
+  return {...x,w,h,raw:o,side,cw,on:u,edited:!!o,area:u?cw*h/144:0}})}
+function planFromJob(p,s){if(!s)return p;const t=(s.spec.Vehicle||'')+' '+s.title,id=vmMatch(t);if(id){p.vm=id;p.sz={}}
+ const cv=String(s.spec.Coverage||s.title).toLowerCase();
+ const cov=/no roof|roof excluded|without (the )?roof/.test(cv)?'noroof':/3\/4|three.quarter/.test(cv)?'34':/doors|bed sides|tailgate|sides and back/.test(cv)?'sb':/half|partial/.test(cv)?'half':/full|color change|wrap/.test(cv)?'full':p.cov;
+ const c=covSet(planVeh(p),cov);p.cov=cov;p.on=c.on;p.sf=c.sf;
+ if(/color change/i.test(s.title+' '+(s.spec.Film||''))){const cc=films().find(f=>/color/i.test(f.cat));if(cc)p.film=cc.id}
+ const q=(s.title.match(/(\d+)\s+(?:[\w-]+\s+){0,3}(?:vans|trucks|vehicles|cars|pickups)/i)||s.title.match(/×\s*(\d+)/)||[])[1];if(q){p.qty=q;p.lq=q}
+ return p}
 function planCalc(p){
- const v=planVeh(p),c=WC[+p.cov]||WC[0],roll=+p.roll||54,ov=Math.max(0,+p.ov||0),bl=Math.max(0,+p.bl||0),W=roll-2,step=Math.max(6,W-ov),even=p.pst==='even';
- const pan=[],add=(g,code,width,len)=>{if(!(width>0&&len>0))return;const n=Math.max(1,Math.ceil((width-ov)/step)),ew=Math.min(W,(width+(n-1)*ov)/n);for(let i=0;i<n;i++){const w=even?ew:i<n-1?W:Math.min(W,width-(n-1)*step);pan.push({g,c:code+(i+1),w:Math.max(4,Math.round(w)),l:Math.round(len+2*bl)})}};
- const sideLen=v[1]*12*c[1];
- if(c[1]>0){add('Driver side','D',sideLen,v[2]);add('Passenger side','P',sideLen,v[2])}
- if(c[2])add('Back','B',v[3][0],v[3][1]);
- if(c[3]&&v[4]){const tw=66,tl=v[4]*144/tw;add('Hood and roof','T',tw,tl)}
+ const v=planVeh(p),roll=+p.roll||54,ov=Math.max(0,+p.ov||0),bl=Math.max(0,+p.bl||0),W=roll-2,step=Math.max(6,W-ov),even=p.pst==='even';
+ const pl=planPanels(p),pan=[],cnt=width=>Math.max(1,Math.ceil((width-ov)/step));
+ const add=(g,k,width,len)=>{const n=cnt(width),ew=Math.min(W,(width+(n-1)*ov)/n),out=[];for(let i=0;i<n;i++){const w=even?ew:i<n-1?W:Math.min(W,width-(n-1)*step),x={g,k,c:k+(i+1),w:Math.max(4,Math.round(w)),l:Math.round(len+2*bl)};pan.push(x);out.push(x)}return out};
+ /* each panel prints whichever way uses less film */
+ pl.forEach(x=>{if(!x.on)return;const a=cnt(x.cw)*(x.h+2*bl),b=cnt(x.h)*(x.cw+2*bl);x.tiles=a<=b?add(x.n,x.k,x.cw,x.h):add(x.n,x.k,x.h,x.cw)});
  /* shelf nesting: narrow panels share a row across the roll */
  const rows=[];pan.forEach(x=>{const r=rows.find(r=>r.free>=x.w&&Math.abs(r.l-x.l)<=8);if(r){r.items.push(x);r.free-=x.w;r.l=Math.max(r.l,x.l)}else rows.push({items:[x],free:W-x.w,l:x.l})});
  const linIn=rows.reduce((a,r)=>a+r.l,0),rawIn=pan.reduce((a,x)=>a+x.l,0);
  const linFt=linIn/12,wasteFt=linFt*(+p.waste||0)/100,total=linFt+wasteFt;
- const cover=(c[1]?2*sideLen*v[2]:0)+(c[2]?v[3][0]*v[3][1]:0)+(c[3]?v[4]*144:0);
+ const cover=pl.reduce((a,x)=>a+x.area,0);
  const fl=state.stock.find(s=>s.id===p.film),lm=/color/i.test(fl&&fl.cat||'')?null:state.stock.find(s=>s.id===p.lam);
  const rolls=total/(+p.rl||150),fCost=fl?rolls*fl.cost:0,lCost=lm?rolls*lm.cost:0,ink=lm?total*roll/12*.32:0;
- const r={v,c,W,pan,rows,linIn,saved:(rawIn-linIn)/12,linFt,wasteFt,total,sqft:total*roll/12,cover:cover/144,fl,lm,rolls,fCost,lCost,ink,cost:fCost+lCost+ink};
+ const r={v,pl,W,pan,rows,linIn,saved:(rawIn-linIn)/12,linFt,wasteFt,total,sqft:total*roll/12,cover,fl,lm,rolls,fCost,lCost,ink,cost:fCost+lCost+ink};
  r.price=planPrice(p,r);return r}
 function planPrice(p,r){
  const R=wpR(),N=Math.min(99,Math.max(1,Math.round(+p.qty||1))),A=Math.round(r.cover),cc=/color/i.test(r.fl&&r.fl.cat||''),cx=+p.cx||1,lines=[],hr={};
  const designH=p.art==='new'?Math.max(0,+p.dh||0):cc?0:1;
- hr.design=designH;hr.print=cc?0:r.sqft/Math.max(1,+R.prt)*N;hr.install=A/Math.max(1,+R.spd)*cx*N;hr.remove=p.rem?A/Math.max(1,+R.remspd)*N:0;hr.prep=.75*N;hr.chrome=p.chrome?1.5*N:0;
+ hr.design=designH;hr.print=cc?0:r.sqft/Math.max(1,+R.prt)*N;hr.install=A/Math.max(1,+R.spd)*cx*N;hr.remove=p.rem?A/Math.max(1,+R.remspd)*N:0;hr.prep=A?.75*N:0;hr.chrome=p.chrome?1.5*N:0;
  const ln=(d,q,u,rate)=>{if(q>0)lines.push({d,q:Math.round(q*100)/100,u,rate:+rate||0,amt:Math.round(q*rate*100)/100})};
  ln(cc?'Color change film':'Printed wrap film with laminate',A*N,'sq ft',cc?R.cc:R.sq);
- ln(p.art==='new'?'Design time':'Art setup and file check',designH,'hr',R.design);
+ if(A)ln(p.art==='new'?'Design time':'Art setup and file check',designH,'hr',R.design);
  ln('Install labor',Math.round(hr.install*2)/2,'hr',R.install);
- ln('Vehicle wash and prep',N,'each',R.prep);
+ if(A)ln('Vehicle wash and prep',N,'each',R.prep);
  if(p.rem)ln('Remove old wrap',A*N,'sq ft',R.rem);
  if(p.perf)ln('Window perf with laminate',(+p.perfsq||0)*N,'sq ft',R.perf);
  if(p.chrome)ln('Chrome delete',N,'each',R.chrome);
- let sub=lines.reduce((a,l)=>a+l.amt,0);const disc=N>=3?sub*(+R.fleet||0)/100:0,rush=p.rush?(sub-disc)*(+R.rush||0)/100:0;
- if(rush)ln(`Rush, ${+R.rush}%`,1,'each',Math.round(rush));
- const calcTot=sub-disc+(rush?Math.round(rush):0),over=+p.over>0?+p.over:0,total=over||calcTot;
- const perfCost=p.perf?(+p.perfsq||0)*N*.6:0,mat=r.cost*N+perfCost,hours=Object.values(hr).reduce((a,x)=>a+x,0),labor=hours*(+S().rate||0),cost=mat+labor;
- const profit=total-cost,margin=total>0?profit/total*100:0,tm=Math.min(95,Math.max(0,+R.margin||0)),target=Math.ceil(cost/(1-tm/100)/10)*10;
- return {N,A,cc,lines,sub,disc,calcTot,over,total,hr,hours,mat,labor,cost,profit,margin,tm,target,psf:A*N?total/(A*N):0}}
+ return priceSum(p,lines,N,p.rush,p.over,r.cost*N+(p.perf?(+p.perfsq||0)*N*.6:0),hr,{A,cc,psf:A*N})}
+/* shared money math for wraps and lettering */
+function priceSum(p,lines,N,rush,over,mat,hr,more){const R=wpR();
+ let sub=lines.reduce((a,l)=>a+l.amt,0);const disc=N>=3?sub*(+R.fleet||0)/100:0,ru=rush?(sub-disc)*(+R.rush||0)/100:0;
+ if(ru)lines.push({d:`Rush, ${+R.rush}%`,q:1,u:'each',rate:Math.round(ru),amt:Math.round(ru)});
+ const calcTot=sub-disc+(ru?Math.round(ru):0),ov=+over>0?+over:0,total=ov||calcTot;
+ const hours=Object.values(hr).reduce((a,x)=>a+x,0),labor=hours*(+S().rate||0),cost=mat+labor,profit=total-cost,margin=total>0?profit/total*100:0,tm=Math.min(95,Math.max(0,+R.margin||0)),target=Math.ceil(cost/(1-tm/100)/10)*10;
+ const x={N,lines,sub,disc,calcTot,over:ov,total,hr,hours,mat,labor,cost,profit,margin,tm,target,...more};x.psf=more.psf?total/more.psf:0;return x}
+/* what this shop charged on wraps it already finished */
+function pastWraps(){const src=[...(state.archive||[]).filter(a=>a.type==='wrap'&&+a.price).map(a=>({t:(a.veh||'')+' '+a.title,veh:a.veh||a.title,title:a.title,price:+a.price,cc:/color change/i.test(a.title)})),
+ ...state.jobs.filter(j=>j.stage==='done'&&j.type==='wrap'&&+j.price).map(j=>({t:(j.spec.Vehicle||'')+' '+j.title,veh:j.spec.Vehicle||j.title,title:j.title,price:+j.price,cc:/color change/i.test(j.title)}))];
+ return src.map(s=>{const id=vmMatch(s.t);if(!id)return null;const v=vmOf(id),cov=/partial|half/i.test(s.title)?'half':/3\/4|three.quarter/i.test(s.title)?'34':'full',c=covSet(v,cov);
+  const A=vPanels(v).reduce((a,x)=>a+(c.on[x.k]?(x.k==='D'||x.k==='P'?x.w*c.sf:x.w)*x.h/144:0),0);return A>0?{...s,id,g:v[1],A,psf:s.price/A}:null}).filter(Boolean)}
+function pastBox(p,x){const v=planVeh(p),all=pastWraps(),same=all.filter(w=>w.cc===x.cc);if(!same.length||!x.A)return '';
+ const avg=same.reduce((a,w)=>a+w.psf,0)/same.length,diff=(x.psf-avg)/avg*100,list=[...same].sort((a,b)=>(b.g===v[1])-(a.g===v[1])).slice(0,4);
+ const tag=Math.abs(diff)<10?['up','In line with your past jobs']:diff<0?['o',`${Math.round(-diff)}% under your average`]:['o',`${Math.round(diff)}% over your average`];
+ return `<div class="wppast"><h3>Check it against your past ${x.cc?'color changes':'wraps'}</h3><p>You averaged <b>${money2(avg)}</b> per sq ft. This price is <b>${money2(x.psf)}</b> per sq ft. <span class="chip ${tag[0]}">${tag[1]}</span></p>
+ <ul>${list.map(w=>`<li><span><b>${esc(w.veh)}</b><small>${esc(w.title)} · about ${Math.round(w.A)} sq ft</small></span><span class="wpr"><b>${money(w.price)}</b><small>${money2(w.psf)} per sq ft</small></span></li>`).join('')}</ul></div>`}
 function rollSvg(r,roll){
- const SEG=300,col={D:'#0749a6',P:'#1fb59a',B:'#ffa61a',T:'#7a49d6'},ink={D:'#fff',P:'#fff',B:'#1d1c2f',T:'#fff'};
- let x=0;const blocks=[];r.rows.forEach(rw=>{let y=1;rw.items.forEach(it=>{blocks.push({x,y,w:it.l,h:it.w,c:it.c,k:it.c[0]});y+=it.w});x+=rw.l});
+ const SEG=300,col={D:'#3f6fb8',P:'#3e9e8a',B:'#e2a24f',H:'#7d6bc4',R:'#5a9fbf',F:'#7b879c',RB:'#7b879c',CD:'#6a7a9c',CP:'#6a7a9c'},ink={B:'#2a1a00'};
+ let x=0;const blocks=[];r.rows.forEach(rw=>{let y=1;rw.items.forEach(it=>{blocks.push({x,y,w:it.l,h:it.w,c:it.c,k:it.k});y+=it.w});x+=rw.l});
  const n=Math.max(1,Math.ceil(x/SEG));
  return [...Array(n)].map((_,s)=>{const a=s*SEG,b=a+SEG,parts=blocks.filter(k=>k.x<b&&k.x+k.w>a);
   return `<div class="strip"><span class="sl">${s*25} to ${Math.min((s+1)*25,Math.ceil(x/12))} ft</span><svg viewBox="0 0 ${SEG} ${roll}" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Roll layout, feet ${s*25} to ${(s+1)*25}">
   <rect width="${Math.min(SEG,x-a)}" height="${roll}" fill="var(--panel)"/>${parts.map(k=>{const x0=Math.max(k.x,a)-a,x1=Math.min(k.x+k.w,b)-a,w=x1-x0,pre=k.x<a,post=k.x+k.w>b,lb=(pre?'← ':'')+k.c+(post?' →':'');
-   return `<rect x="${x0+(pre?0:.6)}" y="${k.y+.3}" width="${Math.max(0,w-(pre||post?.6:1.2))}" height="${Math.max(0,k.h-.6)}" rx="${pre||post?0:1.5}" fill="${col[k.k]}"${pre||post?' fill-opacity=".8"':''}/>${w>(pre||post?22:12)&&k.h>=6?`<text x="${x0+w/2}" y="${k.y+k.h/2+2.6}" font-size="${Math.min(8,k.h*.5)}" font-weight="800" text-anchor="middle" fill="${ink[k.k]}" font-family="${FONT}">${lb}</text>`:''}`}).join('')}</svg></div>`}).join('');
+   return `<rect x="${x0+(pre?0:.6)}" y="${k.y+.3}" width="${Math.max(0,w-(pre||post?.6:1.2))}" height="${Math.max(0,k.h-.6)}" rx="${pre||post?0:1.5}" fill="${col[k.k]||'#7b879c'}"${pre||post?' fill-opacity=".8"':''}/>${w>(pre||post?22:12)&&k.h>=6?`<text x="${x0+w/2}" y="${k.y+k.h/2+2.6}" font-size="${Math.min(8,k.h*.5)}" font-weight="800" text-anchor="middle" fill="${ink[k.k]||'#fff'}" font-family="${FONT}">${lb}</text>`:''}`}).join('')}</svg></div>`}).join('');
 }
+const PCOL={D:'#3f6fb8',P:'#3e9e8a',B:'#e2a24f',H:'#7d6bc4',R:'#5a9fbf',F:'#7b879c',RB:'#7b879c',CD:'#6a7a9c',CP:'#6a7a9c'};
 const keepFocus=(t,fn)=>{const id=t.id,txt=t.type==='text'&&document.activeElement===t,a=txt?t.selectionStart:0;fn();const n=document.getElementById(id);if(n&&txt&&n!==document.activeElement){n.focus();try{n.setSelectionRange(a,a)}catch(e){}}};
 const plNum=(id,l,v,extra)=>`<label class="f">${l}<input id="pl-${id}" type="text" inputmode="decimal" value="${esc(v)}"${extra||''}></label>`;
-function planPriceCard(p,r,sel){const x=r.price,R=wpR(),m=x.margin,ok=m>=x.tm,h=n=>(Math.round(n*2)/2).toLocaleString()+' h';
- return `<section class="cardx wpp"><div class="ch"><h2 class="sec">Price this wrap <span>${x.N>1?`${x.N} vehicles · `:''}${x.A} sq ft${x.N>1?' each':''}</span></h2><button class="pill sm" data-act="wprates" aria-expanded="${!!ui.wprates}">${ui.wprates?'Close rates':'Your rates'}</button></div>
- ${ui.wprates?`<div class="wprates"><p class="note-s" style="margin:0 0 10px">These save for next time. Labor cost per hour (${money(S().rate)}) is set in Settings.</p><div class="wprg">${WPR.map(([k,l])=>`<label class="f">${l}<input type="text" inputmode="decimal" id="wp-${k}" value="${esc(R[k])}"></label>`).join('')}</div></div>`:''}
- <div class="wpbig"><div class="wpm"><span>Customer price</span><b>${money(x.total)}</b><small>${money(x.psf)} per sq ft${x.over?' · your price':''}</small></div>
+const hrs2=n=>(Math.round(n*4)/4).toLocaleString()+' h';
+function priceBox(x,o){const R=wpR(),m=x.margin,ok=m>=x.tm;
+ return `<section class="cardx wpp"><div class="ch"><h2 class="sec">${o.title} <span>${o.sub}</span></h2><button class="pill sm" data-act="wprates" aria-expanded="${!!ui.wprates}">${ui.wprates?'Close rates':'Your rates'}</button></div>
+ ${ui.wprates?`<div class="wprates"><p class="note-s" style="margin:0 0 10px">These save for next time. Labor cost per hour (${money(S().rate)}) is set in Settings.</p><div class="wprg">${RK[o.tab].map(k=>{const l=WPR.find(y=>y[0]===k);return `<label class="f">${l[1]}<input type="text" inputmode="decimal" id="wp-${k}" value="${esc(R[k])}"></label>`}).join('')}</div></div>`:''}
+ <div class="wpbig"><div class="wpm"><span>Customer price</span><b>${money(x.total)}</b><small>${o.per||''}${x.over?`${o.per?' · ':''}your price`:''}</small></div>
   <div><span>Your cost</span><b>${money(x.cost)}</b><small>${money(x.mat)} material + ${money(x.labor)} labor</small></div>
   <div><span>Profit</span><b class="${x.profit<0?'neg':''}">${money(x.profit)}</b><small><span class="chip ${ok?'up':m>=x.tm*.6?'o':'dn'}">${Math.round(m)}% margin</span></small></div></div>
- ${!ok&&!x.over?`<p class="wptip">To make your ${x.tm}% target margin, charge <b>${money(x.target)}</b>. <button class="linkb" data-act="wpuse" data-v="${x.target}">Use ${money(x.target)}</button></p>`:''}
+ ${!ok&&!x.over&&x.total>0?`<p class="wptip">To make your ${x.tm}% target margin, charge <b>${money(x.target)}</b>. <button class="linkb" data-act="wpuse" data-k="${o.ovk}" data-v="${x.target}">Use ${money(x.target)}</button></p>`:''}
  <div class="scroll"><table class="ptab wpt"><thead><tr><th>What the customer pays for</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>
  ${x.lines.map(l=>`<tr><td>${esc(l.d)}</td><td>${l.q.toLocaleString()} ${l.u==='each'?'':esc(l.u)}</td><td>${money2(l.rate)}</td><td><b>${money2(l.amt)}</b></td></tr>`).join('')}
  ${x.disc?`<tr><td>Fleet discount, ${+R.fleet}%</td><td></td><td></td><td><b>−${money2(x.disc)}</b></td></tr>`:''}</tbody>
  <tfoot><tr><td colspan="3">${x.over?'Calculated total':'Total'}</td><td><b>${money2(x.calcTot)}</b></td></tr></tfoot></table></div>
- <div class="wpover"><label class="f">Your price (optional)<span class="czu"><input id="pl-over" type="text" inputmode="decimal" value="${esc(p.over)}" placeholder="${Math.round(x.calcTot)}"><small>${x.over?`<button class="linkb" data-act="wpuse" data-v="">Clear</button>`:'leave empty to use the total above'}</small></span></label></div>
- <div class="wphrs"><span>Shop time</span>${x.hr.design?`<b>Design ${h(x.hr.design)}</b>`:''}${x.hr.print?`<b>Print and laminate ${h(x.hr.print)}</b>`:''}${x.hr.remove?`<b>Removal ${h(x.hr.remove)}</b>`:''}<b>Install ${h(x.hr.install)}</b><b>Total ${h(x.hours)}</b><small>About ${Math.max(1,Math.ceil(x.hr.install/2/8))} install day${Math.ceil(x.hr.install/2/8)>1?'s':''} with 2 installers</small></div>
- <div class="acts">${can('sales')?`<button class="btn" data-act="plq">Make a quote from this</button>`:''}${sel&&can('price')?`<button class="pill" data-act="plprice">Set job #${sel.id} price to ${money(x.total)}</button>`:''}</div></section>`}
-function vPlan(){
- const p=plOf(),r=planCalc(p),pr=can('price'),wj=vis().filter(j=>TY(j.type).veh&&j.stage!=='done'),sel=p.job&&job(+p.job);
- const groups=[...new Set(r.pan.map(x=>x.g))].map(g=>{const l=r.pan.filter(x=>x.g===g);return [g,l]});
- const have=r.fl?+r.fl.qty:0,need=r.rolls*r.price.N,short=r.fl&&have<need;
- const o=(arr,cur,fn)=>arr.map((x,i)=>`<option value="${i}"${String(cur)===String(i)?' selected':''}>${fn(x)}</option>`).join('');
- const ck=(k,l,more)=>`<label class="plck"><input type="checkbox" id="pl-${k}"${+p[k]?' checked':''}><span>${l}</span></label>${+p[k]&&more?more:''}`;
- return `<div class="vh"><h1>Wrap planner</h1><p class="mute">Pick the vehicle, the coverage and what the job needs. It lays out the panels on the roll, checks the film in stock, and works out a price with your cost and profit.</p></div>
- <div class="plan"><section class="cardx plan-in">
+ <div class="wpover"><label class="f">Your price (optional)<span class="czu"><input id="pl-${o.ovk}" type="text" inputmode="decimal" value="${esc(o.ovv)}" placeholder="${Math.round(x.calcTot)}"><small>${x.over?`<button class="linkb" data-act="wpuse" data-k="${o.ovk}" data-v="">Clear</button>`:'leave empty to use the total above'}</small></span></label></div>
+ <div class="wphrs"><span>Shop time</span>${o.hrs.filter(h=>h[1]>0).map(h=>`<b>${h[0]} ${hrs2(h[1])}</b>`).join('')}<b>Total ${hrs2(x.hours)}</b>${o.hnote?`<small>${o.hnote}</small>`:''}</div>
+ ${o.extra||''}
+ <div class="acts">${can('sales')?`<button class="btn" data-act="plq">Make a quote from this</button>`:''}${o.sel&&can('price')?`<button class="pill" data-act="plprice">Set job #${o.sel.id} price to ${money(x.total)}</button>`:''}</div></section>`}
+const plJobSel=(p,list)=>`<label class="f">Job (optional)<select id="pl-job"><option value="">No job, just pricing</option>${list.map(j=>`<option value="${j.id}"${+p.job===j.id?' selected':''}>#${j.id} ${esc(j.title)}</option>`).join('')}</select></label>`;
+const plCk=(p,k,l,more)=>`<label class="plck"><input type="checkbox" id="pl-${k}"${+p[k]?' checked':''}><span>${l}</span></label>${+p[k]&&more?more:''}`;
+function vPlan(){const p=plOf(),pr=can('price'),ed=ptEdit(),gs=pr?ptGroups():[];
+ if(/^g:/.test(p.tab)&&!gs.includes(p.tab.slice(2)))p.tab='wrap';
+ const tabs=[['wrap','Vehicle wrap'],['let','Lettering and decals'],...gs.map(g=>['g:'+g,g])];
+ return `<div class="vh"><h1>Price calculator</h1><p class="mute">Price anything you sell. Pick what it is, type the size and how many, and it works out the price${pr?', your cost and profit':''}. Wraps and lettering also figure the film, the panels and the shop time.</p></div>
+ <div class="stabs pltabs" role="tablist" aria-label="What to price">${tabs.map(([k,n])=>`<button class="pill${p.tab===k?' on':''}" role="tab" aria-selected="${p.tab===k}" data-act="pltab" data-v="${esc(k)}">${esc(n)}</button>`).join('')}
+ ${ed?(ui.plng?`<span class="plng"><input id="pl-newg" type="text" value="${esc(p.newg||'')}" placeholder="For example: Mugs" aria-label="Name of the new product type"><button class="btn sm" data-act="plgadd">Add</button><button class="linkb" data-act="plgnew">Cancel</button></span>`:`<button class="pill plgb" data-act="plgnew"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add a product type</button>`):''}</div>
+ ${p.tab==='let'?vLetter(p):/^g:/.test(p.tab)?ptPanel(ptpls().filter(t=>(t.g||'Other')===p.tab.slice(2)),ed):vWrapPlan(p)}`}
+function vWrapPlan(p){
+ const r=planCalc(p),x=r.price,pr=can('price'),wj=vis().filter(j=>(TY(j.type).veh||j.spec.Vehicle)&&j.stage!=='done'),sel=p.job&&job(+p.job),v=r.v;
+ const have=r.fl?+r.fl.qty:0,need=r.rolls*x.N,short=r.fl&&have<need,edited=r.pl.some(y=>y.edited),sides=r.pl.some(y=>y.side&&y.on);
+ const vopt=Object.entries(VG).map(([g,n])=>`<optgroup label="${n}">${VM.filter(y=>y[1]===g).map(y=>`<option value="${y[0]}"${p.vm===y[0]?' selected':''}>${esc(y[2])}</option>`).join('')}</optgroup>`).join('')+`<option value="c"${p.vm==='c'?' selected':''}>Custom size, I will measure it</option>`;
+ const covN=(WCV.find(c=>c[0]===p.cov)||WCV[0])[1];
+ const row=y=>`<div class="plrow${y.on?'':' off'}"><input type="checkbox" id="pl-on-${y.k}"${y.on?' checked':''} aria-label="Wrap the ${esc(y.n.toLowerCase())}">
+  <span class="pln"><b><i style="background:${PCOL[y.k]||'#7b879c'}"></i>${esc(y.n)}</b>${y.on&&y.side&&+p.sf<1?`<small>Back ${p.sf==.75?'three quarters':p.sf==.5?'half':'quarter'} of the side, ${y.cw} in. long</small>`:''}${y.on&&y.tiles?`<small>Prints as ${y.tiles.length} panel${y.tiles.length>1?'s':''}, ${[...new Set(y.tiles.map(t=>t.w))].join(' / ')} × ${y.tiles[0].l} in.</small>`:''}</span>
+  <span class="plsz"><input id="pl-szw-${y.k}" type="text" inputmode="decimal" value="${esc(y.raw?y.raw[0]:y.w)}" aria-label="${esc(y.n)} width, inches"><span>×</span><input id="pl-szh-${y.k}" type="text" inputmode="decimal" value="${esc(y.raw?y.raw[1]:y.h)}" aria-label="${esc(y.n)} height, inches"><span>in.</span></span>
+  <span class="plsq">${y.on?Math.round(y.area)+' sq ft':'Not wrapped'}</span></div>`;
+ return `<div class="plan"><section class="cardx plan-in">
   <h2 class="sec">Vehicle</h2>
-  <label class="f">Job (optional)<select id="pl-job"><option value="">No job, just pricing</option>${wj.map(j=>`<option value="${j.id}"${+p.job===j.id?' selected':''}>#${j.id} ${esc(j.title)}</option>`).join('')}</select></label>
-  <label class="f">Vehicle<select id="pl-veh">${o(WV,p.veh,v=>v[0])}<option value="c"${p.veh==='c'?' selected':''}>Custom size…</option></select></label>
-  ${p.veh==='c'?`<div class="plcust"><div class="two">${plNum('clen','Length (ft)',p.clen)}${plNum('ch','Side height (in.)',p.ch)}</div><div class="two">${plNum('cbw','Back width (in.)',p.cbw)}${plNum('cbh','Back height (in.)',p.cbh)}</div>${plNum('croof','Hood and roof (sq ft)',p.croof)}</div>`:''}
-  <div class="two"><label class="f">Coverage<select id="pl-cov">${o(WC,p.cov,c=>c[0])}</select></label>${plNum('qty','How many vehicles',p.qty)}</div>
+  ${plJobSel(p,wj)}
+  <label class="f">Vehicle<select id="pl-veh">${vopt}</select></label>
+  ${sel&&sel.spec.Vehicle?`<p class="note-s plfrom">On the job: ${esc(sel.spec.Vehicle)}${sel.spec.Coverage?` · ${esc(sel.spec.Coverage)}`:''}</p>`:''}
+  <label class="f">Coverage<select id="pl-cov">${WCV.map(([k,n])=>`<option value="${k}"${p.cov===k?' selected':''}>${n}</option>`).join('')}</select></label>
+  ${plNum('qty','How many vehicles',p.qty)}
   <h2 class="sec">The job</h2>
   <label class="f">Design<select id="pl-art"><option value="new"${p.art==='new'?' selected':''}>We design it</option><option value="have"${p.art==='have'?' selected':''}>Customer sends print-ready art</option></select></label>
   ${p.art==='new'?plNum('dh','Design hours',p.dh):''}
   <label class="f">Install difficulty<select id="pl-cx">${Object.entries(CXN).map(([k,n])=>`<option value="${k}"${String(p.cx)===k?' selected':''}>${n}</option>`).join('')}</select></label>
-  <div class="plcks">${ck('rem','Remove old wrap first')}${ck('perf','Window perf',plNum('perfsq','Window perf, sq ft per vehicle',p.perfsq))}${ck('chrome','Chrome delete')}${ck('rush','Rush job')}</div>
-  <h2 class="sec">Film and printing</h2>
+  <div class="plcks">${plCk(p,'rem','Remove old wrap first')}${plCk(p,'perf','Window perf',plNum('perfsq','Window perf, sq ft per vehicle',p.perfsq))}${plCk(p,'chrome','Chrome delete')}${plCk(p,'rush','Rush job')}</div>
+  <h2 class="sec">Film</h2>
   <label class="f">Print film<select id="pl-film">${films().map(s=>`<option value="${s.id}"${p.film===s.id?' selected':''}>${esc(s.n)} · ${fmtQty(s.qty)} on hand</option>`).join('')}</select></label>
   ${!/color/i.test(r.fl&&r.fl.cat||'')?`<label class="f">Laminate<select id="pl-lam">${lams().map(s=>`<option value="${s.id}"${p.lam===s.id?' selected':''}>${esc(s.n)} · ${fmtQty(s.qty)} on hand</option>`).join('')}</select></label>`:'<p class="note-s">Color change film needs no laminate.</p>'}
-  <div class="two"><label class="f">Roll width (in.)<select id="pl-roll">${[54,60].map(w=>`<option${+p.roll===w?' selected':''}>${w}</option>`).join('')}</select></label>${plNum('rl','Roll length (ft)',p.rl)}</div>
+  <div class="plset"><span>${p.roll} in. roll · ${+p.ov} in. overlap · ${+p.bl} in. bleed · ${+p.waste}% extra</span><button class="linkb" data-act="pldet" aria-expanded="${!!ui.pldet}">${ui.pldet?'Done':'Change'}</button></div>
+  ${ui.pldet?`<div class="plcust"><div class="two"><label class="f">Roll width (in.)<select id="pl-roll">${[54,60].map(w=>`<option${+p.roll===w?' selected':''}>${w}</option>`).join('')}</select></label>${plNum('rl','Roll length (ft)',p.rl)}</div>
   <label class="f">Panels<select id="pl-pst"><option value="max"${p.pst!=='even'?' selected':''}>Widest panels, fewest seams</option><option value="even"${p.pst==='even'?' selected':''}>Even widths, easier to hang</option></select></label>
   <div class="two">${plNum('ov','Overlap per seam (in.)',p.ov)}${plNum('bl','Bleed, each end (in.)',p.bl)}</div>
-  ${plNum('waste','Extra for waste and reprints (%)',p.waste)}
+  ${plNum('waste','Extra for waste and reprints (%)',p.waste)}</div>`:''}
  </section>
  <div class="plan-out">
-  ${pr?planPriceCard(p,r,sel):''}
-  <div class="kpis pk">${kpi('Panels',r.pan.length,r.rows.length<r.pan.length?`${r.rows.length} rows on the roll`:'','n')}${kpi('Film to print',Math.ceil(r.total*r.price.N)+' ft',r.price.N>1?`${Math.ceil(r.total)} ft per vehicle`:`incl. ${Math.round(+p.waste||0)}% extra`,'n')}${kpi('Rolls needed',need.toFixed(2),short?`Only ${fmtQty(have)} on hand`:`${fmtQty(have)} on hand`,short?'dn':'up')}${pr?kpi('Material cost',money(r.cost*r.price.N),'film, laminate, ink','n'):kpi('Vehicle area',Math.round(r.cover)+' sq ft','','n')}</div>
-  <section class="cardx"><div class="ch"><h2 class="sec">Roll layout <span>${p.roll} in. roll, ${r.W} in. printable · each strip is 25 ft${r.price.N>1?' · one vehicle':''}</span></h2></div>
-   <div class="roll">${rollSvg(r,r.W)}</div>
-   <div class="legend plleg">${[['D','Driver side','#0749a6'],['P','Passenger side','#1fb59a'],['B','Back','#ffa61a'],['T','Hood and roof','#7a49d6']].filter(x=>r.pan.some(y=>y.c[0]===x[0])).map(x=>`<span><i style="background:${x[2]}"></i>${x[1]}</span>`).join('')}<span>→ panel continues on the next strip</span></div>
-   ${r.saved>.5?`<p class="note-s">Narrow panels share rows, which saves about ${Math.round(r.saved)} ft of film.</p>`:''}</section>
-  <section class="cardx"><h2 class="sec">Panel list <span>print in this order</span></h2>
-   <div class="scroll"><table class="ptab pl-t"><thead><tr><th>Area</th><th>Panels</th><th>Width</th><th>Length</th></tr></thead><tbody>${groups.map(([g,l])=>`<tr><td><b>${esc(g)}</b><small>${l.map(x=>x.c).join(', ')}</small></td><td>${l.length}</td><td>${[...new Set(l.map(x=>x.w))].join(' / ')} in.</td><td>${l[0].l} in.</td></tr>`).join('')}</tbody></table></div>
-   <div class="plsum"><div><span>Vehicle area</span><b>${Math.round(r.cover)} sq ft</b></div><div><span>Printed area</span><b>${Math.round(r.sqft)} sq ft</b></div><div><span>Laminate</span><b>${r.lm?Math.ceil(r.total)+' ft':'None'}</b></div>${pr?`<div><span>Film</span><b>${money(r.fCost)}</b></div><div><span>Laminate</span><b>${money(r.lCost)}</b></div><div><span>Ink</span><b>${money(r.ink)}</b></div>`:''}</div>
+  ${pr?priceBox(x,{tab:'wrap',title:'Price this wrap',sub:`${x.N>1?`${x.N} vehicles · `:''}${x.A} sq ft${x.N>1?' each':''}`,per:x.A?`${money2(x.psf)} per sq ft`:'',ovk:'over',ovv:p.over,sel,
+   hrs:[['Design',x.hr.design],['Print and laminate',x.hr.print],['Removal',x.hr.remove],['Install',x.hr.install]],hnote:x.hr.install?`About ${Math.max(1,Math.ceil(x.hr.install/2/8))} install day${Math.ceil(x.hr.install/2/8)>1?'s':''} with 2 installers`:'',extra:pastBox(p,x)}):''}
+  <section class="cardx"><div class="ch"><h2 class="sec">Panels <span>${covN} · ${Math.round(r.cover)} sq ft to cover${x.N>1?' on each vehicle':''}</span></h2>${edited?`<button class="pill sm" data-act="plszreset">Use typical sizes</button>`:''}</div>
+   <p class="note-s plhint">${p.vm==='c'?'Type the sizes you measured. Measure each panel flat, the widest and tallest points, with the curves included.':`Typical sizes for a ${esc(v[2])}, measured flat with the curves included. For the closest price, measure the vehicle and type the real sizes.`}</p>
+   <div class="plrows">${r.pl.map(row).join('')}</div>
+   ${sides?`<label class="f plsf">How much of each side<select id="pl-sf">${[[1,'The whole side'],[.75,'Back three quarters'],[.5,'Back half'],[.25,'Back quarter']].map(([k,n])=>`<option value="${k}"${+p.sf===k?' selected':''}>${n}</option>`).join('')}</select></label>`:''}
+  </section>
+  <section class="cardx"><div class="ch"><h2 class="sec">Roll layout <span>${p.roll} in. roll, ${r.W} in. printable · each strip is 25 ft${x.N>1?' · one vehicle':''}</span></h2></div>
+   ${r.pan.length?`<div class="roll">${rollSvg(r,r.W)}</div>
+   ${r.saved>.5?`<p class="note-s">Narrow panels share rows, which saves about ${Math.round(r.saved)} ft of film.</p>`:''}`:'<p class="empty">Pick at least one panel to wrap.</p>'}
+   <div class="plsum"><div><span>Panels to print</span><b>${r.pan.length}</b></div><div><span>Film to print</span><b>${Math.ceil(r.total*x.N)} ft</b><small>${x.N>1?`${Math.ceil(r.total)} ft per vehicle`:`incl. ${Math.round(+p.waste||0)}% extra`}</small></div>
+    <div><span>Rolls needed</span><b>${need.toFixed(2)}</b><small class="${short?'neg':''}">${short?`Only ${fmtQty(have)} on hand`:`${fmtQty(have)} on hand`}</small></div><div><span>Laminate</span><b>${r.lm?Math.ceil(r.total*x.N)+' ft':'None'}</b></div>${pr?`<div><span>Material cost</span><b>${money(r.cost*x.N)}</b><small>film, laminate, ink</small></div>`:''}</div>
    <div class="acts">${sel?`<button class="btn" data-act="platt">${sel.plan?'Update the plan on':'Save plan to'} job #${sel.id}</button>`:'<span class="note-s" style="margin:0;align-self:center">Pick a job above to save this plan to it.</span>'}
    ${can('stockedit')||can('stage')?`<button class="pill" data-act="pltake"${sel&&sel.plan&&sel.plan.taken?' disabled':''}>${sel&&sel.plan&&sel.plan.taken?'Material already taken':'Take material from inventory'}</button>`:''}</div>
    ${sel&&sel.plan?`<p class="note-s">Saved to #${sel.id} by ${esc(P(sel.plan.by).name)} ${ago(sel.plan.at)}. ${sel.plan.taken?'Material was taken from inventory.':'Film and laminate come out of inventory on their own when the job moves to Print.'}</p>`:''}
   </section></div></div>`;
 }
-function planSave(j){const p=plOf(),r=planCalc(p);
- j.plan={...p,job:j.id,pan:r.pan.length,ft:Math.ceil(r.total*r.price.N),sqft:Math.round(r.sqft),cover:Math.round(r.cover),rolls:+(r.rolls*r.price.N).toFixed(2),cost:Math.round(r.cost*r.price.N),quote:Math.round(r.price.total),film:p.film,lam:r.lm?r.lm.id:null,at:Date.now(),by:state.me,taken:j.plan&&j.plan.taken||false};
+/* lettering and decals */
+function letW(t,h){const s=String(t||'').trim();if(!s||!(h>0))return 0;const sp=(s.match(/\s/g)||[]).length,nar=(s.match(/[ilIj1.,:;'!|\-]/g)||[]).length,wide=(s.match(/[MWmw@#]/g)||[]).length,rest=s.length-sp-nar-wide;
+ return Math.ceil(h*(rest*.62+nar*.3+wide*.9+sp*.32))}
+function letCalc(p){const R=wpR(),N=Math.min(99,Math.max(1,Math.round(+p.lq||1))),vin=state.stock.find(s=>s.id===p.lvin)||cutV()[0],pf=state.stock.find(s=>s.id==='s1'),plm=state.stock.find(s=>s.id==='s2');
+ const vw=parseFloat(((vin&&vin.n)||'').match(/(\d+) in\./)?.[1])||24,vpsf=vin?vin.cost/(vw/12*150):.75,ppsf=(pf?pf.cost/(54/12*150):1)+(plm?plm.cost/(54/12*150):.6)+.32;
+ const items=(p.li||[]).map(l=>{const pr=l.k==='print',h=Math.max(0,+l.h||0),est=letW(l.t,h),w=+l.w>0?+l.w:est,q=Math.max(0,Math.round(+l.q||0)),c=pr?1:Math.min(4,Math.max(1,+l.c||1)),a=w*h/144,at=a*q*c,det=+l.d&&!pr;
+  const rate=(pr?+R.ldec:+R.lcut)*(det?1+(+R.ldet||0)/100:1),ft=pr?0:q*c*(w+2)*Math.max(1,Math.ceil((h+1)/Math.max(1,vw-1)))/12;
+  return {...l,pr,h,est,w,q,c,a,at,det,rate,ft,sell:at*rate,cost:at*1.3*(pr?ppsf:vpsf+.15)}});
+ const cutA=items.filter(i=>!i.pr).reduce((s,i)=>s+i.at,0),prA=items.filter(i=>i.pr).reduce((s,i)=>s+i.at,0),pcs=items.reduce((s,i)=>s+i.q*i.c,0),ft=items.reduce((s,i)=>s+i.ft,0)*N;
+ const hr={design:items.length?(p.lart==='new'?Math.max(0,+p.ldh||0):.25):0,weed:items.filter(i=>!i.pr).reduce((s,i)=>s+i.at/Math.max(1,+R.weed)*(i.det?2:1),0)*N,print:prA?prA*N/Math.max(1,+R.prt)+.25:0,install:+p.lins?pcs*N*(+R.lpc||0)/60:0};
+ const lines=[],ln=(d,q,u,rate)=>{if(q>0)lines.push({d,q:Math.round(q*100)/100,u,rate:Math.round(rate*100)/100,amt:Math.round(q*rate*100)/100})};
+ items.forEach(i=>ln(`${i.n||'Lettering'}${i.pr?', printed decal':i.c>1?`, ${i.c} colors`:''}${i.det?', detailed':''}`,i.at*N,'sq ft',i.rate));
+ if(items.length){if(p.lart==='new')ln('Design time',Math.max(0,+p.ldh||0),'hr',R.design);else ln('Art setup',1,'each',R.lset)}
+ if(+p.lins)ln('Install',Math.round(hr.install*4)/4,'hr',R.install);
+ const sub=lines.reduce((a,l)=>a+l.amt,0);if(items.length&&sub<+R.lmin)ln('Small job minimum',1,'each',+R.lmin-sub);
+ const mat=items.reduce((s,i)=>s+i.cost,0)*N;
+ return {...priceSum(p,lines,N,p.lrush,p.lover,mat,hr,{psf:(cutA+prA)*N}),items,cutA,prA,pcs,ft,vin,vw}}
+function vLetter(p){
+ const x=letCalc(p),pr=can('price'),lj=vis().filter(j=>j.stage!=='done'),sel=p.job&&job(+p.job),N=x.N,rolls=x.ft/150,have=x.vin?+x.vin.qty:0,short=x.vin&&x.ft>0&&have<rolls;
+ const it=(i,n)=>{const l=p.li[n],o=(v,cur,lab)=>`<option value="${v}"${String(cur)===String(v)?' selected':''}>${lab}</option>`;
+  return `<div class="lit"><div class="lit-h"><input id="pl-li-${n}-n" class="litn" type="text" value="${esc(l.n)}" aria-label="What it is"><span class="lit-sum">${i.w&&i.h?`${i.w} × ${i.h} in.${!(+l.w>0)&&i.est?' from the text':''} · ${i.q} piece${i.q===1?'':'s'}`:'Type the text or a width'}${pr&&i.sell?` · <b>${money(i.sell*N)}</b>`:''}</span>
+   <button class="lidel" data-act="lidel" data-v="${n}" aria-label="Remove ${esc(l.n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+   <div class="lit-g"><label class="f lt">Text${l.k==='print'?' (optional)':''}<input id="pl-li-${n}-t" type="text" value="${esc(l.t)}" placeholder="Type it to size it"></label>
+    <label class="f">${l.k==='print'?'Height':'Letter height'} (in.)<input id="pl-li-${n}-h" type="text" inputmode="decimal" value="${esc(l.h)}"></label>
+    <label class="f">Width (in.)<input id="pl-li-${n}-w" type="text" inputmode="decimal" value="${esc(l.w)}" placeholder="${i.est?'about '+i.est:''}"></label>
+    <label class="f">How many<input id="pl-li-${n}-q" type="text" inputmode="numeric" value="${esc(l.q)}"></label>
+    <label class="f">Made as<select id="pl-li-${n}-k">${o('cut',l.k,'Cut vinyl')}${o('print',l.k,'Printed')}</select></label>
+    ${l.k!=='print'?`<label class="f">Colors<select id="pl-li-${n}-c">${[1,2,3].map(c=>o(c,l.c||1,c===1?'1 color':c+' colors')).join('')}</select></label>
+    <label class="f">Detail<select id="pl-li-${n}-d">${o(0,+l.d||0,'Simple')}${o(1,+l.d||0,'Detailed')}</select></label>`:''}</div></div>`};
+ return `<div class="plan"><section class="cardx plan-in">
+  <h2 class="sec">The job</h2>
+  ${plJobSel(p,lj)}
+  <div class="two">${plNum('lq','How many vehicles',p.lq)}<label class="f">Install<select id="pl-lins"><option value="1"${+p.lins?' selected':''}>We put it on</option><option value="0"${+p.lins?'':' selected'}>Customer picks it up</option></select></label></div>
+  <label class="f">Artwork<select id="pl-lart"><option value="have"${p.lart!=='new'?' selected':''}>Customer has it, we set it up</option><option value="new"${p.lart==='new'?' selected':''}>We design it</option></select></label>
+  ${p.lart==='new'?plNum('ldh','Design hours',p.ldh):''}
+  <label class="f">Cut vinyl<select id="pl-lvin">${cutV().map(s=>`<option value="${s.id}"${(x.vin&&x.vin.id)===s.id?' selected':''}>${esc(s.n)} · ${fmtQty(s.qty)} on hand</option>`).join('')}</select></label>
+  <div class="plcks">${plCk(p,'lrush','Rush job')}</div>
+  <p class="note-s">Width is figured from the text and the letter height. Type the width if you already know it, or for a logo.</p>
+ </section>
+ <div class="plan-out">
+  <section class="cardx"><div class="ch"><h2 class="sec">What goes on the vehicle <span>${x.items.length} item${x.items.length===1?'':'s'}${N>1?` · on each of ${N} vehicles`:''}</span></h2></div>
+   <div class="lits">${x.items.map(it).join('')||'<p class="empty">Nothing yet. Add what goes on the vehicle below.</p>'}</div>
+   <div class="liadd"><span>Add</span>${LPK.map(([k,n])=>`<button class="pill sm" data-act="liadd" data-v="${k}">${n}</button>`).join('')}</div>
+  </section>
+  ${pr&&x.items.length?priceBox(x,{tab:'let',title:'Price this lettering',sub:`${nf((x.cutA+x.prA)*N)} sq ft${N>1?` · ${N} vehicles`:''}`,per:x.psf?`${money2(x.psf)} per sq ft`:'',ovk:'lover',ovv:p.lover,sel,
+   hrs:[['Design and setup',x.hr.design],['Cut and weed',x.hr.weed],['Print and cut',x.hr.print],['Install',x.hr.install]],hnote:x.lines.some(l=>l.d==='Small job minimum')?`Below your ${money(wpR().lmin)} smallest job, so the price is raised to it.`:''}):''}
+  <section class="cardx"><h2 class="sec">To cut and put on</h2>
+   <div class="plsum"><div><span>Cut vinyl</span><b>${nf(x.cutA*N)} sq ft</b></div><div><span>Vinyl to cut</span><b>${Math.ceil(x.ft)} ft</b><small class="${short?'neg':''}">${x.vw} in. roll · ${short?`only ${fmtQty(have)} roll${have===1?'':'s'} on hand`:`${fmtQty(have)} roll${have===1?'':'s'} on hand`}</small></div>
+    <div><span>Printed decals</span><b>${x.prA?nf(x.prA*N)+' sq ft':'None'}</b></div><div><span>Pieces to put on</span><b>${x.pcs*N}</b></div>${pr?'':`<div><span>Shop time</span><b>${hrs2(x.hours)}</b></div>`}</div>
+   <div class="acts">${sel?`<button class="btn" data-act="platt">${sel.lplan?'Update the lettering on':'Save lettering to'} job #${sel.id}</button>`:'<span class="note-s" style="margin:0;align-self:center">Pick a job to save this to it.</span>'}</div>
+   ${sel&&sel.lplan?`<p class="note-s">Saved to #${sel.id} by ${esc(P(sel.lplan.by).name)} ${ago(sel.lplan.at)}.</p>`:''}
+  </section></div></div>`;
+}
+function planSave(j){const p=plOf();
+ if(p.tab==='let'){const x=letCalc(p);j.lplan={li:JSON.parse(JSON.stringify(p.li)),lq:p.lq,lins:p.lins,lart:p.lart,ldh:p.ldh,lvin:p.lvin,lrush:p.lrush,lover:p.lover,items:x.items.length,sqft:+((x.cutA+x.prA)*x.N).toFixed(1),ft:Math.ceil(x.ft),quote:Math.round(x.total),at:Date.now(),by:state.me};
+  j.spec.Lettering=x.items.map(i=>`${i.n} (${i.w} × ${i.h} in.${i.q>1?`, × ${i.q}`:''})`).join('; ');log(j,'Saved the lettering sizes and price');return}
+ const r=planCalc(p);
+ j.plan={...p,li:undefined,job:j.id,pan:r.pan.length,ft:Math.ceil(r.total*r.price.N),sqft:Math.round(r.sqft),cover:Math.round(r.cover),rolls:+(r.rolls*r.price.N).toFixed(2),cost:Math.round(r.cost*r.price.N),quote:Math.round(r.price.total),film:p.film,lam:r.lm?r.lm.id:null,at:Date.now(),by:state.me,taken:j.plan&&j.plan.taken||false};
  j.spec.Panels=`${r.pan.length} panels on ${p.roll} in. roll, ${Math.ceil(r.total)} ft with extra${r.price.N>1?`, × ${r.price.N} vehicles`:''}`;log(j,'Saved a wrap plan')}
 function planTake(j,pl){
  const p=pl||plOf(),r=pl?{rolls:pl.rolls,fl:state.stock.find(s=>s.id===pl.film),lm:pl.lam&&state.stock.find(s=>s.id===pl.lam)}:planCalc(p);
  [r.fl,r.lm].filter(Boolean).forEach(s=>{const u=r1(r.rolls);s.qty=Math.max(0,r1(s.qty-u));state.slog.unshift({who:state.me,text:`Used ${u} roll of ${s.n}${j?` for #${j.id}`:''}, ${fmtQty(s.qty)} left`,k:'use',t:Date.now()})});
  if(j&&j.plan){j.plan.taken=true;log(j,'Film and laminate taken from inventory')}
 }
-const planLine=j=>j.plan?`<p class="jline">${ICO.ruler}<span><b>Wrap plan:</b> ${j.plan.pan} panels, ${j.plan.ft} ft of film, ${j.plan.rolls} rolls${j.plan.taken?' · taken from inventory':''}</span><button class="linkb" data-act="plopen" data-v="${j.id}">Open</button></p>`:j.type==='wrap'&&j.stage!=='done'?`<p class="jline">${ICO.ruler}<span>No wrap plan yet.</span><button class="linkb" data-act="plopen" data-v="${j.id}">Plan panels</button></p>`:'';
+function planOpen(s,tab){if(!s)return plDef();if(tab!=='let'&&s.plan)return {...plDef(),...s.plan,li:plDef().li,job:String(s.id),tab:'wrap'};
+ if(tab==='let'&&s.lplan)return {...plDef(),...s.lplan,li:JSON.parse(JSON.stringify(s.lplan.li)),job:String(s.id),tab:'let'};
+ const p=planFromJob({...plDef(),job:String(s.id)},s);p.tab=tab||'wrap';return p}
+const planLine=j=>{const w=j.plan?`<p class="jline">${ICO.ruler}<span><b>Wrap plan:</b> ${j.plan.pan} panels, ${j.plan.ft} ft of film, ${j.plan.rolls} rolls${j.plan.taken?' · taken from inventory':''}</span><button class="linkb" data-act="plopen" data-v="${j.id}">Open</button></p>`:j.type==='wrap'&&j.stage!=='done'?`<p class="jline">${ICO.ruler}<span>No wrap plan yet.</span><button class="linkb" data-act="plopen" data-v="${j.id}">Plan panels</button></p>`:'';
+ const l=j.lplan?`<p class="jline">${ICO.ruler}<span><b>Lettering:</b> ${j.lplan.items} item${j.lplan.items===1?'':'s'}, ${j.lplan.sqft} sq ft, ${j.lplan.ft} ft of vinyl to cut</span><button class="linkb" data-act="plopen" data-v="${j.id}|let">Open</button></p>`:j.type!=='wrap'&&j.spec.Vehicle&&j.stage!=='done'&&can('price')?`<p class="jline">${ICO.ruler}<span>No lettering sizes yet.</span><button class="linkb" data-act="plopen" data-v="${j.id}|let">Price the lettering</button></p>`:'';return w+l};
 
 /* ---------- 2. install day app ---------- */
 const iChecks={wrap:['Vehicle washed and dried','Surface wiped with alcohol','Hardware and emblems removed','Panels on','Seams and edges sealed','Post-heated','Hardware back on','Walkaround and clean up'],
@@ -3408,7 +3721,7 @@ const ciOf=j=>{if(!j.checkin)j.checkin={veh:j.spec.Vehicle||'',plate:'',miles:''
 function vCheckin(){
  const cj=ui.ci&&vis().find(j=>j.id===ui.ci);if(cj)return ciView(cj);
  const all=vis().filter(j=>isVeh(j)&&j.stage!=='done'),todo=all.filter(j=>!(j.checkin&&j.checkin.done)).sort((a,b)=>((a.dropoff||a.install||a.due)<(b.dropoff||b.install||b.due)?-1:1)),dn=vis().filter(j=>j.checkin&&j.checkin.done).sort((a,b)=>b.checkin.done-a.checkin.done);
- const row=j=>{const ck=j.checkin,dd=j.dropoff||j.install;return `<button class="rw ci-r" data-act="ciopen" data-v="${j.id}"><span class="vth">${veh(j.kind,j.paint,j.accent)}</span><span class="grow"><b>${esc(j.spec.Vehicle||j.title)}</b><small>#${j.id} · ${esc(j.cust)}</small></span>
+ const row=j=>{const ck=j.checkin,dd=j.dropoff||j.install;return `<button class="rw ci-r" data-act="ciopen" data-v="${j.id}">${vIco(j.kind)}<span class="grow"><b>${esc(j.spec.Vehicle||j.title)}</b><small>#${j.id} · ${esc(j.cust)}</small></span>
   ${ck&&ck.done?`<span class="chip up">Checked in ${ago(ck.done)}</span>`:dd?`<span class="chip ${diff(dd)<=0?'o':'n'}">${diff(dd)===0?'Drops off today':diff(dd)<0?'Drop-off was '+fmtD(dd):'Drops off '+rel(dd)}${j.dtime&&j.dropoff?', '+esc(j.dtime):''}</span>`:'<span class="chip n">No drop-off date</span>'}</button>`};
  return `<div class="vh"><h1>Vehicle check-in</h1><p class="mute">When a vehicle arrives: photos of every side, mileage, damage marked on the vehicle and the customer's signature. It protects the shop if anyone says later that the damage was caused here.</p></div>
  <div class="grid2"><section class="cardx"><h2 class="sec">Coming in <span>${todo.length}</span></h2><div class="rows">${todo.map(row).join('')||'<p class="empty">No vehicles waiting for check-in.</p>'}</div></section>
@@ -3726,15 +4039,26 @@ function featAct(a,v,el){
  const j=ui.open&&job(ui.open);
  switch(a){
  case 'platt':{const s=job(+plOf().job);if(s)planSave(s);return true}
- case 'plq':{if(!can('sales'))return false;const p=plOf(),r=planCalc(p),x=r.price,sj=p.job&&job(+p.job),id='Q-'+state.seq.q++;
+ case 'plq':{if(!can('sales'))return false;const p=plOf(),sj=p.job&&job(+p.job),id='Q-'+state.seq.q++,lt=p.tab==='let',x=lt?letCalc(p):planCalc(p).price;
   const items=x.lines.map(l=>L(l.d,l.q,l.rate,l.u));if(x.over)items.push(L('Price adjustment',1,Math.round((x.over-x.calcTot)*100)/100));
-  const ty=typeN.wrap?'wrap':(Object.keys(typeN).find(k=>TY(k).veh)||Object.keys(typeN)[0]);
-  state.quotes.unshift({id,cid:sj?sj.cid:'',title:`${r.c[0]}, ${r.v[0].toLowerCase()}${x.N>1?` × ${x.N}`:''}`,type:ty,status:'draft',created:iso(today()),expires:off(30),items,disc:Math.round(x.disc*100)/100,tax:S().tax,notes:S().qterms,jobId:null});ui.doc=['q',id];ui.open=null;return true}
- case 'plprice':{if(!can('price'))return false;const p=plOf(),sj=p.job&&job(+p.job);if(!sj)return false;const t=Math.round(planCalc(p).price.total);sj.price=t;log(sj,`Price set to ${money(t)} from the wrap planner`);save();el.textContent='Price set';return false}
+  const vk=k=>Object.keys(typeN).find(t=>TY(t).veh&&(!k||t===k)),ty=lt?(typeN.graphics?'graphics':vk()||Object.keys(typeN)[0]):(typeN.wrap?'wrap':vk()||Object.keys(typeN)[0]);
+  const vn=sj&&sj.spec.Vehicle||planVeh(p)[2],title=lt?`Lettering${sj?`, ${sj.spec.Vehicle||sj.title}`:''}${x.N>1?` × ${x.N}`:''}`:`${(WCV.find(c=>c[0]===p.cov)||WCV[0])[1]}, ${vn}${x.N>1?` × ${x.N}`:''}`;
+  state.quotes.unshift({id,cid:sj?sj.cid:'',title,type:ty,status:'draft',created:iso(today()),expires:off(30),items,disc:Math.round(x.disc*100)/100,tax:S().tax,notes:S().qterms,jobId:null});ui.doc=['q',id];ui.open=null;return true}
+ case 'plprice':{if(!can('price'))return false;const p=plOf(),sj=p.job&&job(+p.job);if(!sj)return false;const t=Math.round((p.tab==='let'?letCalc(p):planCalc(p).price).total);sj.price=t;log(sj,`Price set to ${money(t)} from the price calculator`);save();el.textContent='Price set';return false}
  case 'wprates':ui.wprates=!ui.wprates;return true;
- case 'wpuse':plOf().over=v;return true;
+ case 'wpuse':plOf()[el.dataset.k||'over']=v;return true;
+ case 'pltab':plOf().tab=v==='let'||/^g:/.test(v)?v:'wrap';ui.pted=false;return true;
+ case 'plgnew':ui.plng=!ui.plng;if(ui.plng)setTimeout(()=>{const n=document.getElementById('pl-newg');if(n)n.focus()},30);return true;
+ case 'plgadd':{if(!ptEdit())return false;const p=plOf(),n=String(p.newg||'').trim().slice(0,40);if(!n)return false;
+  if(!ptGroups().some(g=>g.toLowerCase()===n.toLowerCase())){const t={id:'t'+Date.now().toString(36),n,g:n,ty:'sign',k:'unit',p:10,c:3,min:0,setup:0,hr:0.1,shr:0.25,w:12,h:12,tiers:[],opts:[]};ptpls().push(t);ui.ptsel=t.id;ui.pted=true}
+  else{const g=ptGroups().find(g=>g.toLowerCase()===n.toLowerCase());p.tab='g:'+g;p.newg='';ui.plng=false;return true}
+  p.tab='g:'+n;p.newg='';ui.plng=false;save();return true}
+ case 'pldet':ui.pldet=!ui.pldet;return true;
+ case 'plszreset':plOf().sz={};return true;
+ case 'liadd':plOf().li.push(liNew(v));return true;
+ case 'lidel':plOf().li.splice(+v,1);return true;
  case 'pltake':{if(!can('stockedit')&&!can('stage'))return false;const s=job(+plOf().job);if(s&&s.plan&&s.plan.taken)return false;if(s&&!s.plan)planSave(s);planTake(s,s&&s.plan);return true}
- case 'plopen':{const s=job(+v);ui.pl=s&&s.plan?{...plDef(),...s.plan,job:String(s.id)}:{...plDef(),job:String(v),veh:/step van/i.test(s&&s.title||'')?8:/silverado|f-?150|pickup/i.test(s&&s.title||'')?3:/tesla|model|sedan/i.test(s&&s.title||'')?2:6};ui.open=null;ui.keep=0;location.hash='plan';return true}
+ case 'plopen':{const [jid,tb]=String(v).split('|'),sj=job(+jid);ui.pl=planOpen(sj,tb);ui.open=null;ui.keep=0;location.hash='plan';return true}
  case 'iday':ui.iday=v==='0'?0:(ui.iday||0)+ +v;ui.istop=null;return true;
  case 'istop':ui.istop=v?+v:null;ui.ierr=null;window.scrollTo(0,0);return true;
  case 'istart':{const s=job(ui.istop);if(!s)return false;const ins=instOf(s);ins.start=Date.now();ins.by=state.me;const cur=clockOf(state.me);if(!cur||cur.job!==s.id)clockIn(s.id,'Install');if(s.stage!=='install')move(s,'install');log(s,'Started the install');return true}
@@ -3798,7 +4122,17 @@ const featInput=t=>{
  if(bkInput(t))return true;
  if(ptInput(t))return true;
  if(cpInput(t))return true;
- if(t.id&&t.id.startsWith('pl-')){plOf()[t.id.slice(3)]=t.type==='checkbox'?(t.checked?1:0):t.value;if(t.id==='pl-job'){const s=job(+t.value);if(s&&s.plan)ui.pl={...plDef(),...s.plan,job:t.value}}keepFocus(t,render);return true}
+ if(t.id&&t.id.startsWith('pl-')){const p=plOf(),k=t.id.slice(3),val=t.type==='checkbox'?(t.checked?1:0):t.value;let m;
+  if((m=k.match(/^on-(\w+)$/))){p.on[m[1]]=val;p.cov='pick'}
+  else if((m=k.match(/^sz([wh])-(\w+)$/))){const b=vPanels(planVeh(p)).find(x=>x.k===m[2]);if(b){p.sz=p.sz||{};const c=p.sz[m[2]]||[b.w,b.h];c[m[1]==='w'?0:1]=val;p.sz[m[2]]=c}}
+  else if((m=k.match(/^li-(\d+)-(\w+)$/))){const l=p.li[+m[1]];if(l)l[m[2]]=val}
+  else if(k==='veh'){p.vm=val;p.sz={};if(p.cov==='pick')p.cov='full';const c=covSet(planVeh(p),p.cov);p.on=c.on;p.sf=c.sf}
+  else if(k==='cov'){p.cov=val;if(val!=='pick'){const c=covSet(planVeh(p),val);p.on=c.on;p.sf=c.sf}}
+  else if(k==='sf')p.sf=+val||1;
+  else if(k==='job'){const s=job(+val);if(s)ui.pl=planOpen(s,p.tab);else p.job=''}
+  else if(k==='newg'){p.newg=val;return true}
+  else p[k]=val;
+  keepFocus(t,render);return true}
  if(t.id&&t.id.startsWith('wp-')&&can('price')){wpR()[t.id.slice(3)]=Math.max(0,+t.value||0);save();keepFocus(t,render);return true}
  if(czInput(t))return true;
  if(t.id&&t.id.startsWith('ci-')&&t.id!=='ci-paint'){const s=job(ui.ci);if(s){ciOf(s)[t.id.slice(3)]=t.value;save()}return true}
@@ -4108,17 +4442,17 @@ const HOURS={open:420,close:1020,days:[1,2,3,4,5]};
 const PERML=[['viewAll','See every job, the dashboard and shop activity'],['create','Create jobs'],['edit','Change dates, crew, bays and stations, approve time off'],['price','See and set job prices'],['sales','Quotes, invoices, customers, leads and follow-ups'],['stockedit','Edit inventory and purchase orders'],['reports','Reports'],['announce','Shop announcements'],['money','Job profit, commissions and business totals'],['delete','Delete jobs'],['stage','Move their jobs, send proofs, clock in'],['check','Tick checklist steps'],['note','Post job messages'],['file','Add job files'],['team','Add people and set account levels'],['settings','Settings and Customize']];
 const PLOCK=['team','settings'];
 let CB=null;
-const custBase=()=>CB||(CB=JSON.parse(JSON.stringify({stages,stations,bays,typeN,typeP,checks,iChecks,WV,vehicles,tasks,ciSlots,ciKinds,lKinds,OFFK,perms})));
+const custBase=()=>CB||(CB=JSON.parse(JSON.stringify({stages,stations,bays,typeN,typeP,checks,iChecks,VM,tasks,ciSlots,ciKinds,lKinds,OFFK,perms})));
 function custDef(){const b=custBase(),col={wrap:'#0749a6',sign:'#c27400',graphics:'#0b9a7d'},sp={wrap:'Vehicle'},pst={sign:'solvent'},fst={wrap:'lam'},u=a=>[...new Set(a.filter(Boolean))];
  return {_v:1,types:Object.keys(b.typeN).map(id=>({id,n:b.typeN[id],p:b.typeP[id],c:col[id]||'#0749a6',veh:id==='wrap',spec:sp[id]||'Size',pst:pst[id]||'latex',fst:fst[id]||'plotter',chk:[...(b.checks[id]||[])],inst:[...(b.iChecks[id]||[])]})),
   stages:b.stages.map(s=>({id:s.id,n:s.n,c:s.c,base:1})),stations:b.stations.map(s=>({...s})),bays:[...b.bays],
-  veh:b.WV.map((w,i)=>({n:w[0],sq:(b.vehicles[i]||[0,200])[1],len:w[1],h:w[2],fw:w[3][0],fh:w[3][1],b:w[4]})),
+  veh:b.VM.map(v=>({id:v[0],g:v[1],n:v[2],len:v[3],h:v[4],bw:v[5],bh:v[6],hw:v[7],hl:v[8],rw:v[9],rl:v[10],bump:v[11],m:v[12]})),
   tasks:[...b.tasks],off:[...b.OFFK],lk:[...b.lKinds],ciSlots:[...b.ciSlots],ciKinds:[...b.ciKinds],
   inv:{cats:u(state.stock.map(s=>s.cat)),units:u(state.stock.map(s=>s.u)),vendors:u(state.stock.map(s=>s.vendor)),locs:u(state.stock.map(s=>s.loc))},
   hours:{open:'07:00',close:'17:00',days:[1,2,3,4,5]},rules:{fuQuote:3,fuProof:2,snooze:3,warr:5},
   look:{color:'#0749a6',accent:'#ffa61a',logo:''},
   perms:{manager:[...b.perms.manager],employee:[...b.perms.employee]}}}
-function cz(){const s=state.settings;if(!s.cust||s.cust._v!==1){const d=custDef(),c=s.cust||{};Object.keys(d).forEach(k=>{if(c[k]==null)c[k]=d[k]});c._v=1;s.cust=c}return s.cust}
+function cz(){const s=state.settings;if(!s.cust||s.cust._v!==1){const d=custDef(),c=s.cust||{};Object.keys(d).forEach(k=>{if(c[k]==null)c[k]=d[k]});c._v=1;s.cust=c}if(s.cust.veh&&s.cust.veh.length&&s.cust.veh[0].g==null)s.cust.veh=custDef().veh;return s.cust}
 const TY=id=>cz().types.find(t=>t.id===id)||{id,n:id,p:id,c:'#8a8d93',veh:false,spec:'Size',chk:[],inst:[]};
 const setO=(o,n)=>{Object.keys(o).forEach(k=>delete o[k]);Object.assign(o,n)},setA=(a,n)=>a.splice(0,a.length,...n);
 const czHM=x=>{const [h,m]=String(x||'0:0').split(':');return (+h||0)*60+(+m||0)};
@@ -4127,7 +4461,7 @@ function applyCust(){if(!state||!state.settings)return;custBase();const c=cz();
  setO(checks,Object.fromEntries(c.types.map(t=>[t.id,t.chk])));setO(iChecks,Object.fromEntries(c.types.map(t=>[t.id,t.inst])));
  setA(stages,c.stages.map(s=>({id:s.id,n:s.n||'Untitled',c:s.c})));setA(stations,c.stations.map(s=>({id:s.id,n:s.n||'Untitled',st:s.st})));setA(bays,c.bays.filter(Boolean));
  if(state.mach)c.stations.forEach(s=>{if(!state.mach[s.id])state.mach[s.id]={down:false,note:''}});
- setA(WV,c.veh.map(v=>[v.n,+v.len||0,+v.h||0,[+v.fw||0,+v.fh||0],+v.b||0]));setA(vehicles,c.veh.map(v=>[v.n,+v.sq||0]));
+ setA(VM,c.veh.map((v,i)=>[v.id||'v'+i,VG[v.g]?v.g:'van',v.n||'Vehicle',+v.len||0,+v.h||0,+v.bw||0,+v.bh||0,+v.hw||0,+v.hl||0,+v.rw||0,+v.rl||0,+v.bump||0,v.m||'']));setA(vehicles,VM.map(v=>[v[2],Math.round(vFull(v))]));
  setA(tasks,c.tasks);setA(OFFK,c.off);setA(lKinds,c.lk);setA(ciSlots,c.ciSlots);setA(ciKinds,c.ciKinds);
  Object.assign(RULES,c.rules);HOURS.open=czHM(c.hours.open);HOURS.close=Math.max(HOURS.open+60,czHM(c.hours.close));HOURS.days=c.hours.days.length?c.hours.days:[1,2,3,4,5];
  ['manager','employee'].forEach(l=>setA(perms[l],c.perms[l].filter(k=>!PLOCK.includes(k))));
@@ -4153,7 +4487,7 @@ function vCustom(){const c=cz(),tab=ui.ctab||'types',rs=k=>`<button class="pill 
    <div class="czg"><label class="f">Name<input data-cz="types.${i}.n" value="${esc(t.n)}"></label><label class="f">Plural, for filters and reports<input data-cz="types.${i}.p" value="${esc(t.p)}"></label>
    <label class="f">Color<input type="color" data-cz="types.${i}.c" value="${esc(t.c)}"></label><label class="f">Detail asked on new jobs<input data-cz="types.${i}.spec" value="${esc(t.spec)}" placeholder="Size"></label>
    <label class="f">Prints on<select data-cz="types.${i}.pst">${opt(pS,t.pst)}</select></label><label class="f">Finishes on<select data-cz="types.${i}.fst">${opt(fS,t.fst)}</select></label></div>
-   <label class="czck"><input type="checkbox" data-cz="types.${i}.veh"${t.veh?' checked':''}><span><b>Vehicle job</b><small>Turns on vehicle check-in, the wrap planner and wrap care follow-ups for this type.</small></span></label>
+   <label class="czck"><input type="checkbox" data-cz="types.${i}.veh"${t.veh?' checked':''}><span><b>Vehicle job</b><small>Turns on vehicle check-in, the price calculator and wrap care follow-ups for this type.</small></span></label>
    <div class="cols czcols"><div><h3 class="czh">Production checklist</h3>${czList(`types.${i}.chk`,'Step')}</div><div><h3 class="czh">Install checklist</h3>${czList(`types.${i}.inst`,'Step')}</div></div></article>`}).join('')}
   <div class="acts"><button class="btn" data-act="czaddtype">+ Add job type</button>${rs('types')}</div>`;
  if(tab==='stages')body=`<p class="note-s czn">Stages are the columns on the job board. Rename or recolor any of them. Stages you add can go anywhere before Done, for example Sanding, Paint or Waiting on customer.</p>
@@ -4167,10 +4501,14 @@ function vCustom(){const c=cz(),tab=ui.ctab||'types',rs=k=>`<button class="pill 
   <section class="cardx"><h2 class="sec">Bays <span>where vehicles and installs go</span></h2>${czList('bays','Bay')}</section></div>`;
  if(tab==='inv')body=`<p class="note-s czn">These lists show as suggestions when you edit materials, so everyone spells things the same way. <a class="linkb" href="#stock" data-act="czstock">Edit materials →</a></p>
   <div class="czgrid">${[['cats','Categories','Category'],['units','Units','Unit'],['vendors','Vendors','Vendor'],['locs','Storage spots','Spot']].map(([k,h,ph])=>`<section class="cardx"><h2 class="sec">${h}</h2>${czList('inv.'+k,ph)}</section>`).join('')}</div>`;
- if(tab==='veh')body=`<p class="note-s czn">Used by the square footage calculator on quotes and by the wrap planner. Sizes are for one full wrap. Set the back to 0 for trucks and trailers with a roll-up door.</p>
-  <section class="cardx"><div class="scroll"><div class="czvw"><div class="czv czvh"><span>Vehicle</span><span>Wrap sq ft</span><span>Length ft</span><span>Side height in.</span><span>Front w in.</span><span>Front h in.</span><span>Back in.</span><span></span></div>
-  ${c.veh.map((v,i)=>`<div class="czv"><input data-cz="veh.${i}.n" value="${esc(v.n)}" aria-label="Vehicle">${['sq','len','h','fw','fh','b'].map(k=>`<input type="number" min="0" step="any" data-cz="veh.${i}.${k}" value="${+v[k]||0}" aria-label="${k} of ${esc(v.n)}">`).join('')}<button class="x sm" data-act="czdel" data-v="veh|${i}" aria-label="Remove ${esc(v.n)}">×</button></div>`).join('')}</div></div>
-  <div class="acts"><button class="pill" data-act="czaddveh">+ Add vehicle</button>${rs('veh')}</div></section>`;
+ if(tab==='veh'){const ed=ui.czv,fld=(i,k,l)=>`<label class="f">${l}<input type="number" min="0" step="any" data-cz="veh.${i}.${k}" value="${+c.veh[i][k]||0}"></label>`;
+  body=`<p class="note-s czn">The price calculator and the square foot calculator on quotes use these sizes. Sizes are in inches, measured flat with the curves included. Use 0 for a panel the vehicle does not have.</p>
+  <section class="cardx"><div class="czvl">${c.veh.map((v,i)=>`<div class="czvr${ed===i?' on':''}"><div class="czvt"><b>${esc(v.n)}</b><small>${esc(VG[v.g]||'')} · about ${vehicles[i]?vehicles[i][1]:0} sq ft for a full wrap</small></div>
+   <button class="pill sm" data-act="czvedit" data-v="${i}" aria-expanded="${ed===i}">${ed===i?'Done':'Edit sizes'}</button><button class="x sm" data-act="czdel" data-v="veh|${i}" aria-label="Remove ${esc(v.n)}">×</button>
+   ${ed===i?`<div class="czvf"><label class="f czw2">Name<input data-cz="veh.${i}.n" value="${esc(v.n)}"></label><label class="f czw2">Kind<select data-cz="veh.${i}.g">${Object.entries(VG).map(([g,n])=>`<option value="${g}"${v.g===g?' selected':''}>${n}</option>`).join('')}</select></label>
+    ${fld(i,'len','Side length')}${fld(i,'h','Side height')}${fld(i,'bw','Back width')}${fld(i,'bh','Back height')}${fld(i,'hw','Hood width')}${fld(i,'hl','Hood length')}${fld(i,'rw','Roof width')}${fld(i,'rl','Roof length')}${fld(i,'bump','Bumper width')}
+    <label class="f czw9">Words that pick it from a job<input data-cz="veh.${i}.m" value="${esc(v.m||'')}" placeholder="For example: promaster 2500, ram promaster"><small class="note-s">Separate with commas. When a job's vehicle has these words, the price calculator picks this one.</small></label></div>`:''}</div>`).join('')}</div>
+  <div class="acts"><button class="pill" data-act="czaddveh">+ Add vehicle</button>${rs('veh')}</div></section>`}
  if(tab==='lists')body=`<div class="czgrid">${[['tasks','Time clock tasks','Task','What people pick when they clock in.'],['off','Time off types','Type','Choices on a time off request.'],['lk','Request form: what do you need?','Choice','On the public quote request form.'],['ciSlots','Check-in photo spots','Spot','Photos taken when a vehicle drops off.'],['ciKinds','Damage types','Damage type','Marks on the check-in sheet.']].map(([k,h,ph,d])=>`<section class="cardx"><h2 class="sec">${h}</h2><p class="note-s">${d}</p>${czList(k,ph)}</section>`).join('')}</div>`;
  if(tab==='rules'){const H=c.hours,R=c.rules,dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],num=(k,l,u)=>`<label class="f">${l}<span class="czu"><input type="number" min="1" step="1" data-cz="rules.${k}" value="${+R[k]}"><small>${u}</small></span></label>`;
   body=`<div class="cols czcols"><section class="cardx"><h2 class="sec">Shop hours</h2><p class="note-s">Shop floor uses these to work out when a print run will finish.</p>
@@ -4206,7 +4544,8 @@ function czAct(a,v,el){
  if(a==='czaddtype'){const ps=stations.find(s=>s.st==='print'),fs=stations.find(s=>s.st==='finish');c.types.push({id:czId('t'),n:'New type',p:'New types',c:'#7a49d6',veh:false,spec:'Size',pst:ps&&ps.id,fst:fs&&fs.id,chk:['Measurements','Design','Proof approved','Produced','Installed'],inst:['Surface cleaned','Installed','Clean up and photos']});applyCust();return true}
  if(a==='czaddstage'){c.stages.splice(c.stages.length-1,0,{id:czId('s'),n:'New stage',c:'#0f8b8d'});applyCust();return true}
  if(a==='czaddst'){c.stations.push({id:czId('m'),n:'New machine',st:'print'});applyCust();return true}
- if(a==='czaddveh'){c.veh.push({n:'New vehicle',sq:200,len:16,h:56,fw:68,fh:44,b:48});applyCust();return true}
+ if(a==='czaddveh'){c.veh.push({id:'v'+Date.now(),g:'van',n:'New vehicle',len:200,h:60,bw:66,bh:60,hw:60,hl:30,rw:64,rl:140,bump:0,m:''});ui.czv=c.veh.length-1;applyCust();return true}
+ if(a==='czvedit'){ui.czv=ui.czv===+v?null:+v;return true}
  if(a==='czlogox'){c.look.logo='';applyCust();return true}
  if(a==='czreset'){if(ui.czr!==v){ui.czr=v;return true}ui.czr=null;const d=custDef();
   if(v==='types'){const keep=c.types.filter(t=>!d.types.some(x=>x.id===t.id)&&czUse.types(t.id));c.types=[...d.types,...keep]}
@@ -4231,7 +4570,7 @@ const czChange=t=>{if(!t.dataset)return false;
 /* ---------- simple layout: six-item menu, More page, Home ---------- */
 const MI={"command": "<svg viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"3.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"2\"/></svg>", "board": "<svg viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"4\" width=\"4.5\" height=\"16\" rx=\"1.5\"/><rect x=\"9.75\" y=\"4\" width=\"4.5\" height=\"10\" rx=\"1.5\"/><rect x=\"16\" y=\"4\" width=\"4.5\" height=\"13\" rx=\"1.5\"/></svg>", "today": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M8 12.5l3 3 5-6\"/></svg>", "huddle": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8\"/></svg>", "schedule": "<svg viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"3\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg>", "installs": "<svg viewBox=\"0 0 24 24\"><path d=\"M2.5 6.5h11v10h-11zM13.5 10h4l3 3.5v3h-7z\"/><circle cx=\"7\" cy=\"17.5\" r=\"1.8\"/><circle cx=\"17\" cy=\"17.5\" r=\"1.8\"/></svg>", "floor": "<svg viewBox=\"0 0 24 24\"><path d=\"M7 9V4h10v5M5 9h14a1.5 1.5 0 0 1 1.5 1.5V16H16v4H8v-4H3.5v-5.5A1.5 1.5 0 0 1 5 9zM8 15h8\"/></svg>", "checkin": "<svg viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"4.5\" width=\"14\" height=\"16\" rx=\"2.5\"/><path d=\"M9 4.5V3.5h6v1M8.5 12.5l2.5 2.5 4.5-5\"/></svg>", "plan": "<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"10\" rx=\"2\"/><path d=\"M7 7v4M11 7v3M15 7v4M19 7v3\"/></svg>", "proofs": "<svg viewBox=\"0 0 24 24\"><path d=\"M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z\"/><circle cx=\"12\" cy=\"12\" r=\"2.8\"/></svg>", "time": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/></svg>", "stock": "<svg viewBox=\"0 0 24 24\"><path d=\"M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z\"/><path d=\"M3.5 7.5 12 11.5l8.5-4M12 11.5v9\"/></svg>", "gallery": "<svg viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\"/><circle cx=\"9\" cy=\"10\" r=\"1.8\"/><path d=\"M4 17l5-4.5 4 3.5 3-2.5 4 3.5\"/></svg>", "leads": "<svg viewBox=\"0 0 24 24\"><path d=\"M3.5 13.5 6 5.5h12l2.5 8V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z\"/><path d=\"M3.5 13.5H8l1.5 2.5h5l1.5-2.5h4.5\"/></svg>", "quotes": "<svg viewBox=\"0 0 24 24\"><path d=\"M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z\"/><path d=\"M14 3.5V8h4M9.5 12h5M9.5 15.5h5\"/></svg>", "invoices": "<svg viewBox=\"0 0 24 24\"><path d=\"M6 3.5h12v17l-2.5-1.5-2 1.5-1.5-1.5-1.5 1.5-2-1.5L6 20.5z\"/><path d=\"M9 8h6M9 11.5h6M9 15h3.5\"/></svg>", "customers": "<svg viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12.5\" rx=\"2.5\"/><path d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17\"/></svg>", "follow": "<svg viewBox=\"0 0 24 24\"><path d=\"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5h4\"/></svg>", "reports": "<svg viewBox=\"0 0 24 24\"><path d=\"M3.5 20.5h17M6.5 17v-6M11.5 17V6.5M16.5 17v-9\"/></svg>", "commission": "<svg viewBox=\"0 0 24 24\"><path d=\"M18.5 5.5l-13 13\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"2.5\"/><circle cx=\"16.5\" cy=\"16.5\" r=\"2.5\"/></svg>", "team": "<svg viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c0-3.6 2.9-6.2 6.5-6.2s6.5 2.6 6.5 6.2M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2c1.8.7 3 2.9 3 5.8\"/></svg>", "settings": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1\"/></svg>", "custom": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1\"/><circle cx=\"15\" cy=\"6.5\" r=\"2\"/><circle cx=\"9\" cy=\"12\" r=\"2\"/><circle cx=\"17\" cy=\"17.5\" r=\"2\"/></svg>", "home": "<svg viewBox=\"0 0 24 24\"><path d=\"M3.5 11 12 4l8.5 7\"/><path d=\"M5.5 9.5V20h5v-5.5h3V20h5V9.5\"/></svg>", "more": "<svg viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"3.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"2\"/></svg>"};
 const SALES=['quotes','invoices','customers','leads','follow'];
-const MORE=[['In the shop',[['huddle','Shop today','To-dos, opening and closing checklists, shop board'],['today','My day','Your jobs, mentions and installs this week'],['floor','Shop floor','What each printer and laminator is working on'],['installs','Installs','Today’s install route and install checklists'],['checkin','Vehicle check-in','Photos and damage notes when a vehicle drops off'],['plan','Wrap planner','Panels, film and rolls for a wrap'],['proofs','Proofs','Send proofs and see what customers said'],['gallery','Gallery','Photos of finished work']]],
+const MORE=[['In the shop',[['huddle','Shop today','To-dos, opening and closing checklists, shop board'],['today','My day','Your jobs, mentions and installs this week'],['floor','Shop floor','What each printer and laminator is working on'],['installs','Installs','Today’s install route and install checklists'],['checkin','Vehicle check-in','Photos and damage notes when a vehicle drops off'],['plan','Price calculator','Price wraps and lettering, with panels and film'],['proofs','Proofs','Send proofs and see what customers said'],['gallery','Gallery','Photos of finished work']]],
  ['People and time',[['time','Time clock','Clock in, timesheets and time off'],['team','Team','People and account levels']]],
  ['Business',[['command','Dashboard','Numbers and alerts for the whole shop'],['reports','Reports','Sales, money in and job profit by month'],['commission','Commissions','What each salesperson earned'],['books','Accounting','Send invoices, customers and payments to QuickBooks or Xero'],['auto','Automations','Things Shop Command does by itself']]],
  ['Setup',[['settings','Settings','Shop name, tax, price list and wording'],['custom','Customize','Job types, stages, machines, lists, colors']]]];
@@ -4458,6 +4797,8 @@ function render(){
  document.body.classList.toggle('pmode',!!(ui.portal||ui.req||ui.store||ui.welcome));
  if(ui.portal||ui.req||ui.store||ui.welcome){$('#view').innerHTML=ui.welcome?vWelcome():ui.req?vRequest():ui.store?vStore():vPortal();const dr=$('#drawer');dr.hidden=true;dr.innerHTML='';const mo=$('#modal');mo.hidden=true;mo.innerHTML='';ui.mail=null;mailBox();document.body.style.overflow='';save();return}
  const r=ui.route;
+ {let tt=$('#toast');if(!tt){tt=document.createElement('div');tt.id='toast';tt.setAttribute('role','status');tt.setAttribute('aria-live','polite');document.body.appendChild(tt)}
+  if(ui.toast){tt.hidden=false;tt.innerHTML=`<span>${esc(ui.toast)}</span>${ui.undo?'<button class="linkb" data-act="undo">Undo</button>':''}<button class="tx" data-act="toastx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;const m=ui.toast;clearTimeout(window.__tt);window.__tt=setTimeout(()=>{if(ui.toast===m){ui.toast=null;ui.undo=null;const x=$('#toast');if(x)x.hidden=true}},9000)}else tt.hidden=true}
  document.querySelectorAll('#side nav a').forEach(a=>{const h=a.getAttribute('href').slice(1);a.classList.toggle('on',h===r);a.hidden=!allowed(h)});
  {const sd=document.getElementById('side'),on=sd&&sd.querySelector('nav a.on');if(on&&sd.scrollWidth>sd.clientWidth+4&&sd.dataset.at!==r){sd.dataset.at=r;const a=on.getBoundingClientRect(),b=sd.getBoundingClientRect();if(a.left<b.left+8||a.right>b.right-8)sd.scrollLeft+=a.left-b.left-(b.width-a.width)/2}}
  $('#navadmin').hidden=!can('reports')&&!can('grant');
@@ -4558,6 +4899,11 @@ function act(a,v,el){
  case 'fin':{const x=job(+v);const from=stN(x.station);x.stage==='print'?move(x,'finish'):move(x,x.install?'install':'done');x.log[0].text=`Finished on ${from}, moved to ${sN(x.stage)}`;break}
  case 'toq':{const x=job(+v);x.station=ui.station;move(x,'print');break}
  case 'week':ui.week=v==='0'?0:ui.week+ +v;break;
+ case 'smode':ui.smode=v==='month'?'month':'week';break;
+ case 'smon':ui.smon=v==='0'?0:(ui.smon||0)+ +v;ui.sday=null;break;
+ case 'sday':ui.sday=v;break;
+ case 'undo':undoResched();break;
+ case 'toastx':ui.toast=null;ui.undo=null;break;
  case 'go':ui.f={type:'all',who:'all',rush:false};ui.q='';$('#q').value='';location.hash='board';setTimeout(()=>$(`.col[data-stage="${v}"]`)?.scrollIntoView({inline:'start',block:'nearest'}),30);return;
  case 'reset':if(!el.dataset.arm){el.dataset.arm=1;el.textContent='Tap again to reset';setTimeout(()=>{delete el.dataset.arm;el.textContent='Reset sample data'},4000);return}
   delete el.dataset.arm;el.textContent='Reset sample data';state=seed();people=state.people;ui.portal=null;Object.assign(ui,{open:null,modal:false,week:0,q:'',doc:null,cust:null,ticket:null,fbFor:null,sedit:false});$('#q').value='';break;
@@ -4574,6 +4920,7 @@ document.addEventListener('click',e=>{
  const c=e.target.closest('[data-job]');if(c){ui.open=+c.dataset.job;ui.doc=null;ui.cust=null;ui.note='';render()}
 });
 document.addEventListener('keydown',e=>{
+ if(e.target.id==='pl-newg'&&(e.key==='Enter'||e.key==='Escape')){e.preventDefault();const b=document.querySelector(e.key==='Enter'?'[data-act="plgadd"]':'.plng [data-act="plgnew"]');if(b)b.click();return}
  if(e.key==='Escape'&&ui.mail){ui.mail=null;render();return}
  if(e.key==='Escape'&&(ui.open||ui.modal||ui.doc||ui.cust||ui.ticket||ui.sheet)){ui.open=null;ui.modal=false;ui.doc=null;ui.cust=null;ui.prev=false;ui.ticket=null;ui.sheet=null;render();return}
  if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('[data-job][tabindex]')){e.preventDefault();ui.open=+e.target.dataset.job;render()}
@@ -4651,7 +4998,7 @@ document.addEventListener('drop',e=>{const col=e.target.closest?.('.col');if(!co
 addEventListener('claude:export',e=>e.detail.setRows('#view',vis().map(j=>({Job:'#'+j.id,Title:j.title,Customer:j.cust,Type:typeN[j.type],Stage:sN(j.stage),Due:j.due,Install:j.install||'',Crew:j.who.map(w=>P(w).name).join(', '),Rush:j.rush?'Yes':'',...(can('price')?{Price:money(j.price||0)}:{})}))));
 
 setInterval(()=>{document.querySelectorAll('[data-since]').forEach(e=>{e.textContent=hm(Date.now()-+e.dataset.since)});document.querySelectorAll('[data-now]').forEach(e=>{e.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})})},20000);
-const route=()=>{const r=location.hash.slice(1);ui.req=r==='request';ui.store=r==='store';ui.welcome=r===''||r==='welcome';if(ui.welcome){ui.req=ui.store=false;ui.portal=null;render();window.scrollTo(0,0);return}if(ui.store&&ui.sstep==='done'){ui.sstep='shop';ui.sdone=null}if(ui.req||ui.store){ui.portal=null;render();window.scrollTo(0,0);return}if(r.startsWith('portal/')){ui.portal=decodeURIComponent(r.slice(7));ui.pmode=null;if(!ui.keepTab){ui.ptab='home';ui.wodone=null}ui.keepTab=false;render();window.scrollTo(0,0);return}ui.portal=null;if(!views[r]||!allowed(r)){location.replace('#'+home());return}if(r!==ui.route&&!ui.keep){ui.open=null;ui.doc=null;ui.cust=null;ui.ticket=null;ui.prev=false;ui.sheet=null;ui.istop=null;if(r!=='checkin')ui.ci=null}ui.keep=0;ui.route=r;render();window.scrollTo(0,0)};
+const route=()=>{const r=location.hash.slice(1);if(ui.route&&ui.route!==r){ui.toast=null;ui.undo=null}ui.req=r==='request';ui.store=r==='store';ui.welcome=r===''||r==='welcome';if(ui.welcome){ui.req=ui.store=false;ui.portal=null;render();window.scrollTo(0,0);return}if(ui.store&&ui.sstep==='done'){ui.sstep='shop';ui.sdone=null}if(ui.req||ui.store){ui.portal=null;render();window.scrollTo(0,0);return}if(r.startsWith('portal/')){ui.portal=decodeURIComponent(r.slice(7));ui.pmode=null;if(!ui.keepTab){ui.ptab='home';ui.wodone=null}ui.keepTab=false;render();window.scrollTo(0,0);return}ui.portal=null;if(!views[r]||!allowed(r)){location.replace('#'+home());return}if(r!==ui.route&&!ui.keep){ui.open=null;ui.doc=null;ui.cust=null;ui.ticket=null;ui.prev=false;ui.sheet=null;ui.istop=null;if(r!=='checkin')ui.ci=null}ui.keep=0;ui.route=r;render();window.scrollTo(0,0)};
 addEventListener('hashchange',route);
 
 const start=d=>{
