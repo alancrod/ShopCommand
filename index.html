@@ -591,6 +591,19 @@ a.pill{text-decoration:none;display:inline-flex;align-items:center}
 .wos{margin-bottom:20px;border-left:5px solid var(--org)}.li.wo{align-items:flex-start;cursor:default}.li.wo .grow{display:grid;gap:3px}.won{font-style:italic}
 .woa{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.wobox{background:#fff3de;color:#5c3a00;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14.5px}.wobox p{margin:6px 0 0}.wobox small{display:block;margin-top:4px}
 @media(max-width:600px){.ptabb{padding:10px 12px;font-size:14px}.pm{max-width:92%}}
+/* email templates */
+#mail[hidden]{display:none}#mail .scrim{z-index:30}#mail .box{z-index:31;width:min(640px,calc(100% - 24px))}
+.mbox .p-h{align-items:flex-start}.mbox h2{margin:0}.mbox textarea{font:inherit;line-height:1.5}.mlw{margin:-6px 0 0;color:#b35c00}
+.mlck{display:flex;gap:10px;align-items:center;font-weight:600;min-height:40px}.mlck input{width:20px;height:20px;accent-color:var(--blue,#0749a6)}
+.mld{display:flex;gap:8px;align-items:flex-start;color:var(--mute);font-size:14px;margin:10px 0 0}.mld svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;margin-top:1px}
+.mll{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}.mll li{background:var(--bg,#f4f6fb);border-radius:12px;padding:10px 12px;display:grid;gap:2px}.mll small{color:var(--mute)}
+.pfm{margin-top:8px}
+.etg{display:grid;grid-template-columns:1fr 220px;gap:12px}.ptm textarea#et-body{font:inherit;line-height:1.5}
+.etvs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 14px}.etvs small{color:var(--mute);margin-right:4px}
+.etv{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;background:#eef3fc;color:#0749a6;border:0;border-radius:8px;padding:6px 9px;cursor:pointer;min-height:32px}.etv:hover{background:#dde7f9}
+.etp{border:1px solid var(--line);border-radius:16px;overflow:hidden}.etph{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:12px 16px;background:var(--bg,#f4f6fb);border-bottom:1px solid var(--line);font-size:14px}.etph small{color:var(--mute)}
+.etpb{white-space:pre-wrap;padding:16px;line-height:1.55;font-size:15px;overflow-wrap:anywhere}
+@media(max-width:600px){.etg{grid-template-columns:1fr}}
 /* price templates */
 .ptw{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
 .ptl{display:grid;gap:4px;padding:16px}.ptg{font-size:12.5px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:12px 6px 4px}.ptg:first-child{margin-top:0}
@@ -826,6 +839,7 @@ select{color-scheme:only light}select option,select optgroup{background:#fff;col
 </div>
 <div id="drawer" hidden></div>
 <div id="modal" hidden></div>
+<div id="mail" hidden></div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1199,7 +1213,7 @@ function docPanel(){
  const d=doc();if(!d)return '';
  const isQ=ui.doc[0]==='q',st=isQ?qSt(d):invSt(d),t=calc(d),paid=isQ?0:paidOf(d),c=C(d.cid);
  const close='<button class="x" data-act="close" aria-label="Close">×</button>';
- if(ui.prev)return `<div class="p-h"><div class="dhead"><button class="pill" data-act="prev">← Back to editing</button><button class="pill" data-act="copy">Copy as text</button><button class="pill" data-act="print">Print or save as PDF</button></div>${close}</div>
+ if(ui.prev)return `<div class="p-h"><div class="dhead"><button class="pill" data-act="prev">← Back to editing</button>${c?`<button class="pill" data-act="mopen" data-v="${isQ?'q':'i'}|${esc(d.id)}">Email it</button>`:''}<button class="pill" data-act="copy">Copy as text</button><button class="pill" data-act="print">Print or save as PDF</button></div>${close}</div>
  <div class="paper">${shopHead(isQ?'Quote':'Invoice',d.id)}
  <div class="pmeta"><div><small>${isQ?'Prepared for':'Bill to'}</small><b>${esc(c?c.name:'No customer chosen')}</b>${c&&c.contact?`<span>${esc(c.contact)}</span>`:''}${c&&c.email?`<span>${esc(c.email)}</span>`:''}${c&&c.phone?`<span>${esc(c.phone)}</span>`:''}</div><div class="pr"><small>Date</small><b>${fmtD(isQ?d.created:d.issued)}</b><small>${isQ?'Valid until':'Due'}</small><b>${fmtD(isQ?d.expires:d.due)}</b></div></div>
  ${d.title?`<h3>${esc(d.title)}</h3>`:''}
@@ -1217,7 +1231,8 @@ function docPanel(){
  ${t.total-paid>0.005?`<form id="payform" class="payf"><label class="f">Amount ($)<input id="pay-amt" type="number" min="0" step="0.01" value="${(t.total-paid).toFixed(2)}"></label><label class="f">Method<select id="pay-method">${['Card','Check','Cash','ACH','Other'].map(m=>`<option>${m}</option>`).join('')}</select></label><label class="f">Date<input id="pay-date" type="date" value="${iso(today())}"></label><button class="btn">Record payment</button></form>`:''}`;
  return `<div class="p-h"><div class="dhead"><span class="num">${isQ?'Quote':'Invoice'} ${esc(d.id)}</span>${stChip(st)}</div>${close}</div>
  <h2>${esc(d.title||(isQ?'New quote':'New invoice'))}</h2><p class="cust" style="font-size:16px;margin-top:4px">${c?`<button class="linkb" data-cust="${esc(c.id)}">${esc(c.name)} →</button>`:'Choose a customer below'}</p>
- ${isQ&&d.worder?woBox(d):''}${isQ&&d.sig?`<p class="sigl${d.status==='declined'?' no':''}">${d.status==='declined'?'Declined':'Approved'} by ${esc(d.sig.name)} on the customer page, ${ago(d.sig.t)}${d.sig.fb?`: “${esc(d.sig.fb)}”`:''}</p>`:''}<div class="acts">${acts.map(([a,n,cl])=>`<button class="${cl}" data-act="${a}">${n}</button>`).join('')}${d.jobId&&job(d.jobId)?`<button class="pill" data-job="${d.jobId}">Open job #${d.jobId}</button>`:''}${c&&(isQ?['sent','expired'].includes(st):d.sent)?`<a class="pill" href="#portal/${esc(tokOf(c))}" data-pfrom="1">Customer page</a>`:''}<button class="pill" data-act="prev">Preview</button><button class="pill" data-act="copy">Copy as text</button>${can('delete')?'<button class="pill danger" data-act="deldoc">Delete</button>':''}</div>
+ ${isQ&&d.worder?woBox(d):''}${isQ&&d.sig?`<p class="sigl${d.status==='declined'?' no':''}">${d.status==='declined'?'Declined':'Approved'} by ${esc(d.sig.name)} on the customer page, ${ago(d.sig.t)}${d.sig.fb?`: “${esc(d.sig.fb)}”`:''}</p>`:''}<div class="acts">${acts.map(([a,n,cl])=>`<button class="${cl}" data-act="${a}">${n}</button>`).join('')}${c?`<button class="pill" data-act="mopen" data-v="${isQ?'q':'i'}|${esc(d.id)}">Email it</button>`:''}${d.jobId&&job(d.jobId)?`<button class="pill" data-job="${d.jobId}">Open job #${d.jobId}</button>`:''}${c&&(isQ?['sent','expired'].includes(st):d.sent)?`<a class="pill" href="#portal/${esc(tokOf(c))}" data-pfrom="1">Customer page</a>`:''}<button class="pill" data-act="prev">Preview</button><button class="pill" data-act="copy">Copy as text</button>${can('delete')?'<button class="pill danger" data-act="deldoc">Delete</button>':''}</div>
+ ${mailedLine(isQ?'q':'i',d.id)}
  <div class="meta" style="margin-top:16px">
   <label class="f">Customer<select id="d-cust"><option value="">Choose a customer</option>${state.customers.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<option value="${esc(x.id)}"${x.id===d.cid?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
   <label class="f">Title<input id="d-title" value="${esc(d.title)}" placeholder="${isQ?'Full wrap, 2024 Ford Transit':'What this invoice is for'}"></label>
@@ -1236,7 +1251,7 @@ function custPanel(){
  return `<div class="p-h"><div class="dhead"><span class="num">Customer</span></div><button class="x" data-act="close" aria-label="Close">×</button></div>
  <h2>${esc(c.name)}</h2>
  <div class="kpis own" style="margin:16px 0 4px">${kpi('Billed',money(billed),'','')}${kpi('Balance due',money(bal),bal>0?'Unpaid':'',bal>0?'o':'')}${kpi('Open jobs',jobs.filter(j=>j.stage!=='done').length,'','')}</div>
- <div class="acts"><button class="btn" data-act="newq" data-v="${esc(c.id)}">+ New quote</button><button class="pill" data-act="newinv" data-v="${esc(c.id)}">+ New invoice</button></div>
+ <div class="acts"><button class="btn" data-act="newq" data-v="${esc(c.id)}">+ New quote</button><button class="pill" data-act="newinv" data-v="${esc(c.id)}">+ New invoice</button><button class="pill" data-act="mopen" data-v="c|${esc(c.id)}">Send an email</button></div>${custMails(c)}
  <h3>Customer page <span>proofs, quotes, invoices and job status</span></h3>${linkBox(c)}
  <p class="note-s">Each customer has their own private link. Text or email it to them; in the full version it goes out with every proof, quote and invoice.</p>
  ${(()=>{const h=state.cact.filter(x=>x.cid===c.id).slice(0,3);return h.length?`<ul class="feed">${h.map(x=>`<li>${custAv(c.contact||c.name)}<div><b>${esc(c.contact||c.name)}</b> ${esc(x.text)}<small>${ago(x.t)}, on the customer page</small></div></li>`).join('')}</ul>`:''})()}
@@ -1300,7 +1315,7 @@ function proofSec(j){
  const ps=j.proofs||[],p=lastProof(j),nx=(p?p.v:0)+1,files=j.files.map(f=>f.n).filter(n=>/\.(pdf|png|jpe?g)$/i.test(n));
  return `<h3>Proofs <span>${p?`v${p.v} · ${pfL[p.st][0].toLowerCase()}`:'none sent yet'}</span></h3>
  ${ps.length?`<ul class="pfl">${ps.slice().reverse().map(x=>`<li><span class="pv">v${x.v}</span><span class="grow"><b>${esc(x.file)}</b><small>Sent by ${esc(P(x.by).name)} ${ago(x.t)}${x.at?' · answered '+ago(x.at):''}${x.sig?' by '+esc(x.sig.name)+' online':''}</small>${x.fb?`<span class="fb">“${esc(x.fb)}”</span>`:''}</span>${pfChip(x)}</li>`).join('')}</ul>`:''}
- ${p&&p.st==='sent'?pfActs(j):''}
+ ${p&&p.st==='sent'?pfActs(j):''}${p&&p.st==='sent'&&can('sales')&&custOf(j)?`<button class="pill pfm" data-act="mopen" data-v="j|${j.id}|proof">Email proof v${p.v} to ${esc(fN(custOf(j).contact||custOf(j).name))}</button>`:''}
  ${p&&p.st==='sent'?'':`<form id="proofform" class="inl"><input id="pf-file" list="pf-files" value="${esc(nextFile(j))}" aria-label="Proof file name"><datalist id="pf-files">${files.map(f=>`<option value="${esc(f)}">`).join('')}</datalist><button class="pill">Send proof v${nx}</button></form>`}
  ${can('sales')&&custOf(j)?`<p class="note-s">The customer approves or asks for changes on their own page, and the answer shows up here. <a class="va" href="#portal/${esc(tokOf(custOf(j)))}" data-pfrom="1">Open ${esc(custOf(j).name)}'s page →</a></p>`:'<p class="note-s">The customer answers on their own page, and the answer shows up here.</p>'}`;
 }
@@ -1678,6 +1693,125 @@ const ptInput=t=>{const id=t.id||'';
  if(t.dataset.ptt){const [j,k]=t.dataset.ptt.split('|'),x=tp.tiers[+j];if(x)x[k]=t.value;save();keepFocus(t,render);return true}
  if(t.dataset.pto){const [j,k]=t.dataset.pto.split('|'),o=tp.opts[+j];if(o)o[k]=k==='on'?(t.checked?1:0):t.value;save();keepFocus(t,render);return true}
  return true};
+
+/* ---------- email templates ---------- */
+const ETU={q:'Quotes',i:'Invoices',j:'Jobs and proofs',a:'Any customer email'};
+const ETV=[['first',"Contact's first name"],['contact',"Contact's full name"],['customer','Customer or company'],['number','Quote, invoice or job number'],['title','What it is for'],['total','Total'],['balance','Balance due'],['due','Due date, or valid until on quotes'],['proof','Proof version, like v2'],['install','Install date'],['link','Their customer page link'],['me','Your name'],['shop','Shop name'],['shop_phone','Shop phone'],['shop_email','Shop email']];
+const ETS=[
+ {id:'quote',n:'Send a quote',u:'q',subj:'Your quote {number} from {shop}',body:'Hi {first},\n\nThanks for the chance to quote {title}. Quote {number} comes to {total} and is good until {due}.\n\nYou can look it over and approve it here:\n{link}\n\nHappy to answer any questions or change anything.\n\nThanks,\n{me}\n{shop}\n{shop_phone}'},
+ {id:'qfu',n:'Quote follow-up',u:'q',subj:'Your quote for {title}',body:'Hi {first},\n\nI wanted to follow up on the quote we sent for {title}, {total}. It is good until {due}.\n\nYou can see it and approve it here:\n{link}\n\nHappy to answer any questions or adjust anything.\n\nThanks,\n{me}\n{shop}'},
+ {id:'inv',n:'Send an invoice',u:'i',subj:'Invoice {number} from {shop}',body:'Hi {first},\n\nHere is invoice {number} for {title}. The total is {total}, due {due}.\n\nYou can see it here:\n{link}\n\nThank you for your business!\n\n{me}\n{shop}\n{shop_phone}'},
+ {id:'rem',n:'Payment reminder',u:'i',subj:'Reminder: invoice {number}',body:'Hi {first},\n\nThis is a friendly reminder that invoice {number} for {title} has a balance of {balance}. It was due {due}.\n\nYou can see the invoice here:\n{link}\n\nIf it is already on the way, thank you, and please ignore this note.\n\n{me}\n{shop}'},
+ {id:'paid',n:'Thank you for your payment',u:'i',subj:'Thank you, invoice {number} is paid',body:'Hi {first},\n\nWe received your payment for invoice {number}. Thank you!\n\nIt was a pleasure working on {title}. If you need anything else, just reply to this email.\n\n{me}\n{shop}'},
+ {id:'proof',n:'Proof ready',u:'j',subj:'Proof ready: {title}',body:'Hi {first},\n\nProof {proof} for {title} is ready for you. Please check the spelling, phone numbers and colors, then approve it or tell us what to change:\n{link}\n\nWe start production as soon as it is approved.\n\nThanks,\n{me}\n{shop}'},
+ {id:'inst',n:'Install reminder',u:'j',subj:'Install day for {title}: {install}',body:'Hi {first},\n\nA quick reminder that we have {title} set to install on {install}. Please make sure the vehicle or wall is clean, dry and easy to get to.\n\nIf that day no longer works, reply here and we will find a new one.\n\n{me}\n{shop}\n{shop_phone}'},
+ {id:'pickup',n:'Ready for pickup',u:'j',subj:'{title} is ready',body:'Hi {first},\n\nGood news: {title} is done and ready for you. Come by any time during shop hours, or reply with a time that works.\n\nThanks,\n{me}\n{shop}\n{shop_phone}'},
+ {id:'link',n:'Your customer page',u:'a',subj:'Your page at {shop}',body:'Hi {first},\n\nHere is your own page with {shop}. You can see your proofs, quotes, invoices and job status there, order again, or send us a message:\n{link}\n\nSave it for later. It works on your phone too.\n\n{me}\n{shop}'},
+ {id:'blank',n:'Blank email',u:'a',subj:'',body:'Hi {first},\n\n\n\nThanks,\n{me}\n{shop}\n{shop_phone}'}];
+const etpls=()=>{const s=S();if(!s.etpl)s.etpl=ETS.map(x=>({...x}));return s.etpl};
+const ET=id=>etpls().find(x=>x.id===id);
+const etFor=k=>etpls().filter(x=>x.u==='a'||x.u===k);
+/* what a template fills in: k is q, i, j or c */
+function etCtx(k,id){
+ const o=k==='q'?state.quotes.find(x=>x.id===id):k==='i'?state.invoices.find(x=>x.id===id):k==='j'?job(+id):C(id);if(!o)return null;
+ const c=k==='c'?o:C(o.cid)||{},s=S(),x={first:fN(c.contact||c.name||'there'),contact:c.contact||c.name||'',customer:c.name||'',me:P(state.me).name,shop:shopN(),shop_phone:s.phone||'',shop_email:s.email||'',link:c.id?portalUrl({tok:tokOf(c)}):'',number:'',title:'',total:'',balance:'',due:'',proof:'',install:''};
+ if(k==='q')Object.assign(x,{number:o.id,title:o.title||'your project',total:money2(calc(o).total),due:fmtD(o.expires)});
+ if(k==='i')Object.assign(x,{number:o.id,title:o.title||'your project',total:money2(calc(o).total),balance:money2(balOf(o)),due:fmtD(o.due)});
+ if(k==='j'){const p=lastProof(o);Object.assign(x,{number:'#'+o.id,title:o.title,total:+o.price?money(+o.price):'',due:fmtD(o.due),install:o.install?fmtD(o.install):'',proof:p?'v'+p.v:''})}
+ return {x,c,o}}
+const etFill=(s,x)=>String(s||'').replace(/\{(\w+)\}/g,(m,k)=>x[k]!=null?x[k]:m);
+function etDef(k,o){
+ const pick=id=>ET(id)&&(ET(id).u===k||ET(id).u==='a')?id:null;
+ let id=null;
+ if(k==='q')id=pick(qSt(o)==='draft'?'quote':'qfu');
+ else if(k==='i')id=pick(!o.sent?'inv':balOf(o)<=.005?'paid':invSt(o)==='overdue'?'rem':'inv');
+ else if(k==='j'){const p=lastProof(o);id=pick(p&&p.st==='sent'?'proof':o.stage==='done'?'pickup':o.install&&diff(o.install)>=0?'inst':'blank')}
+ else id=pick('link');
+ return id||(etFor(k)[0]||{}).id}
+/* used by follow-ups, so the wording there matches your templates */
+function etMail(tid,k,id){const t=ET(tid),r=t&&etCtx(k,id);return r?{subj:etFill(t.subj,r.x),email:etFill(t.body,r.x)}:{}}
+const mlog=()=>state.mlog||(state.mlog=[]);
+const mLast=(k,id)=>mlog().filter(m=>m.k===k&&m.id===String(id));
+function custMails(c){const l=mlog().filter(m=>m.cid===c.id).slice(0,4);if(!l.length)return '';const what=m=>m.k==='q'?'Quote '+m.id:m.k==='i'?'Invoice '+m.id:m.k==='j'?'Job #'+m.id:'';
+ return `<ul class="mll">${l.map(m=>`<li><b>${esc(m.subj||'(no subject)')}</b><small>${[what(m),(ET(m.tid)||{}).n,'by '+P(m.by).name,ago(m.t)].filter(Boolean).map(esc).join(' · ')}</small></li>`).join('')}</ul>`}
+function mailedLine(k,id){const l=mLast(k,id);if(!l.length)return '';const m=l[0];
+ return `<p class="mld"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg><span>Emailed ${ago(m.t)} by ${esc(P(m.by).name)}: “${esc(m.subj||'(no subject)')}”${l.length>1?` · ${l.length} emails in all`:''}</span></p>`}
+function etOpen(k,id,tid){const r=etCtx(k,id);if(!r)return;tid=tid&&ET(tid)?tid:etDef(k,r.o);const t=ET(tid)||{subj:'',body:''};
+ ui.mail={k,id:String(id),cid:r.c.id||'',tid,to:r.c.email||'',subj:etFill(t.subj,r.x),body:etFill(t.body,r.x),mark:true}}
+const mHref=m=>`mailto:${encodeURIComponent(m.to||'')}?subject=${encodeURIComponent(m.subj)}&body=${encodeURIComponent(m.body)}`;
+function mMark(m){if(m.k==='q'){const q=state.quotes.find(x=>x.id===m.id);return q&&qSt(q)==='draft'?['Mark quote '+q.id+' as sent',q]:null}
+ if(m.k==='i'){const v=state.invoices.find(x=>x.id===m.id);return v&&!v.sent?['Mark invoice '+v.id+' as sent',v]:null}return null}
+function mailBox(){const el=$('#mail');if(!el)return;const m=ui.mail;
+ if(!m||!can('sales')||!etCtx(m.k,m.id)){ui.mail=null;el.hidden=true;el.innerHTML='';return}
+ const c=C(m.cid)||{},mk=mMark(m),ts=etFor(m.k),what={q:'quote',i:'invoice',j:'job',c:'customer'}[m.k];
+ el.hidden=false;
+ el.innerHTML=`<div class="scrim" data-act="mclose"></div><div class="box mbox" role="dialog" aria-label="Email ${esc(c.name||'customer')}">
+ <div class="p-h"><div><h2>Email ${esc(c.contact||c.name||'the customer')}</h2><small class="mute">${esc(c.name||'')}${m.k!=='c'?' · '+esc({q:'Quote ',i:'Invoice ',j:'Job #'}[m.k]+m.id):''}</small></div><button type="button" class="x" data-act="mclose" aria-label="Close">×</button></div>
+ <label class="f">To<input id="ml-to" type="email" value="${esc(m.to)}" placeholder="name@example.com"></label>
+ ${c.email?'':'<p class="note-s mlw">No email on file for this customer. Type one and it is saved to their details.</p>'}
+ <label class="f">Template<select id="ml-t">${['q','i','j','a'].filter(u=>ts.some(t=>t.u===u)).map(u=>`<optgroup label="${esc(ETU[u])}">${ts.filter(t=>t.u===u).map(t=>`<option value="${esc(t.id)}"${t.id===m.tid?' selected':''}>${esc(t.n)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+ <label class="f">Subject<input id="ml-subj" value="${esc(m.subj)}"></label>
+ <label class="f">Message<textarea id="ml-body" rows="12">${esc(m.body)}</textarea></label>
+ ${mk?`<label class="mlck"><input type="checkbox" id="ml-mark"${m.mark?' checked':''}><span>${esc(mk[0])}</span></label>`:''}
+ <div class="acts"><a class="btn" id="ml-go" href="${esc(mHref(m))}" data-act="msend">Open in my email app</a><button type="button" class="pill" data-act="mcopy">Copy text</button><button type="button" class="pill" data-act="mclose">Cancel</button></div>
+ <p class="note-s">Opens the email app on this device with everything filled in, and keeps a record on this ${what}. In the full version the portal sends it for you.${can('settings')?' Change the wording in <a class="linkb" href="#custom" data-act="metpl">Customize, Emails</a>.':''}</p></div>`}
+function mRecord(how){const m=ui.mail;if(!m)return;
+ const c=C(m.cid);if(c&&!c.email&&/\S+@\S+/.test(m.to))c.email=m.to.trim();
+ mlog().unshift({k:m.k,id:m.id,cid:m.cid,tid:m.tid,subj:m.subj,to:m.to,how,by:state.me,t:Date.now()});
+ const mk=mMark(m);if(mk&&m.mark){if(m.k==='q')mk[1].status='sent';else mk[1].sent=true}
+ if(m.k==='j'){const j=job(+m.id);if(j)log(j,`Emailed the customer: ${m.subj||'(no subject)'}`)}
+ save()}
+/* editor, on Customize > Emails */
+function etSample(t){
+ const u=t.u,pick=u==='q'?state.quotes.find(q=>C(q.cid)):u==='i'?state.invoices.find(v=>C(v.cid)):u==='j'?(state.jobs.find(j=>lastProof(j)&&C(j.cid))||state.jobs.find(j=>C(j.cid))):state.customers[0];
+ return pick?etCtx(u==='a'?'c':u,pick.id):null}
+function etPrev(t){const r=etSample(t);if(!r)return '<p class="empty">Add a customer to see a preview.</p>';
+ return `<div class="etph"><small>To</small><b>${esc(r.c.email||r.c.name||'')}</b><small>Subject</small><b>${esc(etFill(t.subj,r.x))}</b></div><div class="etpb">${esc(etFill(t.body,r.x))}</div>`}
+function etEditor(){const all=etpls();
+ if(!all.length)return `<div class="nxe"><b>No email templates.</b><button class="btn" data-act="etnew">+ New template</button><button class="pill" data-act="etreset">${ui.etr?'Tap again to reset':'Bring back the standard ones'}</button></div>`;
+ const t=ET(ui.etsel)||all[0];ui.etsel=t.id;const used=mlog().filter(m=>m.tid===t.id).length;
+ return `<p class="note-s czn">The emails you send from quotes, invoices, proofs, jobs and customers start from these, and so do follow-ups. Words in curly brackets, like {first}, fill in by themselves.</p>
+ <div class="ptw"><aside class="cardx ptl">${['q','i','j','a'].filter(u=>all.some(z=>z.u===u)).map(u=>`<h3 class="ptg">${esc(ETU[u])}</h3>${all.filter(z=>z.u===u).map(z=>`<button class="ptb${z.id===t.id?' on':''}" data-act="etsel" data-v="${esc(z.id)}" aria-pressed="${z.id===t.id}"><b data-etn="${esc(z.id)}">${esc(z.n||'Untitled')}</b><small>${esc(z.subj||'No subject')}</small></button>`).join('')}`).join('')}
+ <button class="pill" data-act="etnew" style="margin-top:12px;width:100%">+ New template</button></aside>
+ <section class="cardx ptm"><div class="ch"><h2 class="sec">${esc(t.n||'Untitled')} <span>${used?`sent ${used} time${used>1?'s':''}`:'not sent yet'}</span></h2><div class="acts" style="margin:0"><button class="pill sm" data-act="etdup">Duplicate</button><button class="pill sm" data-act="etdel">${ui.etdel===t.id?'Tap again to delete':'Delete'}</button></div></div>
+  <div class="etg"><label class="f">Name<input id="et-n" value="${esc(t.n)}"></label><label class="f">Used for<select id="et-u">${Object.entries(ETU).map(([k,n])=>`<option value="${k}"${t.u===k?' selected':''}>${esc(n)}</option>`).join('')}</select></label></div>
+  <label class="f">Subject<input id="et-subj" value="${esc(t.subj)}"></label>
+  <label class="f">Message<textarea id="et-body" rows="12">${esc(t.body)}</textarea></label>
+  <div class="etvs"><small>Tap to add at the cursor:</small>${ETV.map(([k,n])=>`<button type="button" class="etv" data-act="etins" data-v="${k}" title="${esc(n)}">{${k}}</button>`).join('')}</div>
+  <h3 class="czh">Preview <span class="mute">with a real ${t.u==='q'?'quote':t.u==='i'?'invoice':t.u==='j'?'job':'customer'}</span></h3><div class="etp" id="etprev">${etPrev(t)}</div>
+  <div class="acts"><button class="pill sm" data-act="etreset">${ui.etr?'Tap again: this puts back the standard templates':'Reset all to the standard templates'}</button></div>
+ </section></div>`}
+function etAct(a,v,el){
+ if(a==='mopen'){if(!can('sales'))return false;const [k,id,tid]=String(v).split('|');etOpen(k,id,tid);return true}
+ if(a==='mclose'){ui.mail=null;return true}
+ if(a==='metpl'){ui.mail=null;ui.doc=null;ui.cust=null;ui.open=null;ui.ctab='mail';return true}
+ if(a==='msend'){if(!ui.mail)return false;if(!ui.mail.rec)mRecord('email');setTimeout(()=>{ui.mail=null;render()},60);return false}
+ if(a==='mcopy'){const m=ui.mail;if(!m)return false;const txt=`To: ${m.to}\nSubject: ${m.subj}\n\n${m.body}`;
+  const done=()=>{if(!m.rec){mRecord('copy');m.rec=1}el.textContent='Copied'};
+  try{navigator.clipboard.writeText(txt).then(done,()=>{$('#ml-body').select();el.textContent='Press Ctrl+C'})}catch(x){$('#ml-body').select()}return false}
+ if(!['etsel','etnew','etdup','etdel','etreset','etins'].includes(a))return undefined;
+ if(!can('settings'))return false;
+ const all=etpls(),t=ET(ui.etsel)||all[0];
+ if(a!=='etdel')ui.etdel=null;if(a!=='etreset')ui.etr=0;
+ if(a==='etsel'){ui.etsel=v;return true}
+ if(a==='etnew'){const n={id:'e'+Date.now(),n:'New email',u:'a',subj:'',body:'Hi {first},\n\n\n\nThanks,\n{me}\n{shop}'};all.push(n);ui.etsel=n.id;save();setTimeout(()=>{const f=$('#et-n');if(f){f.focus();f.select()}},0);return true}
+ if(a==='etdup'&&t){const n={...t,id:'e'+Date.now(),n:t.n+' copy'};all.splice(all.indexOf(t)+1,0,n);ui.etsel=n.id;save();return true}
+ if(a==='etdel'&&t){if(ui.etdel!==t.id){ui.etdel=t.id;return true}all.splice(all.indexOf(t),1);ui.etdel=null;ui.etsel=(all[0]||{}).id;save();return true}
+ if(a==='etreset'){if(!ui.etr){ui.etr=1;return true}S().etpl=ETS.map(x=>({...x}));ui.etr=0;ui.etsel='quote';save();return true}
+ if(a==='etins'&&t){const f=document.activeElement&&['et-subj','et-body'].includes(document.activeElement.id)?document.activeElement:$('#et-body');if(!f)return false;
+  const s=f.selectionStart??f.value.length,e=f.selectionEnd??s,ins='{'+v+'}';f.value=f.value.slice(0,s)+ins+f.value.slice(e);f.focus();f.setSelectionRange(s+ins.length,s+ins.length);etInput(f);return false}
+ return undefined}
+function etInput(t){const id=t.id||'';
+ if(id.startsWith('ml-')){const m=ui.mail;if(!m)return true;
+  if(id==='ml-t'){const r=etCtx(m.k,m.id),x=ET(t.value);if(r&&x){m.tid=x.id;m.subj=etFill(x.subj,r.x);m.body=etFill(x.body,r.x)}render();return true}
+  if(id==='ml-mark'){m.mark=t.checked;return true}
+  const key={'ml-to':'to','ml-subj':'subj','ml-body':'body'}[id];if(key)m[key]=t.value;const g=$('#ml-go');if(g)g.href=mHref(m);return true}
+ if(!id.startsWith('et-'))return false;
+ const x=ET(ui.etsel);if(!x||!can('settings'))return true;
+ if(id==='et-u'){x.u=t.value;save();render();return true}
+ const key={'et-n':'n','et-subj':'subj','et-body':'body'}[id];if(!key)return true;x[key]=t.value;save();
+ const p=$('#etprev');if(p)p.innerHTML=etPrev(x);const nb=document.querySelector(`[data-etn="${CSS.escape(x.id)}"]`);if(nb)nb.textContent=x.n||'Untitled';return true}
+document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('.etv'))e.preventDefault()});
 
 /* square footage calculator (quotes and invoices) */
 function calcRes(){
@@ -2275,13 +2409,13 @@ function fuItems(){
  const now=Date.now(),out=[],c0=id=>C(id)||{},lk=c=>c&&c.tok?portalUrl(c):'';
  state.quotes.filter(q=>qSt(q)==='sent'&&diff(q.created)<=-RULES.fuQuote).forEach(q=>{const c=c0(q.cid),t=calc(q).total;out.push({key:'q:'+q.id,kind:'Quote',ic:'n',title:`${q.id} · ${q.title}`,c,age:-diff(q.created),sub:`${money(t)} · sent ${-diff(q.created)} days ago`,doc:['q',q.id],
   text:`Hi ${fN(c.contact)}, this is ${meF()} from ${shopN()}. Just checking in on the quote for ${q.title} (${money(t)}). Any questions? You can look it over and approve it here: ${lk(c)}`,
-  subj:`Your quote for ${q.title}`,email:`Hi ${fN(c.contact)},\n\nI wanted to follow up on the quote we sent for ${q.title}, ${money(t)}. It is good until ${fmtD(q.expires)}.\n\nYou can see it and approve it here: ${lk(c)}\n\nHappy to answer any questions or adjust anything.\n\nThanks,\n${P(state.me).name}\n${shopN()}`})});
+  subj:`Your quote for ${q.title}`,email:`Hi ${fN(c.contact)},\n\nI wanted to follow up on the quote we sent for ${q.title}, ${money(t)}. It is good until ${fmtD(q.expires)}.\n\nYou can see it and approve it here: ${lk(c)}\n\nHappy to answer any questions or adjust anything.\n\nThanks,\n${P(state.me).name}\n${shopN()}`,...etMail('qfu','q',q.id)})});
  state.jobs.filter(j=>{const p=lastProof(j);return p&&p.st==='sent'&&now-p.t>RULES.fuProof*864e5}).forEach(j=>{const p=lastProof(j),c=c0(j.cid),d=Math.floor((now-p.t)/864e5);out.push({key:'p:'+j.id+':'+p.v,kind:'Proof',ic:'o',title:`Proof v${p.v} · ${j.title}`,c,age:d,sub:`sent ${d} days ago`,job:j.id,
   text:`Hi ${fN(c.contact)}, your proof for ${j.title} is ready for a look. Approve it or ask for changes here: ${lk(c)}. We start production as soon as it is approved.`,
-  subj:`Proof ready: ${j.title}`,email:`Hi ${fN(c.contact)},\n\nYour proof for ${j.title} is waiting for you. Please check the spelling, phone numbers and colors, then approve it or tell us what to change:\n${lk(c)}\n\nWe start production as soon as it is approved${j.install?`, and we have you down for install on ${fmtD(j.install)}`:''}.\n\nThanks,\n${P(state.me).name}\n${shopN()}`})});
+  subj:`Proof ready: ${j.title}`,email:`Hi ${fN(c.contact)},\n\nYour proof for ${j.title} is waiting for you. Please check the spelling, phone numbers and colors, then approve it or tell us what to change:\n${lk(c)}\n\nWe start production as soon as it is approved${j.install?`, and we have you down for install on ${fmtD(j.install)}`:''}.\n\nThanks,\n${P(state.me).name}\n${shopN()}`,...etMail('proof','j',j.id)})});
  state.invoices.filter(v=>invSt(v)==='overdue').forEach(v=>{const c=c0(v.cid),b=balOf(v),d=-diff(v.due);out.push({key:'i:'+v.id,kind:'Invoice',ic:'dn',title:`${v.id} · ${v.title}`,c,age:d,sub:`${money(b)} due · ${d} days late`,doc:['i',v.id],
   text:`Hi ${fN(c.contact)}, a friendly reminder from ${shopN()}: invoice ${v.id} for ${v.title} has ${money2(b)} due (it was due ${fmtD(v.due)}). You can see it here: ${lk(c)}. Thank you!`,
-  subj:`Reminder: invoice ${v.id}`,email:`Hi ${fN(c.contact)},\n\nThis is a friendly reminder that invoice ${v.id} for ${v.title} has a balance of ${money2(b)}. It was due ${fmtD(v.due)}.\n\nYou can see the invoice here: ${lk(c)}\n\nIf it is already on the way, thank you, and please ignore this note.\n\n${P(state.me).name}\n${shopN()}`})});
+  subj:`Reminder: invoice ${v.id}`,email:`Hi ${fN(c.contact)},\n\nThis is a friendly reminder that invoice ${v.id} for ${v.title} has a balance of ${money2(b)}. It was due ${fmtD(v.due)}.\n\nYou can see the invoice here: ${lk(c)}\n\nIf it is already on the way, thank you, and please ignore this note.\n\n${P(state.me).name}\n${shopN()}`,...etMail('rem','i',v.id)})});
  state.leads.filter(l=>l.st==='new'&&now-l.t>4*36e5).forEach(l=>{const h=Math.round((now-l.t)/36e5);out.push({key:'l:'+l.id,kind:'Lead',ic:'up',title:`${l.name}${l.company?', '+l.company:''} · ${l.kind}`,c:{contact:l.name,phone:l.phone,email:l.email},age:h/24,sub:`asked ${h<48?h+' hours':Math.round(h/24)+' days'} ago, no reply yet`,lead:l.id,
   text:`Hi ${fN(l.name)}, this is ${meF()} from ${shopN()}. Thanks for your request about ${l.kind.toLowerCase()}${l.veh?' for your '+l.veh:''}. When is a good time for a quick call to go over it?`,
   subj:`Your ${l.kind.toLowerCase()} request`,email:`Hi ${fN(l.name)},\n\nThanks for reaching out to ${shopN()} about ${l.kind.toLowerCase()}${l.veh?' for your '+l.veh:''}.\n\nTo get you an accurate price, could you send a few photos and any logo files you have? Or reply with a good time to call.\n\nThanks,\n${P(state.me).name}\n${shopN()}`})});
@@ -2499,6 +2633,7 @@ function featMove(j,st){
  else j.doneAt=null;
 }
 function featAct(a,v,el){
+ {const r=etAct(a,v,el);if(r!==undefined)return r}
  {const r=teAct(a,v);if(r!==undefined)return r}
  if(a==='accp'){ui.accp=v;return true}
  {const r=homeAct(a,v,el);if(r!==undefined)return r}
@@ -2555,7 +2690,7 @@ function featAct(a,v,el){
  }
 }
 const featChange=t=>{
- if(t.id&&/^(pt|tq|po|pte|ptt|pto|wo|pm|cm)-/.test(t.id)&&t.id!=='wo-files')return true;
+ if(t.id&&/^(pt|tq|po|pte|ptt|pto|wo|pm|cm|et|ml)-/.test(t.id)&&t.id!=='wo-files')return true;
  if(czChange(t))return true;
  if(grantChange(t))return true;
  if(t.id&&(t.id.startsWith('pl-')||t.id.startsWith('wp-')))return true;
@@ -2572,6 +2707,7 @@ const featChange=t=>{
  if(t.id==='gl-sales'||t.id==='gl-jobs'){render();return true}
  return false};
 const featInput=t=>{
+ if(etInput(t))return true;
  if(ptInput(t))return true;
  if(cpInput(t))return true;
  if(t.id&&t.id.startsWith('pl-')){plOf()[t.id.slice(3)]=t.type==='checkbox'?(t.checked?1:0):t.value;if(t.id==='pl-job'){const s=job(+t.value);if(s&&s.plan)ui.pl={...plDef(),...s.plan,job:t.value}}keepFocus(t,render);return true}
@@ -2916,7 +3052,7 @@ const czUse={types:id=>state.jobs.filter(j=>j.type===id).length+state.quotes.fil
 function czList(path,ph){const a=czGet(path)||[];
  return `<div class="czl">${a.map((x,i)=>`<div class="czr"><input data-cz="${path}.${i}" value="${esc(x)}" aria-label="${esc(ph)} ${i+1}"><button class="x sm" data-act="czup" data-v="${path}|${i}" aria-label="Move ${esc(x)} up"${i?'':' disabled'}>↑</button><button class="x sm" data-act="czdn" data-v="${path}|${i}" aria-label="Move ${esc(x)} down"${i<a.length-1?'':' disabled'}>↓</button><button class="x sm" data-act="czdel" data-v="${path}|${i}" aria-label="Remove ${esc(x)}">×</button></div>`).join('')||'<p class="mute" style="margin:0 0 6px">Nothing yet.</p>'}</div>
  <form class="czadd" data-p="${path}"><input placeholder="Add ${esc(ph.toLowerCase())}" aria-label="New ${esc(ph.toLowerCase())}"><button class="pill">Add</button></form>`}
-const CZT=[['types','Job types'],['stages','Stages'],['mach','Machines and bays'],['inv','Inventory lists'],['veh','Vehicles'],['lists','Other lists'],['rules','Hours and rules'],['look','Look'],['access','Account levels']];
+const CZT=[['types','Job types'],['stages','Stages'],['mach','Machines and bays'],['inv','Inventory lists'],['veh','Vehicles'],['lists','Other lists'],['rules','Hours and rules'],['mail','Emails'],['look','Look'],['access','Account levels']];
 function vCustom(){const c=cz(),tab=ui.ctab||'types',rs=k=>`<button class="pill sm" data-act="czreset" data-v="${k}">${ui.czr===k?'Tap again to reset':'Reset to default'}</button>`;
  const head=`<div class="vh"><h1>Customize</h1><p class="mute">Make the portal fit your shop: job types, stages, machines, lists and rules. Only the owner can change these. Changes save as you type.</p></div>
  <div class="filters czf">${CZT.map(([k,n])=>`<button class="pill${tab===k?' on':''}" data-act="ctab" data-v="${k}">${n}</button>`).join('')}</div>`;
@@ -2960,6 +3096,7 @@ function vCustom(){const c=cz(),tab=ui.ctab||'types',rs=k=>`<button class="pill 
  if(tab==='access')body=`<p class="note-s czn">Choose what managers and employees can do. The owner can always do everything, and only the owner can change settings or add people. To give just one employee more, use <a class="linkb" href="#access">Employee access</a>.</p>
   <section class="cardx"><div class="scroll"><table class="czp"><thead><tr><th>What they can do</th><th>Owner</th><th>Manager</th><th>Employee</th></tr></thead><tbody>${PERML.map(([k,l])=>`<tr><td>${esc(l)}</td><td><span class="czon">✓</span></td>${['manager','employee'].map(lv=>`<td><input type="checkbox" data-czp="${lv}|${k}"${c.perms[lv].includes(k)&&!PLOCK.includes(k)?' checked':''}${PLOCK.includes(k)?' disabled':''} aria-label="${lv}: ${esc(l)}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
   <div class="acts">${rs('perms')}</div></section>`;
+ if(tab==='mail')body=etEditor();
  return head+body}
 const czId=p=>p+Date.now().toString(36)+Math.floor(Math.random()*99);
 function czAct(a,v,el){
@@ -3121,7 +3258,7 @@ function drawer(){
   <label class="f">Station<select id="j-st"${dis}><option value="">None</option>${stations.map(s=>`<option value="${s.id}"${j.station===s.id?' selected':''}>${s.n}</option>`).join('')}</select></label>
  </div>
  ${can('edit')?`<button class="pill${j.rush?' on rushon':''}" data-act="rush">${j.rush?'Rush job, tap to clear':'Mark as rush'}</button>`:j.rush?'<span class="flag" style="margin:0">Rush job</span>':''}
- <div class="acts jacts"><button class="pill" data-act="ticket">Print work order</button>${can('create')?'<button class="pill" data-act="dup">Duplicate job</button>':''}</div>
+ <div class="acts jacts"><button class="pill" data-act="ticket">Print work order</button>${can('sales')&&C(j.cid)?`<button class="pill" data-act="mopen" data-v="j|${j.id}">Email customer</button>`:''}${can('create')?'<button class="pill" data-act="dup">Duplicate job</button>':''}</div>
  <h3>Crew</h3><div class="crew">${can('edit')?people.filter(p=>p.active||j.who.includes(p.id)).map(p=>`<button class="who${j.who.includes(p.id)?' on':''}" data-act="crew" data-v="${p.id}" aria-pressed="${j.who.includes(p.id)}">${av(p.id)}${esc(p.name)}</button>`).join(''):j.who.map(id=>`<span class="who on">${av(id)}${esc(P(id).name)}</span>`).join('')}</div>
  ${offWarn(j)}${ciLine(j)}${planLine(j)}
  ${timeSec(j)}
@@ -3165,7 +3302,7 @@ function modal(){
 function render(){
  applyCust();
  document.body.classList.toggle('pmode',!!(ui.portal||ui.req));
- if(ui.portal||ui.req){$('#view').innerHTML=ui.req?vRequest():vPortal();const dr=$('#drawer');dr.hidden=true;dr.innerHTML='';const mo=$('#modal');mo.hidden=true;mo.innerHTML='';document.body.style.overflow='';save();return}
+ if(ui.portal||ui.req){$('#view').innerHTML=ui.req?vRequest():vPortal();const dr=$('#drawer');dr.hidden=true;dr.innerHTML='';const mo=$('#modal');mo.hidden=true;mo.innerHTML='';ui.mail=null;mailBox();document.body.style.overflow='';save();return}
  const r=ui.route;
  document.querySelectorAll('#side nav a').forEach(a=>{const h=a.getAttribute('href').slice(1);a.classList.toggle('on',h===r);a.hidden=!allowed(h)});
  $('#navadmin').hidden=!can('reports')&&!can('grant');
@@ -3180,7 +3317,7 @@ function render(){
  {const n=unseen(),bn=$('#belln');bn.hidden=!n;bn.textContent=n>9?'9+':n;$('#bell').setAttribute('aria-label',n?`Updates, ${n} new`:'Updates')}
  const b2=$('.board');if(b2&&sl)b2.scrollLeft=sl;
  $('#me').value=state.me;
- drawer();modal();save();initSigs();
+ drawer();modal();mailBox();save();initSigs();
 }
 
 const checks={wrap:['Measurements and photos','Design','Proof approved','Deposit received','Printed','Laminated','Installed'],sign:['Site survey','Design','Proof approved','Deposit received','Printed or fabricated','Installed'],graphics:['Measurements','Design','Proof approved','Printed or cut','Installed']};
@@ -3278,6 +3415,7 @@ document.addEventListener('click',e=>{
  const c=e.target.closest('[data-job]');if(c){ui.open=+c.dataset.job;ui.doc=null;ui.cust=null;ui.note='';render()}
 });
 document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&ui.mail){ui.mail=null;render();return}
  if(e.key==='Escape'&&(ui.open||ui.modal||ui.doc||ui.cust||ui.ticket||ui.sheet)){ui.open=null;ui.modal=false;ui.doc=null;ui.cust=null;ui.prev=false;ui.ticket=null;ui.sheet=null;render();return}
  if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('[data-job][tabindex]')){e.preventDefault();ui.open=+e.target.dataset.job;render()}
 });

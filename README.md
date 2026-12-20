@@ -43,6 +43,7 @@ Use the account picker at the top right to switch between the three levels:
 - Customers, quotes and invoices with line items, payments, and printable copies
 - Price templates: set how each product is priced once (by size, each, by length or by letter height), with quantity breaks, options, minimum order, setup fee, your cost and profit, and use them right inside a quote
 - Customer page (a private link for each customer): approve proofs and quotes, see invoices and where each job stands, place an order with an estimated price from your price templates, order again from past jobs, see order history, and message the shop
+- Email templates: send quotes, invoices, proofs, install reminders and pickup notices from the right template with the customer's details filled in, open it in your email app or copy it, mark the quote or invoice as sent, and keep a record of every email. Edit the wording in Customize, Emails; follow-ups use the same templates.
 - Online orders land on the Quotes page, where one click turns an order into a draft quote
 - Leads, and a "Get a quote" form for your website
 - Follow-ups for quotes, proofs, overdue invoices and new leads, with messages already written
@@ -73,6 +74,7 @@ Use the account picker at the top right to switch between the three levels:
 | ![My day for a manager](docs/screenshots/my-day-manager.jpg) | ![My day for an employee](docs/screenshots/my-day-employee.jpg) |
 | ![Wrap planner](docs/screenshots/wrap-planner.jpg) | ![Shop floor](docs/screenshots/shop-floor.jpg) |
 | ![Price templates](docs/screenshots/price-templates.jpg) | ![Customer page: place an order](docs/screenshots/customer-order.jpg) |
+| ![Email a customer](docs/screenshots/email-compose.jpg) | ![Email templates](docs/screenshots/email-templates.jpg) |
 | ![Vehicle check-in](docs/screenshots/vehicle-check-in.jpg) | ![Follow-ups](docs/screenshots/follow-ups.jpg) |
 | ![Leads](docs/screenshots/leads.jpg) | ![Gallery](docs/screenshots/gallery.jpg) |
 | ![Time off](docs/screenshots/time-off.jpg) | ![Job profit](docs/screenshots/job-profit.jpg) |
