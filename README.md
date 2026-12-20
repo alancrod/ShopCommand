@@ -1,10 +1,12 @@
 # ShopCommand
 
-A central command portal for a sign shop that also prints vehicle wraps. Everyone in the shop uses it to keep jobs, production, the schedule and teamwork in one place.
+A central command portal for sign and wrap shops. Everyone in the shop uses it to keep jobs, production, the schedule, money and teamwork in one place. It is made for any sign shop to use, and it is **100% free**: no trial, no credit card, no charge per person.
 
-This is a **clickable prototype**: a single `index.html` with sample jobs, customers and staff. Open the file in a browser to try it. There's nothing to install or build. It starts on a front page that explains what Shop Command does, with buttons to look around as a sample owner, manager or employee.
+This is a **clickable prototype**: a single `index.html` with sample jobs, customers and staff. Open the file in a browser to try it. There's nothing to install or build. It starts on a front page that explains what Shop Command does, with buttons to look around as any person in the sample shop.
 
 ![Front page](docs/screenshots/front-page.jpg)
+
+![100% free](docs/screenshots/front-page-free.jpg)
 
 ![Home](docs/screenshots/dashboard.jpg)
 
@@ -14,9 +16,11 @@ Pick a sample person on the front page, or use the account picker under your nam
 
 | Level | Sample people | Can see and do |
 | --- | --- | --- |
-| **Owner** | Mike R. | Everything: money, team and accounts, settings, commissions, job profit, deleting |
-| **Manager** | Tina L., Celina V. | Everything the owner can, including prices, except money totals, team, settings and deleting |
-| **Employee** | Sara K., Jay P., Luis M., Dre W. | The schedule, production and their own jobs |
+| **Owner** | Charlie D. (shop owner) | Everything: money, team and accounts, settings, commissions, job profit, deleting. The owner also decides what managers and employees can see and do |
+| **Manager** | Celina V. (shop manager) | By default, everything the owner can, including prices, except profit, costs, taxes, team, settings and deleting |
+| **Employee** | Maya T. (front desk and sales), Sara K. (designer), Jay P. (print and production), Luis M. (install lead), Dre W. (installer) | The schedule, production and their own jobs. Maya also has extra power from the owner to make quotes and see prices |
+
+The sample shop is a complete template: every person has jobs, hours, to-dos and history, so anyone can try the whole system before setting up their own shop.
 
 ## Features
 
@@ -59,7 +63,7 @@ Pick a sample person on the front page, or use the account picker under your nam
 - Automations: 14 things Shop Command does on its own, each with an on/off switch and its own timing. It writes quote follow-ups and marks old quotes expired, turns an approved quote into a job with a deposit invoice, writes late-invoice reminders that get firmer, makes the final invoice and a thank-you after an install, moves approved proofs to print, flags stuck jobs, writes pickup notices, quotes online store orders, reminds customers and installers the day before an install, drafts purchase orders for low material, clocks out anyone who forgot, warns the owner when a job goes over budget, tells you when a contractor finishes and adds a to-do to pay them, and sends the owner a Monday summary. Emails it writes wait on Follow-ups for one tap.
 
 **Team and money**
-- Time clock and timesheets, and time-off requests with approval
+- Time clock: one Clock in and Clock out button for the crew (the owner doesn't clock), timesheets, and time-off requests with approval
 - Owners and managers can fix an employee's clock times, with the reason and the old times shown to the employee
 - Inventory with low-stock alerts and purchase orders; anyone can mark a material to order and managers see the request
 - Finances: sales, money in, costs and profit by month for any year; where the money goes and where it comes from; top customers and best sellers
@@ -73,7 +77,16 @@ Pick a sample person on the front page, or use the account picker under your nam
 - Gallery of finished work for marketing
 - Settings, including the shop name (it shows "Your shop name" until you set it)
 - Customize: job types, production stages, machines, bays, inventory lists, vehicles, hours, colors, logo and what each account level can do
+- Team access: the owner decides what all managers and all employees can see and do, then changes it for one person if needed
 - Employee access: owners and managers can give one employee extra power, such as editing inventory or seeing prices
+- Owed to you: who owes what, how late, each customer's on-time rate, average days to get paid, and credit limits that warn on a new quote or invoice
+- Customers to call back: good customers who haven't ordered in a while, with an automation that writes the check-in email
+- Income tax estimate from your real profit, and 1099s you received
+- Quote results by job type (how many you win and how fast), and this year against past years
+- Read supplier PDF bills into expenses
+- Printed invoices and quotes in a clean, universal look with your colors and logo, a PAID stamp, a job site line, your own numbering, and several emails per customer
+- Lock the app with a password after a set idle time, and back up or restore all the shop's data to a file
+- Import from MyBooks, a desktop bookkeeping app, as an accounting choice
 
 ## Prototype limits
 
@@ -102,6 +115,7 @@ Pick a sample person on the front page, or use the account picker under your nam
 | ![Finances](docs/screenshots/finances.jpg) | ![Top customers and best sellers](docs/screenshots/finances-customers.jpg) |
 | ![Contractors](docs/screenshots/finances-contractors.jpg) | ![Contractor page](docs/screenshots/contractor-page.jpg) |
 | ![Expenses and mileage](docs/screenshots/finances-expenses.jpg) | ![Cash ahead](docs/screenshots/finances-cash-ahead.jpg) |
-| ![Taxes](docs/screenshots/finances-taxes.jpg) | |
+| ![Taxes](docs/screenshots/finances-taxes.jpg) | ![Owed to you](docs/screenshots/finances-owed.jpg) |
+| ![Team and accounts](docs/screenshots/team.jpg) | ![Team access](docs/screenshots/team-access.jpg) |
 | ![Automations](docs/screenshots/automations.jpg) | ![Home for an installer](docs/screenshots/home-employee.jpg) |
 | ![Home on a phone](docs/screenshots/home-phone.jpg) | ![Job board](docs/screenshots/job-board.jpg) |
