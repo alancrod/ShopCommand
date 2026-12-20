@@ -1,1 +1,73 @@
 # ShopCommand
+
+A central command portal for a sign shop that also prints vehicle wraps. Everyone in the shop uses it to keep jobs, production, the schedule and teamwork in one place.
+
+This is a **clickable prototype**: a single `index.html` with sample jobs, customers and staff. Open the file in a browser to try it. There's nothing to install or build.
+
+![Dashboard](docs/screenshots/dashboard.jpg)
+
+## Accounts
+
+Use the account picker at the top right to switch between the three levels:
+
+| Level | Sample people | Can see and do |
+| --- | --- | --- |
+| **Owner** | Mike R. | Everything: money, team and accounts, settings, commissions, job profit, deleting |
+| **Manager** | Tina L., Celina V. | Everything the owner can, including prices, except money totals, team, settings and deleting |
+| **Employee** | Sara K., Jay P., Luis M., Dre W. | The schedule, production and their own jobs |
+
+## Features
+
+**Working together every day**
+- Shop today: who is in, who is off, today's installs and due dates, shared to-dos, and the opening and closing checklists
+- To-dos anyone can give to a person or to everyone, with a due date and an optional job
+- Opening and closing checklists that reset each day and show who checked each step and when (owners and managers can edit the steps)
+- Updates bell: to-dos, @mentions, customer proof answers, time-off decisions and shop board posts since you last looked
+- Shop board everyone can post to, with "seen by" on each post
+
+**Jobs and production**
+- Dashboard with alerts, goals, a production pipeline and a shop message board
+- Job board by production stage (drag and drop), with rush, type and crew filters
+- Job panel with specs, checklist, files, proofs, time logged, crew and team chat
+- My day for each person, and a weekly schedule of installs, drop-offs and due dates
+- Shop floor mode with big buttons for print, laminate and cut, plus a printer and cutter status board
+- Work orders and duplicate job
+
+**Wraps and installs**
+- Wrap planner: panels, roll layout, feet of film and cost from a vehicle and film choice
+- Install app for the crew's phones: stops in order, directions, before and after photos, checklist and customer signature
+- Vehicle check-in: damage marked on a drawing of the vehicle, mileage, fuel, keys, photos, signature and a printable sheet
+- Wrap care reminders: 2-week checks, 1-year check-ups, warranty endings and re-wrap offers
+
+**Sales and customers**
+- Customers, quotes and invoices with line items, payments, and printable copies
+- Customer proof approval page
+- Leads, and a "Get a quote" form for your website
+- Follow-ups for quotes, proofs, overdue invoices and new leads, with messages already written
+
+**Team and money**
+- Time clock and timesheets, and time-off requests with approval
+- Inventory with low-stock alerts and purchase orders
+- Reports, job profit, profit margin by job type, commissions and install bonuses, and monthly goals
+- Gallery of finished work for marketing
+- Settings, including the shop name (it shows "Your shop name" until you set it)
+
+## Prototype limits
+
+- All data, photos and signatures are saved only in the browser where they were entered (`localStorage`). **Reset sample data** in the sidebar starts over.
+- Text and email buttons open the phone's own messaging and email apps. Nothing is sent from the portal.
+- "Pay online" is a placeholder. There is no payment processing.
+- A real version needs a server, a database and real logins, so the whole shop shares the same data. The plan is to host it on Render once the prototype is where we want it.
+
+## Screenshots
+
+![Shop today](docs/screenshots/shop-today.jpg)
+
+| | |
+| --- | --- |
+| ![My day for a manager](docs/screenshots/my-day-manager.jpg) | ![My day for an employee](docs/screenshots/my-day-employee.jpg) |
+| ![Wrap planner](docs/screenshots/wrap-planner.jpg) | ![Shop floor](docs/screenshots/shop-floor.jpg) |
+| ![Vehicle check-in](docs/screenshots/vehicle-check-in.jpg) | ![Follow-ups](docs/screenshots/follow-ups.jpg) |
+| ![Leads](docs/screenshots/leads.jpg) | ![Gallery](docs/screenshots/gallery.jpg) |
+| ![Time off](docs/screenshots/time-off.jpg) | ![Job profit](docs/screenshots/job-profit.jpg) |
+| ![Install app on a phone](docs/screenshots/phone-installs.jpg) | ![Install stop on a phone](docs/screenshots/phone-install-stop.jpg) |
