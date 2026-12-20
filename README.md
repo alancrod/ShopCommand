@@ -2,7 +2,9 @@
 
 A central command portal for sign and wrap shops. Everyone in the shop uses it to keep jobs, production, the schedule, money and teamwork in one place. It is made for any sign shop to use, and it is **100% free**: no trial, no credit card, no charge per person.
 
-This is a **clickable prototype**: a single `index.html` with sample jobs, customers and staff. Open the file in a browser to try it, or use the live copy at **https://shop-command.onrender.com**. There's nothing to install or build. It starts on a front page that explains what Shop Command does, with buttons to look around as any person in the sample shop.
+Use it for real at **https://shop-command-app.onrender.com**: create your shop, add your team and give each person their own login. Everyone shares the same jobs, customers and money, and changes show up on everyone's screen within a few seconds.
+
+The whole app is a single `index.html`. Open the file in a browser, or the static copy at https://shop-command.onrender.com, to look around a sample shop with jobs, customers and staff; nothing is saved to a server there. It starts on a front page that explains what Shop Command does, with buttons to look around as any person in the sample shop.
 
 ![Front page](docs/screenshots/front-page.jpg)
 
@@ -10,7 +12,15 @@ This is a **clickable prototype**: a single `index.html` with sample jobs, custo
 
 ![Home](docs/screenshots/dashboard.jpg)
 
-## Accounts
+## Your own shop and logins
+
+- **Create your shop** on the front page (or at `/#signup`): your shop name, your name, email and a password. You're the owner, and the shop starts empty, with the sample shop's lists, settings and automations ready to use.
+- **Add your team** on the Team page, then **Give a login** to each person. Shop Command makes a password for them to start with; tell it to them, and they can change it after they sign in. The owner can set a new password or remove a login there too. Turning a person off stops their login right away.
+- Each person sees only what their account level allows. The server also refuses changes an account level can't make: only the owner can change people, account levels and what each level can do, and employees can't change settings or the bank.
+- **Forgot a password?** The owner sets a new one on the Team page.
+- The account picker under your name is locked to you when you're signed in, and "Sign out" signs you out.
+
+## Accounts in the sample shop
 
 Pick a sample person on the front page, or use the account picker under your name at the top of the menu (in the top bar on a phone) to switch between the three levels. The menu is split into Shop, Sales and Admin tabs, so it fits on the screen; each person only sees the tabs they can use. "Sign out" at the bottom of the picker goes back to the front page. The levels:
 
@@ -91,10 +101,25 @@ The sample shop is a complete template: every person has jobs, hours, to-dos and
 
 ## Prototype limits
 
-- All data, photos and signatures are saved only in the browser where they were entered (`localStorage`). **Reset sample data** in the sidebar starts over.
+- The sample shop is saved only in the browser where it was used (`localStorage`). **Reset sample data** in the sidebar starts over. A signed-in shop is saved on the server.
+- Photos, receipts and signatures are stored inside the shop's data, so a shop with many photos gets slow. Moving files to file storage is a later step.
+- The customer page, online store, "Get a quote" form and contractor page links don't show a real shop's data yet; they need their own public pages on the server.
+- Automations run in each signed-in browser, so with several people signed in an automation can now and then do its job twice.
+- Every signed-in person's browser receives the whole shop's data, money included, even when their account level hides it on screen.
 - Text and email buttons open the phone's own messaging and email apps. Nothing is sent from the portal.
 - "Pay online" is a placeholder. There is no payment processing.
-- A real version needs a server, a database and real logins, so the whole shop shares the same data. The prototype is hosted on Render as a static site that updates on every push to main; the shared database and logins are still to come.
+- **Free hosting limits.** It runs on Render's free plan: the server sleeps after 15 minutes without visits, so the first visit after that takes about a minute to wake it, and the free database is deleted 30 days after it was made (Render sends a warning first). Move the database to a paid plan (Basic, about $6 a month) before then to keep the data.
+
+## Run the server
+
+`server.js` serves the app and keeps every shop in Postgres. It needs Node 20 or newer.
+
+```bash
+npm install
+DATABASE_URL=postgres://user:pass@host:5432/db node server.js
+```
+
+It makes its tables on first start. On Render it's a web service (build `npm install`, start `node server.js`) with `DATABASE_URL` set to the database's internal address. Passwords are stored as scrypt hashes, sign-ins use a secure cookie, and sign-in tries are limited.
 
 ## Screenshots
 
@@ -122,3 +147,4 @@ The sample shop is a complete template: every person has jobs, hours, to-dos and
 | ![Team and accounts](docs/screenshots/team.jpg) | ![Team access](docs/screenshots/team-access.jpg) |
 | ![Automations](docs/screenshots/automations.jpg) | ![Home for an installer](docs/screenshots/home-employee.jpg) |
 | ![Home on a phone](docs/screenshots/home-phone.jpg) | ![Job board](docs/screenshots/job-board.jpg) |
+| ![Create your shop](docs/screenshots/create-shop.jpg) | ![Logins on the Team page](docs/screenshots/team-logins.jpg) |

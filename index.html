@@ -1282,7 +1282,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .stray-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.stray-h small{color:var(--mute);font-size:13px}
 .stray-l{display:flex;gap:8px;flex-wrap:wrap}.ev.mini{width:auto;min-width:200px;max-width:280px;margin:0}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:250;background:var(--navy);color:#fff;border-radius:14px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 12px 30px rgba(8,44,99,.28);font-size:14px;max-width:calc(100vw - 24px)}
-#toast[hidden]{display:none}#toast .linkb{color:#ffd28a;font-weight:700}#toast .tx{border:0;background:transparent;color:#fff;width:30px;height:30px;display:grid;place-items:center;cursor:pointer;border-radius:8px}#toast .tx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#belln[hidden]{display:none!important}#toast[hidden]{display:none}#toast .linkb{color:#ffd28a;font-weight:700}#toast .tx{border:0;background:transparent;color:#fff;width:30px;height:30px;display:grid;place-items:center;cursor:pointer;border-radius:8px}#toast .tx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 @media(max-width:760px){.mgrid{padding:6px}.mhd,.mdays{gap:3px}.mc{min-height:54px;padding:4px 2px;border-radius:10px}.mcl{display:none}.mdots{display:flex}.mcd{flex-direction:column;gap:3px;height:100%;justify-content:flex-start}.mcd span{font-size:12.5px;min-width:24px;height:24px}
  .stip{margin:4px 0 0;flex-basis:100%}#toast{bottom:84px}.mdl{grid-template-columns:minmax(0,1fr)}}
 
@@ -1636,6 +1636,32 @@ body.locked{overflow:hidden}
 .bsxh{font-size:14px;margin:14px 0 6px}.bsx{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:8px;align-items:center;margin-bottom:8px}.bsx input{min-height:40px}.bsx .bsxa{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:1000px){.bkwrap,.rpwrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.bkl{grid-template-columns:52px minmax(0,1fr) auto;gap:6px 10px}.bkb{grid-column:2/-1;justify-content:flex-start}.bksel select{max-width:100%}.bksel{flex-wrap:wrap}.kpis.k3{grid-template-columns:minmax(0,1fr)}.bsx{grid-template-columns:minmax(0,1fr) 120px auto}}
+/* sign in, create shop, team logins */
+.lgpage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 16px;gap:20px;background:var(--bg)}
+.lgpage .wlogo{color:var(--ink)}
+.lgcard{width:100%;max-width:420px;background:var(--card);border-radius:22px;padding:28px 28px 22px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 12px 32px -12px rgba(16,24,40,.14)}
+.lgcard h1{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.lgcard>.mute{margin:0 0 18px;font-size:14.5px;line-height:1.5}
+.lgcard form{display:grid;gap:12px}.lgcard .f{margin:0}
+.lgcard .f input{width:100%}
+.lgh{display:block;color:var(--mute);font-size:12.5px;margin-top:4px;font-weight:400}
+.lgbtn{width:100%;justify-content:center;min-height:46px;font-size:15.5px;margin-top:4px;text-decoration:none;display:inline-flex;align-items:center}
+.lgerr{margin:0;background:#fdecea;color:#a1261b;border-radius:12px;padding:10px 12px;font-size:14px}
+.lgalt{margin:16px 0 0;font-size:14.5px;text-align:center}.lgalt a{color:var(--purtext);font-weight:700}
+.lgfg{text-align:center}
+.lgdemo{margin:0;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);flex-wrap:wrap;justify-content:center}.lgdemo a{color:var(--mute)}.lgdemo .linkb{font-size:14px}
+.lgboot{color:var(--mute)}.lgboot .logo{width:44px;height:44px}
+.tlcard{margin-top:26px;padding-top:20px;border-top:1px solid var(--line,#e8ebf2)}
+.tll{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.tll li{border-radius:14px;padding:8px 4px}
+.tlr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tlr .grow{display:flex;flex-direction:column;min-width:0;flex:1 1 150px}.tlr small{color:var(--mute);font-size:12.5px;overflow-wrap:anywhere}
+.tlr [aria-pressed="true"]{background:#fdecea;color:#a1261b}
+.tlf{display:grid;gap:10px;margin:10px 0 4px;padding:14px;background:var(--panel);border-radius:14px}.tlf .f{margin:0}.tlf .f input{width:100%}
+.tlb{display:flex;gap:8px;flex-wrap:wrap}
+.tlmsg{background:#e8f6ee;color:#145c35;border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 10px;overflow-wrap:anywhere}
+.side-foot .clem{display:block;color:var(--ink);overflow-wrap:anywhere}
+#cls{display:block;margin-top:6px;font-size:12.5px;color:#1a7a45}#cls.err{color:#a1261b}
+#me:disabled{opacity:1;cursor:default;-webkit-appearance:none;appearance:none;background-image:none}
 </style>
 </head>
 <body>
@@ -1823,7 +1849,7 @@ let state;
 const blankNJ=()=>({price:'',title:'',cust:'',type:Object.keys(typeN)[0]||'wrap',who:'sara',due:off(7),install:'',spec:'',notes:''});
 const ui={route:'command',f:{type:'all',who:'all',rush:false},q:'',week:0,station:'latex',open:null,modal:false,nj:blankNJ(),note:'',ann:''};
 const K='shopcmd.v1';
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(state))}catch(e){}};
+const save=()=>{if(CL.user){cloudSave();return}if(CL.out)return;try{localStorage.setItem(K,JSON.stringify(state))}catch(e){}};
 const job=id=>state.jobs.find(j=>j.id===id);
 const log=(j,text,pv)=>j.log.unshift({who:state.me,text,t:Date.now(),...(pv?{p:1}:{})});
 const match=j=>{const q=ui.q.trim().toLowerCase();return !q||[j.id,j.title,j.cust,...Object.values(j.spec)].join(' ').toLowerCase().includes(q.replace(/^#/,''))};
@@ -2032,6 +2058,7 @@ function vTeam(){
  <h2 class="sec">People <span>${people.filter(p=>p.active).length} active</span></h2>
  <ul class="list">${people.map(p=>`<li class="li tm${p.active?'':' off'}">${av(p.id)}<span class="grow"><b>${esc(p.name)}</b><small>${esc(p.role)} · ${state.jobs.filter(j=>j.who.includes(p.id)&&j.stage!=='done').length} open jobs${p.active?'':' · deactivated'}</small></span>${p.id===state.me?'<span class="you">You, Owner</span>':`<select class="lvl" id="lvl-${esc(p.id)}" data-pid="${esc(p.id)}" aria-label="Account level for ${esc(p.name)}">${lv.map(a=>`<option value="${a}"${p.acct===a?' selected':''}>${acctN[a]}</option>`).join('')}</select><button class="pill" data-act="active" data-v="${esc(p.id)}">${p.active?'Deactivate':'Reactivate'}</button>`}</li>`).join('')}</ul>
  <form id="addperson" class="addp"><h3>Add a person</h3><div class="two"><label class="f">Name<input id="np-name" required></label><label class="f">Job title<input id="np-role" placeholder="Installer"></label></div><label class="f">Account level<select id="np-acct">${lv.map(a=>`<option value="${a}"${a==='employee'?' selected':''}>${acctN[a]}</option>`).join('')}</select></label><button class="btn">Add person</button></form>
+ ${teamLogins()}
  </div><div>
  <h2 class="sec">What each level can do</h2>
  <div class="scroll"><table class="perm"><thead><tr><th>Feature</th><th>Owner</th><th>Manager</th><th>Employee</th></tr></thead><tbody>${rows.map(([n,k])=>`<tr><td>${n}</td>${lv.map(a=>`<td>${perms[a].includes(k)?'<span class="yes" aria-label="Yes">✓</span>':'<span class="no" aria-label="No">–</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
@@ -2958,6 +2985,171 @@ function bankFile(t){const id=t.id||'';if(id!=='bnk-file')return /^(bnk|rp-|bsx-
 function bankSubmit(t){if(t.id!=='bnkacct')return false;if(!can('money'))return true;const n=$('#bnka-n').value.trim();if(!n)return true;
  const a={id:'ba'+Date.now().toString(36),n,kind:$('#bnka-k').value==='card'?'card':'bank',last4:$('#bnka-4').value.replace(/\D/g,'').slice(-4),open:{amt:0}};bank().accts.push(a);ui.bimp=a.id;save();render();return true}
 
+/* Shop Command data sync: the same code runs in the browser (inside index.html) and on the server.
+   diff(a,b) lists what changed from a to b; apply(doc,ops) makes those changes on another copy.
+   Lists of things with an id (jobs, invoices, people) change one item at a time, so two people
+   working on different jobs, or on different parts of the same job, don't undo each other. */
+const SYNC=(()=>{
+ const isObj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+ const eq=(a,b)=>{if(a===b)return true;if(a===null||b===null||typeof a!=='object'||typeof b!=='object')return false;
+  const aa=Array.isArray(a);if(aa!==Array.isArray(b))return false;
+  if(aa){if(a.length!==b.length)return false;for(let i=0;i<a.length;i++)if(!eq(a[i],b[i]))return false;return true}
+  const ka=Object.keys(a);if(ka.length!==Object.keys(b).length)return false;
+  for(const k of ka){if(!Object.prototype.hasOwnProperty.call(b,k)||!eq(a[k],b[k]))return false}return true};
+ const idOf=x=>isObj(x)&&(typeof x.id==='string'||typeof x.id==='number')?x.id:undefined;
+ const idArr=a=>a.every(x=>idOf(x)!==undefined)&&new Set(a.map(idOf)).size===a.length;
+ const key=id=>typeof id+':'+id;
+ function diff(a,b,p,ops){p=p||[];ops=ops||[];
+  if(eq(a,b))return ops;
+  if(Array.isArray(a)&&Array.isArray(b)){
+   if((a.length||b.length)&&idArr(a)&&idArr(b)){
+    const ma=new Map(a.map(x=>[key(idOf(x)),x])),mb=new Set(b.map(x=>key(idOf(x))));
+    a.forEach(x=>{if(!mb.has(key(idOf(x))))ops.push({p,rm:idOf(x)})});
+    b.forEach((x,i)=>{const o=ma.get(key(idOf(x)));if(o===undefined)ops.push({p,put:x,i,nw:1});else diff(o,x,p.concat([{id:idOf(x)}]),ops)});
+    const ca=a.map(x=>key(idOf(x))).filter(k=>mb.has(k)),cb=b.map(x=>key(idOf(x))).filter(k=>ma.has(k));
+    if(ca.join('\u0001')!==cb.join('\u0001'))ops.push({p,order:b.map(idOf)});
+    return ops}
+   if(b.length>a.length&&a.every((x,i)=>eq(x,b[i]))){ops.push({p,add:b.slice(a.length),at:'end'});return ops}
+   const d=b.length-a.length;
+   if(d>0&&a.every((x,i)=>eq(x,b[i+d]))){ops.push({p,add:b.slice(0,d),at:'start'});return ops}
+   ops.push({p,set:b});return ops}
+  if(isObj(a)&&isObj(b)){
+   for(const k of Object.keys(b))diff(a[k],b[k],p.concat([k]),ops);
+   for(const k of Object.keys(a))if(!Object.prototype.hasOwnProperty.call(b,k))ops.push({p:p.concat([k]),del:1});
+   return ops}
+  if(b===undefined){ops.push({p,del:1});return ops}
+  ops.push({p,set:b});return ops}
+ function walk(doc,p){let o=doc;for(const s of p){if(o===null||typeof o!=='object')return undefined;
+  if(isObj(s)){if(!Array.isArray(o))return undefined;o=o.find(x=>idOf(x)===s.id)}else{if(Array.isArray(o))return undefined;o=o[s]}}return o}
+ const bad=k=>k==='__proto__'||k==='constructor'||k==='prototype';
+ function one(doc,op){const p=Array.isArray(op.p)?op.p:null;if(!p)return;
+  if(p.some(s=>typeof s==='string'&&bad(s)))return;
+  if(op.set!==undefined||op.del){if(!p.length)return;const par=walk(doc,p.slice(0,-1)),k=p[p.length-1];if(par===null||typeof par!=='object')return;
+   if(isObj(k)){if(!Array.isArray(par))return;const i=par.findIndex(x=>idOf(x)===k.id);if(i<0)return;if(op.del)par.splice(i,1);else par[i]=op.set;return}
+   if(Array.isArray(par)||typeof k!=='string')return;
+   if(op.del)delete par[k];else par[k]=op.set;return}
+  const arr=walk(doc,p);if(!Array.isArray(arr))return;
+  if(op.rm!==undefined){const i=arr.findIndex(x=>idOf(x)===op.rm);if(i>=0)arr.splice(i,1);return}
+  if(op.put!==undefined){const id=idOf(op.put);if(id===undefined)return;const i=arr.findIndex(x=>idOf(x)===id);
+   if(i>=0)arr[i]=op.put;else arr.splice(Math.max(0,Math.min(typeof op.i==='number'?op.i:arr.length,arr.length)),0,op.put);return}
+  if(Array.isArray(op.order)){const pos=new Map(op.order.map((id,i)=>[key(id),i])),at=x=>{const v=pos.get(key(idOf(x)));return v===undefined?1e9:v};arr.sort((x,y)=>at(x)-at(y));return}
+  if(Array.isArray(op.add)){if(op.at==='start')arr.unshift(...op.add);else arr.push(...op.add)}}
+ function apply(doc,ops){for(const op of ops||[]){try{one(doc,op)}catch(e){}}return doc}
+ return {diff,apply,eq}})();
+/* ---------- shared data and logins: when Shop Command runs on its own server ---------- */
+const CL={on:false,user:null,ver:0,base:null,busy:null,timer:null,err:null,later:false,poll:null};
+const snap=()=>{const c=JSON.parse(JSON.stringify(state));delete c.me;return c};
+async function capi(url,body){const o={method:body?'POST':'GET',credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{}};if(body)o.body=JSON.stringify(body);
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),90000);o.signal=ctl.signal;let r;
+ try{r=await fetch(url,o)}catch(e){const x=new Error("Can't reach Shop Command right now. Check the internet connection and try again.");x.status=0;throw x}finally{clearTimeout(tm)}
+ if(r.status===204)return null;let j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok){const e=new Error((j&&j.error)||'Something went wrong. Try again.');e.status=r.status;throw e}return j}
+/* the sample shop, emptied out, as the start of a real shop */
+function blankShop(shop,name){const keep=state,kp=people;let s;
+ try{prep(null);s=JSON.parse(JSON.stringify(state))}finally{state=keep;people=kp;applyCust()}
+ ['jobs','customers','quotes','invoices','ann','stock','pos','slog','time','cact','archive','gallery','wraps','leads','off','todos','worders','pmsg','cons','subs','exp','trips','f99','mlog'].forEach(k=>{if(Array.isArray(s[k]))s[k]=[]});
+ const oid='o'+Date.now().toString(36);s.people=[{id:oid,name,role:'Shop owner',acct:'owner',c:'#0749a6',active:true}];s.me=oid;
+ s.fu={};s.comm={plans:{},paid:{}};s.seen={};s.bank={accts:[],lines:[],rules:{}};s.seq=Object.assign(s.seq||{},{q:1001,i:1001});
+ if(s.daily)s.daily.log={};
+ if(s.auto)Object.assign(s.auto,{log:[],done:{},outbox:[],since:Date.now(),runs:{}}),delete s.auto.sum,delete s.auto.last;
+ Object.keys(s.mach||{}).forEach(k=>{s.mach[k]={down:false,note:''}});
+ Object.assign(s.settings,{shop,addr:'',phone:'',email:'',web:'',cash:0,cushion:0,bsx:[],lastBk:null});delete s.settings.lock;
+ return JSON.parse(JSON.stringify(s))}
+async function cloudBoot(){let me=null;try{me=await capi('/api/me')}catch(e){}
+ CL.on=!!(me&&me.server);
+ if(me&&me.user){try{cloudEnter(await capi('/api/shop'));return}catch(e){ui.lgerr=e.message}}
+ ui.boot=false;route()}
+function cloudEnter(d){CL.user={email:d.email,person:d.me};CL.ver=d.version;CL.base=JSON.parse(JSON.stringify(d.state));delete CL.base.me;
+ prep(d.state);state.me=d.me;ui.boot=false;ui.locked=false;
+ Object.assign(ui,{open:null,doc:null,cust:null,ticket:null,sheet:null,modal:false,portal:null,login:null,tl:null});
+ if(!CL.poll)CL.poll=setInterval(cloudPoll,4000);
+ const want='#'+home();if(!location.hash||/^#(welcome|login|signup)?$/.test(location.hash)){if(location.hash===want)route();else location.hash=want}else route();
+ cloudSave()}
+function cloudSave(){clearTimeout(CL.timer);CL.timer=setTimeout(cloudPush,600)}
+function cloudPush(){if(!CL.user)return Promise.resolve();if(CL.busy)return CL.busy.then(()=>cloudPush());clearTimeout(CL.timer);
+ const cur=snap(),ops=SYNC.diff(CL.base,cur);if(!ops.length){cloudBadge();return Promise.resolve()}cloudBadge('Saving…');
+ CL.busy=(async()=>{try{const r=await capi('/api/shop/patch',{v:CL.ver,ops});
+   if(r.state)cloudTake(r.state,r.version,SYNC.diff(cur,snap()));else{CL.base=cur;CL.ver=r.version}CL.err=null}
+  catch(e){if(e.status===401){cloudGone();return}if(e.status===400){try{const d=await capi('/api/shop');cloudTake(d.state,d.version,[]);ui.toast='A change could not be saved: '+e.message;CL.err=null;render();return}catch(x){}}CL.err=e.status?e.message:'offline';CL.timer=setTimeout(cloudPush,e.status?15000:5000)}
+  finally{CL.busy=null}
+  if(!CL.err&&SYNC.diff(CL.base,snap()).length)cloudSave();else cloudBadge()})();
+ return CL.busy}
+async function cloudPoll(){if(!CL.user||CL.busy||document.hidden)return;let r;
+ CL.busy=(async()=>{try{r=await capi('/api/shop?v='+CL.ver)}catch(e){if(e.status===401||e.status===403){cloudGone(e.message);return}r=null}})();
+ try{await CL.busy}finally{CL.busy=null}
+ if(r&&r.state){const pend=SYNC.diff(CL.base,snap());cloudTake(r.state,r.version,pend);if(pend.length)cloudSave()}}
+function cloudTake(ns,ver,pend){CL.base=JSON.parse(JSON.stringify(ns));delete CL.base.me;CL.ver=ver;
+ const me=CL.user.person;state=SYNC.apply(ns,pend||[]);state.me=me;people=state.people;applyCust();
+ if(!people.some(p=>p.id===me&&p.active)){cloudGone('This login was turned off by the shop owner.');return}
+ cloudRender()}
+function cloudRender(){const a=document.activeElement;
+ if(a&&a!==document.body&&(/^(TEXTAREA|SELECT)$/.test(a.tagName)||a.tagName==='INPUT'&&!/^(file|checkbox|radio|button|submit)$/.test(a.type))){CL.later=true;return}
+ render()}
+document.addEventListener('focusout',()=>{if(!CL.later)return;setTimeout(()=>{const a=document.activeElement;if(a&&a!==document.body&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;CL.later=false;render()},0)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CL.user)cloudPoll()});
+window.addEventListener('beforeunload',e=>{if(CL.user&&(CL.busy||CL.timer&&SYNC.diff(CL.base,snap()).length)){cloudPush();e.preventDefault();e.returnValue=''}});
+function cloudGone(msg){CL.user=null;CL.out=true;clearInterval(CL.poll);CL.poll=null;alert(msg||'You were signed out. Sign in again to keep working.');location.hash='#login';location.reload()}
+function cloudBadge(t){const b=$('#cls');if(!b)return;b.textContent=t||(CL.err?(CL.err==='offline'?'Offline. Changes save when you are back online.':'Not saved: '+CL.err):'All changes saved');b.classList.toggle('err',!!CL.err)}
+async function cloudOut(){clearInterval(CL.poll);try{await cloudPush()}catch(e){}try{await capi('/api/logout',{})}catch(e){}CL.user=null;CL.out=true;location.hash='#welcome';location.reload()}
+
+/* sign in and create a shop */
+function vLogin(){const up=ui.login==='up',f=ui.lgf||{},logo=`<a class="wlogo" href="#welcome"><span class="logo sc"><i></i><i></i><i></i><i></i></span>Shop Command</a>`;
+ if(!CL.on)return `<div class="lgpage">${logo}<section class="lgcard"><h1>Sign in</h1><p class="mute">Logins and shared shop data work on the Shop Command website. This copy is the sample shop to look around in.</p><a class="btn lgbtn" href="https://shop-command-app.onrender.com/#login">Go to the Shop Command website</a></section><p class="lgdemo"><a href="#welcome">← Back to the front page</a></p></div>`;
+ return `<div class="lgpage">${logo}
+ <section class="lgcard" aria-labelledby="lgh"><h1 id="lgh">${up?'Create your shop':'Sign in'}</h1><p class="mute">${up?"It's free for your whole team. You'll be the owner, and you can give each person their own login on the Team page.":'Use the email and password for your shop.'}</p>
+ <form id="lgform" novalidate>${up?`<label class="f">Shop name<input id="lg-shop" autocomplete="organization" value="${esc(f.shop||'')}" maxlength="80" required></label><label class="f">Your name<input id="lg-name" autocomplete="name" value="${esc(f.name||'')}" maxlength="60" required></label>`:''}
+  <label class="f">Email<input id="lg-email" type="email" autocomplete="${up?'email':'username'}" value="${esc(f.email||'')}" required></label>
+  <label class="f">Password<input id="lg-pass" type="password" autocomplete="${up?'new-password':'current-password'}" minlength="${up?8:1}" required>${up?'<small class="lgh">At least 8 characters</small>':''}</label>
+  ${ui.lgerr?`<p class="lgerr" role="alert">${esc(ui.lgerr)}</p>`:''}
+  <button class="btn lgbtn"${ui.lgbusy?' disabled':''}>${ui.lgbusy?'One moment…':up?'Create my shop':'Sign in'}</button></form>
+ <p class="lgalt">${up?'Already have an account? <a href="#login">Sign in</a>':'New to Shop Command? <a href="#signup">Create your shop, free</a>'}</p>
+ ${up?'':'<p class="note-s lgfg">Forgot your password? Ask your shop owner to set a new one on the Team page.</p>'}</section>
+ <p class="lgdemo"><a href="#welcome">← Front page</a><span aria-hidden="true">·</span><button class="linkb" data-act="wdemo" data-v="charlie">Look around the sample shop</button></p></div>`}
+async function lgSubmit(){const up=ui.login==='up',v=id=>(($('#'+id)||{}).value||'').trim(),email=v('lg-email'),pw=($('#lg-pass')||{}).value||'',shop=v('lg-shop'),name=v('lg-name');
+ ui.lgf={email,shop,name};
+ const err=m=>{ui.lgerr=m;render();const e=$(up&&!shop?'#lg-shop':up&&!name?'#lg-name':!email?'#lg-email':'#lg-pass');if(e)e.focus()};
+ if(up&&(!shop||!name))return err('Add your shop name and your name.');
+ if(!email||!pw)return err('Add your email and password.');
+ if(up&&pw.length<8)return err('Use a password with at least 8 characters.');
+ ui.lgbusy=true;ui.lgerr=null;render();
+ try{if(up){const b=blankShop(shop,name);await capi('/api/signup',{shop,name,email,password:pw,person:b.me,state:b})}else await capi('/api/login',{email,password:pw});
+  const d=await capi('/api/shop');ui.lgbusy=false;ui.lgf=null;if(up)ui.toast=`Welcome to ${shop}. Add your team on the Team page, then give each person a login.`;cloudEnter(d)}
+ catch(e){ui.lgbusy=false;err(e.message||'Something went wrong. Try again.')}}
+
+/* logins for the team, on the Team page */
+const pwGen=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint32Array(10));return [...r].map(x=>a[x%a.length]).join('')};
+function teamLogins(){if(!CL.user)return '';
+ if(!ui.tl&&!ui.tlLoad){ui.tlLoad=1;capi('/api/users').then(r=>{ui.tl=r.users||[]},e=>{ui.tl=[];ui.tlerr=e.message}).finally(()=>{ui.tlLoad=0;render()})}
+ const L=ui.tl||[],f=ui.tlf,act=people.filter(p=>p.active);
+ const form=(k,p,u)=>`<form id="tlform" class="tlf" data-k="${k}" data-p="${esc(p.id)}" data-u="${u?u.id:''}">
+  ${k==='new'?`<label class="f">Their email<input id="tl-email" type="email" autocomplete="off" required value="${esc(f.email||'')}"></label>`:''}
+  ${k==='me'?`<label class="f">Your current password<input id="tl-old" type="password" autocomplete="current-password" required></label>`:''}
+  <label class="f">${k==='me'?'New password':'Password'}<input id="tl-pw" ${k==='me'?'type="password" autocomplete="new-password"':'autocomplete="off"'} minlength="8" required value="${k==='me'?'':esc(f.pw||'')}"></label>
+  <div class="tlb"><button class="btn sm">${k==='new'?'Give a login':k==='me'?'Change my password':'Set this password'}</button><button type="button" class="pill sm" data-act="tlx">Cancel</button></div>
+  ${k==='me'?'':`<p class="note-s">Tell ${esc(fN(p.name))} this password. They can change it after they sign in.</p>`}</form>`;
+ return `<section class="tlcard"><h2 class="sec">Logins <span>who can sign in</span></h2>
+ ${ui.tlmsg?`<p class="tlmsg" role="status">${esc(ui.tlmsg)}</p>`:''}${ui.tlerr?`<p class="lgerr" role="alert">${esc(ui.tlerr)}</p>`:''}
+ ${ui.tl?`<ul class="tll">${act.map(p=>{const u=L.find(x=>x.person===p.id),me=p.id===state.me,open=f&&f.p===p.id;
+  return `<li><div class="tlr">${av(p.id)}<span class="grow"><b>${esc(p.name)}</b><small>${u?esc(u.email)+(u.last_login?'':' · not signed in yet'):'No login yet'}</small></span>
+   ${me?`<button class="pill sm" data-act="tlme">Change my password</button>`:u?`<button class="pill sm" data-act="tlpw" data-v="${esc(p.id)}">New password</button><button class="pill sm" data-act="tlrm" data-v="${u.id}"${ui.tlrm===u.id?' aria-pressed="true"':''}>${ui.tlrm===u.id?'Tap again to remove':'Remove login'}</button>`:`<button class="btn sm" data-act="tlgive" data-v="${esc(p.id)}">Give a login</button>`}</div>
+   ${open?form(f.k,p,u):''}</li>`}).join('')}</ul>`:'<p class="note-s">Loading…</p>'}
+ <p class="note-s">Each person signs in at ${esc(location.host)} with their own email and password and sees only what their account level allows. Turn someone off above and their login stops working.</p></section>`}
+function tlAct(a,v){if(!/^tl/.test(a))return;if(!CL.user)return false;
+ if(a==='tlx'){ui.tlf=null;return true}
+ if(a==='tlgive'){ui.tlf={k:'new',p:v,pw:pwGen()};ui.tlmsg=null;ui.tlerr=null;return true}
+ if(a==='tlpw'){ui.tlf={k:'pw',p:v,pw:pwGen()};ui.tlmsg=null;ui.tlerr=null;return true}
+ if(a==='tlme'){ui.tlf={k:'me',p:state.me};ui.tlmsg=null;ui.tlerr=null;return true}
+ if(a==='tlrm'){const id=+v;if(ui.tlrm!==id){ui.tlrm=id;setTimeout(()=>{if(ui.tlrm===id){ui.tlrm=null;render()}},4000);return true}
+  ui.tlrm=null;capi('/api/users/remove',{id}).then(()=>{ui.tl=null;ui.tlmsg='Login removed.'},e=>{ui.tlerr=e.message}).finally(render);return true}
+ return false}
+async function tlSubmit(t){const k=t.dataset.k,p=P(t.dataset.p),pw=($('#tl-pw')||{}).value||'';if(!p)return;ui.tlerr=null;
+ if(pw.length<8){ui.tlerr='Use a password with at least 8 characters.';render();return}
+ try{if(k==='new'){const email=(($('#tl-email')||{}).value||'').trim();ui.tlf.email=email;await cloudPush();await capi('/api/users',{email,password:pw,person:p.id});ui.tlmsg=`${fN(p.name)} can now sign in at ${location.host} with ${email} and the password ${pw}.`}
+  else if(k==='pw'){await capi('/api/users/password',{id:+t.dataset.u,password:pw});ui.tlmsg=`New password for ${fN(p.name)}: ${pw}`}
+  else{await capi('/api/password',{old:($('#tl-old')||{}).value||'',password:pw});ui.tlmsg='Your password is changed.'}
+  ui.tlf=null;ui.tl=null}
+ catch(e){ui.tlerr=e.message}render()}
+
 /* settings */
 function vSettings(){
  const s=S(),f=(k,l,ph,type)=>`<label class="f">${l}<input id="set-${k}"${type?` type="${type}"`:''}${type==='number'?' min="0" step="any"':''} value="${esc(s[k]??'')}" placeholder="${esc(ph||'')}"></label>`;
@@ -3467,14 +3659,14 @@ function vWelcome(){
  const nav=`<header class="wnav"><div class="wwrap">
   <a class="wlogo" href="#welcome"><span class="logo sc"><i></i><i></i><i></i><i></i></span>Shop Command</a>
   <nav class="wlinks"><button type="button" data-act="wgo" data-v="whow">How it works</button><button type="button" data-act="wgo" data-v="wfeat">Features</button><button type="button" data-act="wgo" data-v="wmoney">Your money</button><button type="button" data-act="wgo" data-v="wteam">Your team</button><button type="button" data-act="wgo" data-v="wfree">Free</button><button type="button" data-act="wgo" data-v="wtry">Try it</button></nav>
-  <div class="wr"><span class="wfreenav">100% free</span><button class="wbtn g sm" data-act="wgo" data-v="wtry">Sign in</button>${wTry('charlie','owner','Try the sample shop','b sm')}</div></div></header>`;
+  <div class="wr"><span class="wfreenav">100% free</span>${CL.user?`<a class="wbtn g sm" href="#${home()}">Open your shop</a>`:CL.on?'<a class="wbtn g sm" href="#login">Sign in</a>':'<button class="wbtn g sm" data-act="wgo" data-v="wtry">Sign in</button>'}${wTry('charlie','owner','Try the sample shop','b sm')}</div></div></header>`;
 
  const hero=`<section class="whero"><div class="wwrap">
   <div>
    <span class="wtags"><span class="wtag">Made for sign and wrap shops</span><span class="wtag wfreetag">100% free</span></span>
    <h1>Your whole sign shop, <em>in <u>one place</u></em></h1>
    <p class="wlead">Quotes, proofs, production, installs, invoices and your crew's hours, plus the numbers that show what you're really making. Everyone opens it and sees what to do next. And it's <b class="wfreeb">100% free</b>.</p>
-   <div class="wcta">${wTry('charlie','owner','Try the sample shop')}<button class="wbtn o" data-act="wgo" data-v="whow">See how it works</button></div>
+   <div class="wcta">${CL.on&&!CL.user?'<a class="wbtn b" href="#signup">Create your shop, free</a>'+wTry('charlie','owner','Try the sample shop','o'):wTry('charlie','owner','Try the sample shop')+'<button class="wbtn o" data-act="wgo" data-v="whow">See how it works</button>'}</div>
    <p class="wtry">No account needed. Try it as: <button data-act="wdemo" data-v="${esc(mk.id)}">the owner ›</button><button data-act="wdemo" data-v="${esc(ce.id)}">a manager ›</button><button class="o" data-act="wdemo" data-v="${esc(lu.id)}">an installer ›</button></p>
    <ul class="wchecks"><li class="wfr">${WCK}100% free, no credit card</li><li>${WCK}Works on phone and computer</li><li>${WCK}Profit on every job</li><li>${WCK}You decide who sees what</li></ul>
   </div>
@@ -3613,7 +3805,7 @@ function vWelcome(){
 function wAct(a,v){
  if(a==='wgo'){const el=document.getElementById(v);if(el){const y=el.getBoundingClientRect().top+scrollY-70;window.scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}return false}
  if(a==='wsign'){ui.wsign=1;render();setTimeout(()=>{const m=document.getElementById('wsignmsg');if(m)m.scrollIntoView({block:'center'})},0);return false}
- if(a==='wdemo'){const p=people.find(x=>x.id===v&&x.active);if(!p)return false;state.me=p.id;ui.sheet=null;ui.istop=null;ui.ci=null;ui.ticket=null;ui.fbFor=null;ui.doc=null;ui.cust=null;ui.open=null;ui.modal=false;ui.f.who='all';ui.wsign=0;save();location.hash='#'+home();return false}
+ if(a==='wdemo'){if(CL.user){location.hash='#'+home();return false}const p=people.find(x=>x.id===v&&x.active);if(!p)return false;state.me=p.id;ui.sheet=null;ui.istop=null;ui.ci=null;ui.ticket=null;ui.fbFor=null;ui.doc=null;ui.cust=null;ui.open=null;ui.modal=false;ui.f.who='all';ui.wsign=0;save();location.hash='#'+home();return false}
 }
 addEventListener('scroll',()=>{const n=document.querySelector('.wnav');if(n)n.classList.toggle('sc',scrollY>8)},{passive:true});
 /* ---------- online store: a public page where anyone can order your price-template products ---------- */
@@ -4290,7 +4482,7 @@ function lockSet(){const L=S().lock,f=ui.lkf||{},lb=S().lastBk;
    ${ui.mbrs?ui.mbrs.err?`<p class="climw">${esc(ui.mbrs.err)}</p>`:`<div class="mbrs"><p><b>${esc(ui.mbrs.name)}</b>, made ${esc(fmtDY?fmtDY(iso(new Date(ui.mbrs.at))):iso(new Date(ui.mbrs.at)))}${ui.mbrs.shop?` for ${esc(ui.mbrs.shop)}`:''}: ${ui.mbrs.jobs} jobs, ${ui.mbrs.inv} invoices, ${ui.mbrs.cust} customers.</p><p class="note-s">Restoring replaces everything here with the backup. A copy of what you have now is kept, so you can undo it.</p><div class="acts" style="margin:0"><button class="btn danger" data-act="mbrsgo">Replace everything with this backup</button><button class="pill" data-act="mbrsx">Cancel</button></div></div>`:''}
    ${ui.mbbkmsg?`<p class="note-s">${esc(ui.mbbkmsg)}</p>`:''}</div></div>
  <p class="note-s">In the full version each person signs in with their own password and backups happen on the server every night.</p>`}
-const inApp=()=>!(ui.portal||ui.req||ui.store||ui.welcome||ui.subp);
+const inApp=()=>!(ui.boot||ui.login||ui.portal||ui.req||ui.store||ui.welcome||ui.subp);
 function lockShow(){let el=document.getElementById('lockscr');const want=S().lock&&ui.locked&&inApp();
  if(!want){if(el)el.remove();document.body.classList.remove('locked');return}
  if(el)return;document.body.classList.add('locked');const s=S(),L=s.lock;
@@ -5345,6 +5537,7 @@ function featMove(j,st){
  else j.doneAt=null;
 }
 function featAct(a,v,el){
+ {const r=tlAct(a,v,el);if(r!==undefined)return r}
  {const r=mbAct(a,v,el);if(r!==undefined)return r}
  {const r=finAct(a,v,el);if(r!==undefined)return r}
  {const r=fin2Act(a,v,el);if(r!==undefined)return r}
@@ -5442,6 +5635,7 @@ const featChange=t=>{
  if(t.id==='gl-sales'||t.id==='gl-jobs'){render();return true}
  return false};
 const featInput=t=>{
+ if(t.id&&/^(lg|tl)-/.test(t.id))return true;
  if(mbInput(t))return true;
  if(aoInput(t))return true;
  if(finInput(t))return true;
@@ -5475,6 +5669,8 @@ const featInput=t=>{
  if(t.classList&&t.classList.contains('fum'))return true;
  return false};
 const featSubmit=t=>{
+ if(t.id==='lgform'){lgSubmit();return true}
+ if(t.id==='tlform'){tlSubmit(t);return true}
  if(mbSubmit(t))return true;
  if(finSubmit(t))return true;
  if(fin2Submit(t))return true;
@@ -6156,8 +6352,8 @@ function render(){
  applyCust();
  try{lockShow()}catch(e){}
  if(state&&state.jobs){try{autoRun()}catch(e){console.warn(e)}}
- document.body.classList.toggle('pmode',!!(ui.portal||ui.req||ui.store||ui.welcome||ui.subp));
- if(ui.portal||ui.req||ui.store||ui.welcome||ui.subp){$('#view').innerHTML=ui.subp?vSubPage():ui.welcome?vWelcome():ui.req?vRequest():ui.store?vStore():vPortal();const dr=$('#drawer');dr.hidden=true;dr.innerHTML='';const mo=$('#modal');mo.hidden=true;mo.innerHTML='';ui.mail=null;mailBox();document.body.style.overflow='';save();return}
+ document.body.classList.toggle('pmode',!!(ui.boot||ui.login||ui.portal||ui.req||ui.store||ui.welcome||ui.subp));
+ if(ui.boot||ui.login||ui.portal||ui.req||ui.store||ui.welcome||ui.subp){$('#view').innerHTML=ui.boot?'<div class="lgpage lgboot" role="status"><span class="logo sc"><i></i><i></i><i></i><i></i></span><p>Opening Shop Command…</p></div>':ui.login?vLogin():ui.subp?vSubPage():ui.welcome?vWelcome():ui.req?vRequest():ui.store?vStore():vPortal();const dr=$('#drawer');dr.hidden=true;dr.innerHTML='';const mo=$('#modal');mo.hidden=true;mo.innerHTML='';ui.mail=null;mailBox();document.body.style.overflow='';save();return}
  const r=ui.route;
  {let tt=$('#toast');if(!tt){tt=document.createElement('div');tt.id='toast';tt.setAttribute('role','status');tt.setAttribute('aria-live','polite');document.body.appendChild(tt)}
   if(ui.toast){tt.hidden=false;tt.innerHTML=`<span>${esc(ui.toast)}</span>${ui.undo?'<button class="linkb" data-act="undo">Undo</button>':''}<button class="tx" data-act="toastx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;const m=ui.toast;clearTimeout(window.__tt);window.__tt=setTimeout(()=>{if(ui.toast===m){ui.toast=null;ui.undo=null;const x=$('#toast');if(x)x.hidden=true}},9000)}else tt.hidden=true}
@@ -6170,7 +6366,9 @@ function render(){
   if(ui.ntab==null||!vis[ui.ntab])ui.ntab=onG>=0&&vis[onG]?onG:0;
   const nv=vis.filter(Boolean).length,tb=$('#ntabs');sd.dataset.g=ui.ntab;sd.classList.toggle('tabbed',nv>1);tb.hidden=nv<2;
   tb.querySelectorAll('button').forEach((x,i)=>{x.hidden=!vis[i];x.classList.toggle('on',i===ui.ntab);x.setAttribute('aria-selected',String(i===ui.ntab))})}
- $('#me').innerHTML=people.filter(p=>p.active).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+ {const sf=$('.side-foot');if(sf){const ck=CL.user?'c':'d';if(sf.dataset.k!==ck){sf.dataset.k=ck;sf.innerHTML=CL.user?`Signed in as <b class="clem">${esc(CL.user.email)}</b><span id="cls" role="status">All changes saved</span>`:'Prototype with sample data. Switch accounts under your name.<button id="reset" data-act="reset">Reset sample data</button>'}}cloudBadge()}
+ $('#me').disabled=!!CL.user;$('#me').setAttribute('aria-label',CL.user?'Signed in as':'Signed in as (demo)');
+ $('#me').innerHTML=people.filter(p=>p.active&&(!CL.user||p.id===state.me)).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
  $('#newbtn').hidden=!can('create');
  $('#meav').innerHTML=av(state.me);{const bn=$('#bname');if(bn){bn.textContent=S().shop||'Your shop name';bn.classList.toggle('fill',!S().shop);bn.classList.toggle('long',(S().shop||'').length>18);bn.title=S().shop||''}const be=$('#bedit');if(be)be.hidden=!can('settings')}{const mr=$('#merole');if(mr)mr.textContent=[P(state.me).role,acctN[P(state.me).acct]].filter(Boolean).join(' · ');placeMe()}
  {const ck=clockOf(state.me),cl=$('#clock');cl.hidden=!ck;cl.innerHTML=ck?`<i></i><span>On the clock</span><b data-since="${ck.s}">${hm(Date.now()-ck.s)}</b>`:''}
@@ -6270,9 +6468,9 @@ function act(a,v,el){
  case 'undo':undoResched();break;
  case 'toastx':ui.toast=null;ui.undo=null;break;
  case 'go':ui.f={type:'all',who:'all',rush:false};ui.q='';$('#q').value='';location.hash='board';setTimeout(()=>$(`.col[data-stage="${v}"]`)?.scrollIntoView({inline:'start',block:'nearest'}),30);return;
- case 'signout':location.hash='#welcome';return;
+ case 'signout':if(CL.user){cloudOut();return}location.hash='#welcome';return;
  case 'accreset':{if(P(state.me).acct!=='owner')return;const q=people.find(x=>x.id===v);if(q){q.extra={};q.deny={};save()}break}
- case 'reset':if(!el.dataset.arm){el.dataset.arm=1;el.textContent='Tap again to reset';setTimeout(()=>{delete el.dataset.arm;el.textContent='Reset sample data'},4000);return}
+ case 'reset':if(CL.user)return;if(!el.dataset.arm){el.dataset.arm=1;el.textContent='Tap again to reset';setTimeout(()=>{delete el.dataset.arm;el.textContent='Reset sample data'},4000);return}
   delete el.dataset.arm;el.textContent='Reset sample data';state=seed();people=state.people;ui.portal=null;Object.assign(ui,{open:null,modal:false,week:0,q:'',doc:null,cust:null,ticket:null,fbFor:null,sedit:false});$('#q').value='';break;
  }
  render();
@@ -6295,7 +6493,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('change',e=>{
  const t=e.target,j=ui.open&&job(ui.open);
  if(featChange(t))return;
- if(t.id==='me'){state.me=t.value;ui.sheet=null;ui.istop=null;ui.ci=null;ui.ticket=null;ui.fbFor=null;ui.doc=null;ui.cust=null;ui.open=null;ui.modal=false;ui.f.who='all';route()}
+ if(t.id==='me'){if(CL.user){t.value=state.me;return}state.me=t.value;ui.sheet=null;ui.istop=null;ui.ci=null;ui.ticket=null;ui.fbFor=null;ui.doc=null;ui.cust=null;ui.open=null;ui.modal=false;ui.f.who='all';route()}
  else if(t.id==='f-who'){ui.f.who=t.value;render()}
  else if(j&&t.id==='j-due'&&t.value){j.due=t.value;log(j,`Due date set to ${fmtD(t.value)}`);render()}
  else if(j&&t.id==='j-inst'){j.install=t.value||null;log(j,t.value?`Install set for ${fmtD(t.value)}`:'Install date cleared');render()}
@@ -6364,7 +6562,7 @@ document.addEventListener('drop',e=>{const col=e.target.closest?.('.col');if(!co
 addEventListener('claude:export',e=>e.detail.setRows('#view',vis().map(j=>({Job:'#'+j.id,Title:j.title,Customer:j.cust,Type:typeN[j.type],Stage:sN(j.stage),Due:j.due,Install:j.install||'',Crew:j.who.map(w=>P(w).name).join(', '),Rush:j.rush?'Yes':'',...(can('price')?{Price:money(j.price||0)}:{})}))));
 
 setInterval(()=>{document.querySelectorAll('[data-since]').forEach(e=>{e.textContent=hm(Date.now()-+e.dataset.since)});document.querySelectorAll('[data-now]').forEach(e=>{e.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})})},20000);
-const route=()=>{if(location.hash==='#books'){location.replace('#reports');return}{const m0=location.hash.match(/^#reports\/(\w+)$/);if(m0){ui.fint=m0[1];location.replace('#reports');return}}const r=location.hash.slice(1);if(ui.route&&ui.route!==r){ui.toast=null;ui.undo=null}ui.req=r==='request';ui.store=r==='store';ui.welcome=r===''||r==='welcome';ui.subp=r.startsWith('sub/')?decodeURIComponent(r.slice(4)):null;if(ui.subp){ui.portal=null;ui.req=ui.store=false;ui.route=r;render();window.scrollTo(0,0);return}if(ui.welcome){ui.req=ui.store=false;ui.portal=null;render();window.scrollTo(0,0);return}if(ui.store&&ui.sstep==='done'){ui.sstep='shop';ui.sdone=null}if(ui.req||ui.store){ui.portal=null;render();window.scrollTo(0,0);return}if(r.startsWith('portal/')){ui.portal=decodeURIComponent(r.slice(7));ui.pmode=null;if(!ui.keepTab){ui.ptab='home';ui.wodone=null}ui.keepTab=false;render();window.scrollTo(0,0);return}ui.portal=null;if(!views[r]||!allowed(r)){location.replace('#'+home());return}if(r!==ui.route&&!ui.keep){ui.open=null;ui.doc=null;ui.cust=null;ui.ticket=null;ui.prev=false;ui.sheet=null;ui.istop=null;if(r!=='checkin')ui.ci=null}ui.keep=0;ui.route=r;render();window.scrollTo(0,0)};
+const route=()=>{if(location.hash==='#books'){location.replace('#reports');return}{const m0=location.hash.match(/^#reports\/(\w+)$/);if(m0){ui.fint=m0[1];location.replace('#reports');return}}const r=location.hash.slice(1);if(ui.route&&ui.route!==r){ui.toast=null;ui.undo=null}ui.req=r==='request';ui.store=r==='store';ui.welcome=r===''||r==='welcome';ui.login=r==='login'?'in':r==='signup'?'up':null;if(ui.login&&CL.user){ui.login=null;location.replace('#'+home());return}if(ui.login){ui.welcome=ui.req=ui.store=false;ui.portal=null;ui.subp=null;if(ui.route!==r)ui.lgerr=null;ui.route=r;render();window.scrollTo(0,0);setTimeout(()=>{const f=$(ui.login==='up'?'#lg-shop':'#lg-email');if(f&&!ui.boot&&CL.on)f.focus()},0);return}ui.subp=r.startsWith('sub/')?decodeURIComponent(r.slice(4)):null;if(ui.subp){ui.portal=null;ui.req=ui.store=false;ui.route=r;render();window.scrollTo(0,0);return}if(ui.welcome){ui.req=ui.store=false;ui.portal=null;render();window.scrollTo(0,0);return}if(ui.store&&ui.sstep==='done'){ui.sstep='shop';ui.sdone=null}if(ui.req||ui.store){ui.portal=null;render();window.scrollTo(0,0);return}if(r.startsWith('portal/')){ui.portal=decodeURIComponent(r.slice(7));ui.pmode=null;if(!ui.keepTab){ui.ptab='home';ui.wodone=null}ui.keepTab=false;render();window.scrollTo(0,0);return}ui.portal=null;if(!views[r]||!allowed(r)){location.replace('#'+home());return}if(r!==ui.route&&!ui.keep){ui.open=null;ui.doc=null;ui.cust=null;ui.ticket=null;ui.prev=false;ui.sheet=null;ui.istop=null;if(r!=='checkin')ui.ci=null}ui.keep=0;ui.route=r;render();window.scrollTo(0,0)};
 addEventListener('hashchange',route);
 
 function team2(s){if(!s||s.v!==2||!Array.isArray(s.people)||s.team2)return s;
@@ -6376,9 +6574,7 @@ function team2(s){if(!s||s.v!==2||!Array.isArray(s.people)||s.team2)return s;
  const ce=P('celina');if(ce)Object.assign(ce,{role:ce.role==='Production manager'?'Shop manager':ce.role,acct:'manager'});
  const ma=P('maya');if(ma)Object.assign(ma,{name:ma.name==='Tina L.'?'Maya T.':ma.name,role:ma.role==='Office manager'?'Front desk and sales':ma.role,acct:'employee',extra:{...(ma.extra||{}),sales:{by:'charlie',t:Date.now()},create:{by:'charlie',t:Date.now()},price:{by:'charlie',t:Date.now()}}});
  s.people.sort((a,b)=>{const i=x=>{const k=base.indexOf(x.id);return k<0?99:k};return i(a)-i(b)});s.team2=1;return s}
-const start=d=>{
- let s=d&&d.state;
- if(!s){try{s=JSON.parse(localStorage.getItem(K))}catch(e){}}
+function prep(s){
  s=team2(s);
  state=s&&s.v===2?s:seed();
  if(!state.settings)Object.assign(state,seedMore(state));
@@ -6386,10 +6582,16 @@ const start=d=>{
  initFeat(state);
  if(!state.people)state.people=seedPeople.map(p=>({...p}));
  seedCelina(state);
- initTeam(state);initReq(state);initGrant(state);initPortal2(state);initStore(state);initFin(state);initFin2(state);initBank(state);initMB(state);if(S().lock)ui.locked=true;applyCust();
+ initTeam(state);initReq(state);initGrant(state);initPortal2(state);initStore(state);initFin(state);initFin2(state);initBank(state);initMB(state);applyCust();
  state.jobs.forEach(j=>{if(j.price==null){const x=prices[j.id]||[0,0];j.price=x[0];j.dep=x[1]}});
  people=state.people;
  if(!people.some(p=>p.id===state.me&&p.active))state.me=(people.find(p=>p.acct==='owner')||people[0]).id;
+}
+const start=d=>{
+ let s=d&&d.state;
+ if(!s){try{s=JSON.parse(localStorage.getItem(K))}catch(e){}}
+ prep(s);if(S().lock)ui.locked=true;
+ if(window.SC_SERVER){ui.boot=true;cloudBoot()}
  if(d&&d.ui)Object.assign(ui,d.ui,{modal:d.ui.modal});
  $('#q').value=ui.q||'';
  route();
