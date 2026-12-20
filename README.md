@@ -6,11 +6,11 @@ This is a **clickable prototype**: a single `index.html` with sample jobs, custo
 
 ![Front page](docs/screenshots/front-page.jpg)
 
-![Dashboard](docs/screenshots/dashboard.jpg)
+![Home](docs/screenshots/dashboard.jpg)
 
 ## Accounts
 
-Pick a sample person on the front page, or use the account picker at the top right to switch between the three levels. "Sign out" at the bottom of the picker goes back to the front page. The levels:
+Pick a sample person on the front page, or use the account picker under your name at the top of the menu (in the top bar on a phone) to switch between the three levels. "Sign out" at the bottom of the picker goes back to the front page. The levels:
 
 | Level | Sample people | Can see and do |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Pick a sample person on the front page, or use the account picker at the top rig
 - Shop board everyone can post to, with "seen by" on each post
 
 **Jobs and production**
-- Home: the shop's numbers, alerts, goals, production pipeline, install bays and what is due next, plus your time clock and your next steps
+- Home: a greeting with today's date, four colored cards with progress bars (jobs in progress, due in 7 days, installs this week, money owed or your own jobs), today's tasks with round checks to tick them off, things that need a look, and a side panel with your time clock, a month calendar with each day's installs, drop-offs and due dates, and the shop board. Goals, the production pipeline, install bays and latest activity sit below.
 - Job board by production stage (drag and drop), with rush, type and crew filters
 - Job panel with specs, checklist, files, proofs, time logged, crew and team chat
 - My day for each person (your jobs, to-dos, mentions and installs), and a weekly schedule of installs, drop-offs and due dates
@@ -51,6 +51,9 @@ Pick a sample person on the front page, or use the account picker at the top rig
 - Online orders land on the Quotes page, where one click turns an order into a draft quote
 - Leads, and a "Get a quote" form for your website
 - Follow-ups for quotes, proofs, overdue invoices and new leads, with messages already written
+
+**Works by itself**
+- Automations: 12 things Shop Command does on its own, each with an on/off switch and its own timing. It writes quote follow-ups and marks old quotes expired, turns an approved quote into a job with a deposit invoice, writes late-invoice reminders that get firmer, makes the final invoice and a thank-you after an install, moves approved proofs to print, flags stuck jobs, writes pickup notices, quotes online store orders, reminds customers and installers the day before an install, drafts purchase orders for low material, clocks out anyone who forgot, and sends the owner a Monday summary. Emails it writes wait on Follow-ups for one tap.
 
 **Team and money**
 - Time clock and timesheets, and time-off requests with approval
@@ -85,3 +88,5 @@ Pick a sample person on the front page, or use the account picker at the top rig
 | ![Leads](docs/screenshots/leads.jpg) | ![Gallery](docs/screenshots/gallery.jpg) |
 | ![Time off](docs/screenshots/time-off.jpg) | ![Job profit](docs/screenshots/job-profit.jpg) |
 | ![Install app on a phone](docs/screenshots/phone-installs.jpg) | ![Install stop on a phone](docs/screenshots/phone-install-stop.jpg) |
+| ![Automations](docs/screenshots/automations.jpg) | ![Home for an installer](docs/screenshots/home-employee.jpg) |
+| ![Home on a phone](docs/screenshots/home-phone.jpg) | |

@@ -13,7 +13,7 @@
 --bg:#f2f5fa;--card:#ffffff;--panel:#f2f5fb;--col:#e8edf5;
 --line:#ebebf2;--ink:#1d1c2f;--mute:#66657d;
 --pur:#0749a6;--purtext:#0749a6;--pur2:#e5eefb;
---org:#ffa61a;--org2:#ffd896;--ok:#14a86a;--ok2:#e3f6ed;--rush:#ee4236;--rush2:#fde8e6;
+--org:#ffa61a;--org2:#ffd896;--ok:#14a86a;--ok2:#e3f6ed;--oktext:#0b7a4b;--rush:#ee4236;--rush2:#fde8e6;
 --mag:var(--pur);--magtext:var(--purtext);--cyan:#21a8e0;
 --sh:0 1px 2px rgba(29,28,60,.04),0 12px 32px rgba(29,28,60,.06)}
 *{box-sizing:border-box;min-width:0}
@@ -76,7 +76,7 @@ button{font:inherit}
 .av{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:700;font-size:10.5px;border:2px solid var(--card);margin-left:-7px;flex:none}
 .late{color:var(--rush)}
 .chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
-.chip.up{color:var(--ok);background:var(--ok2)}.chip.dn{color:var(--rush);background:var(--rush2)}.chip.n{color:var(--purtext);background:var(--pur2)}
+.chip.up{color:var(--oktext);background:var(--ok2)}.chip.dn{color:var(--rush);background:var(--rush2)}.chip.n{color:var(--purtext);background:var(--pur2)}
 
 /* dashboard */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:20px}
@@ -797,9 +797,46 @@ a.brand{color:inherit;text-decoration:none}
  .wacc{grid-template-columns:minmax(0,1fr)}
  .wfoot .wr{margin-left:0}
 }
+/* automations */
+.aunote{background:var(--pur2);color:#123a73;border-radius:16px;padding:12px 16px;font-size:14.5px;margin:16px 0 6px;line-height:1.5}
+.aubar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff3df;color:#5c3300;border-radius:16px;padding:12px 16px;margin-top:16px;text-decoration:none;font-size:15px}
+.aubar span{font-weight:700;color:#8a4b00;white-space:nowrap}
+.auw{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:8px}
+.auw aside{display:grid;gap:18px;position:sticky;top:16px}
+.auw>div>h2.sec{margin:26px 0 12px}.auw>div>h2.sec:first-child{margin-top:6px}
+.aug{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.au{background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:10px;border:1.5px solid transparent}
+.au:not(.on){background:#f7f8fb;box-shadow:none;border-color:var(--line)}.au:not(.on) .aud,.au:not(.on) h3{color:var(--mute)}
+.auh{display:flex;align-items:center;gap:10px}.auh h3{font-size:16.5px;flex:1}
+.auic{width:34px;height:34px;border-radius:11px;background:var(--pur2);color:var(--pur);display:grid;place-items:center;flex:none}
+.au:not(.on) .auic{background:#eceef3;color:var(--mute)}
+.auic svg,.auli svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.aud{margin:0;font-size:14.5px;line-height:1.9;color:var(--ink)}
+.aun{width:56px;min-height:34px;padding:4px 8px;text-align:center;font-weight:700;border-radius:10px;font-size:15px}
+.aus,.aut{min-height:34px;padding:4px 8px;border-radius:10px;font-weight:700;font-size:15px}
+.aul{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;color:var(--mute)}.aul input{flex:1;min-height:38px;font-size:14.5px}
+.aum{color:var(--mute);font-size:12.5px;margin-top:auto}
+.au.on .aum{color:#0d7a4c}
+.aulog{list-style:none;margin:0;padding:0;display:grid}
+.aulog li>button,.aulog li>div{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:10px 4px;border-bottom:1px solid var(--line);font:inherit;color:inherit;cursor:default}
+.aulog li>button{cursor:pointer}.aulog li>button:hover b{color:var(--pur)}
+.aulog li:last-child>*{border-bottom:0}
+.aulog b{display:block;font-weight:600;font-size:14px;line-height:1.4}.aulog small{color:var(--mute);font-size:12.5px}
+.auli{width:28px;height:28px;border-radius:9px;background:var(--panel);color:var(--pur);display:grid;place-items:center;flex:none}
+.auli svg{width:15px;height:15px}
+.ausum .ch{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.ausum select{min-height:38px;font-size:14px}
+.aust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.aust>div{background:var(--panel);border-radius:14px;padding:10px 12px}
+.aust small{display:block;color:var(--mute);font-size:12.5px;font-weight:600}.aust b{display:block;font-size:20px;font-weight:800}.aust em{display:block;font-style:normal;color:var(--mute);font-size:12.5px}
+.auh3{font-size:15px;margin:16px 0 6px}.auh3 span{color:var(--mute);font-weight:600}
+.auin{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}.auin li{display:grid;gap:1px}.auin li b{font-size:13px;color:var(--pur)}
+.fu.ao{box-shadow:inset 0 0 0 1.5px #c9daf5,var(--sh)}
+.fu.ao .fub .f{display:grid;gap:4px;font-size:13.5px;color:var(--mute);font-weight:600;margin-bottom:8px}
+@media(max-width:1100px){.auw{grid-template-columns:minmax(0,1fr)}.auw aside{position:static}}
+@media(max-width:700px){.aug{grid-template-columns:minmax(0,1fr)}}
 /* online store */
 .portal.store{max-width:1160px}.store .pcd{display:block;padding:22px}
-.stw{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}.stmain{min-width:0}
+.stw{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}.stmain{min-width:0}
 .scart{position:sticky;top:16px;display:grid;gap:12px}.scart .psec{margin:0}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .scard{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:20px;box-shadow:var(--sh);overflow:hidden;display:grid;grid-template-rows:auto 1fr;transition:transform .15s,box-shadow .15s}
@@ -1028,12 +1065,120 @@ select{color-scheme:only light}select option,select optgroup{background:#fff;col
 .seenby .avs .av{width:20px;height:20px;font-size:8.5px;border-width:1.5px}
 @media(max-width:1000px){.hud{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.tdform .tdsel{grid-template-columns:minmax(0,1fr)}.wins{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- clean dashboard look (shell, home, shared parts) ---------- */
+:root{--bg:#f4f6fb;--line:#e8ecf3;--panel:#f3f6fb;--navy:#082c63;--edge:#edf0f6;--sh:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.05)}
+::selection{background:#cfe0fa;color:var(--ink)}
+.cardx,.kpi{border-radius:20px;box-shadow:var(--sh);border:1px solid var(--edge)}
+.btn{border-radius:12px;box-shadow:0 4px 12px rgba(7,73,166,.18);transition:filter .15s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.pill{box-shadow:none;border:1px solid var(--line);transition:background .15s,color .15s,border-color .15s}
+.pill:hover{border-color:#cfdaec}
+.pill.on{border-color:var(--pur)}.pill.rushon{border-color:var(--rush)}
+.filters select{box-shadow:none;border:1px solid var(--line)}
+.vh h1,.big-h{font-size:clamp(26px,2.6vw,30px)}
+.sec{font-size:17px}
+#side{padding:22px 16px 18px;gap:0}
+.brand{padding:0 8px 18px;color:var(--ink);text-decoration:none}
+.sprof{margin:0 0 10px}
+.sprof .me{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:18px;padding:12px;box-shadow:none;margin:0}
+.sprof .me .av{width:44px;height:44px;font-size:14px}
+.sprof .me label{display:grid;gap:1px;flex:1}
+.sprof #me{font-size:15px;font-weight:700;padding:0;min-height:30px;width:100%;cursor:pointer;text-overflow:ellipsis}
+.sprof #merole{font-size:12.5px;color:var(--mute);font-weight:500;padding:0}
+.navh{font-size:12px;font-weight:700;letter-spacing:.02em;padding:16px 12px 6px}
+#side nav a{padding:9px 12px;min-height:42px;font-size:14.5px;transition:background .15s,color .15s}
+#side nav a.on{background:var(--pur);color:#fff;box-shadow:0 6px 14px rgba(7,73,166,.22)}
+.search{margin-right:auto}
+#q{box-shadow:none;border:1px solid var(--line)}
+.bell{box-shadow:none!important;border:1px solid var(--line)!important}
+/* number rows on every page: the same colored cards as Home */
+.kpis:not(.pk)>.kpi:nth-child(4n+1),.kpis:not(.pk)>:nth-child(4n+1)>.kpi{background:var(--pur);color:#fff;border-color:transparent}
+.kpis:not(.pk)>.kpi:nth-child(4n+2),.kpis:not(.pk)>:nth-child(4n+2)>.kpi{background:var(--org);color:var(--ink);border-color:transparent}
+.kpis:not(.pk)>.kpi:nth-child(4n+3),.kpis:not(.pk)>:nth-child(4n+3)>.kpi{background:#dfe9fa;color:var(--ink);border-color:transparent}
+.kpis:not(.pk)>.kpi:nth-child(4n+4),.kpis:not(.pk)>:nth-child(4n+4)>.kpi{background:var(--navy);color:#fff;border-color:transparent}
+.kpis:not(.pk) .kpi .t,.kpis:not(.pk) .kpi small{color:inherit;opacity:.88}
+.kpis:not(.pk)>:nth-child(4n+1) .chip,.kpis:not(.pk)>:nth-child(4n+4) .chip,.kpis:not(.pk)>.kpi:nth-child(4n+1) .chip,.kpis:not(.pk)>.kpi:nth-child(4n+4) .chip{background:rgba(255,255,255,.18);color:#fff}
+.kpis:not(.pk)>:nth-child(4n+2) .chip,.kpis:not(.pk)>.kpi:nth-child(4n+2) .chip{background:rgba(255,255,255,.6);color:var(--ink)}
+.kpis:not(.pk)>:nth-child(4n+3) .chip,.kpis:not(.pk)>.kpi:nth-child(4n+3) .chip{background:#fff}
+.kpis:not(.pk) .kpi .chip.dn{background:#fff;color:#c4271c}.kpis:not(.pk) .kpi .chip.up{background:#fff;color:var(--oktext)}
+.kpis:not(.pk) .kpi{align-content:space-between;min-height:118px}
+/* home */
+.hm{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto 1fr;grid-template-areas:'main rail' 'look rail';gap:0 22px;align-items:start}
+.hmain{grid-area:main}.hrail{grid-area:rail}.hlook{grid-area:look}
+.hhead{margin:4px 0 20px}.hhead p{margin:0 0 4px;color:var(--mute);font-weight:600;font-size:14.5px}.hhead h1{font-size:clamp(26px,2.6vw,32px);font-weight:800;letter-spacing:-.02em}
+.hcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.hc{display:grid;gap:12px;align-content:start;padding:18px 18px 16px;border-radius:20px;text-decoration:none;color:#fff;background:var(--pur);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.hc:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgba(16,24,40,.13)}
+.hc.c2{background:var(--org);color:var(--ink)}.hc.c3{background:#dfe9fa;color:var(--ink)}.hc.c4{background:var(--navy)}
+.hct{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:14.5px;line-height:1.3}
+.hci{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.18);flex:none}
+.c2 .hci,.c3 .hci{background:rgba(255,255,255,.6)}
+.hci svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.hcv{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hcv b{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.hcf{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:#fff;color:#c4271c}
+.hcb{height:6px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden}.hcb i{display:block;height:100%;border-radius:6px;background:#fff}
+.c2 .hcb{background:rgba(29,28,47,.15)}.c2 .hcb i{background:var(--ink)}
+.c3 .hcb{background:rgba(7,73,166,.15)}.c3 .hcb i{background:var(--pur)}
+.hcs{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;opacity:.9}
+.htk{margin-bottom:24px}
+.tk{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tk li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--panel)}
+.tk li.hot{background:var(--rush2)}
+.tkc{width:38px;height:38px;border-radius:50%;border:2px solid var(--pur);background:#fff;color:transparent;display:grid;place-items:center;cursor:pointer;padding:0;transition:background .15s,color .15s}
+.tkc:hover,.tkc:focus-visible{background:var(--pur);color:#fff}
+.tkc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tkc.ic{border:0;color:var(--pur);cursor:default}.tkc.ic svg{stroke-width:1.9;width:19px;height:19px}
+.k-truck .tkc.ic{color:#a35f00;background:#fff1d9}
+.hot .tkc{border-color:var(--rush)}.hot .tkc:hover{background:var(--rush)}
+.tkt b{display:block;font-weight:700;font-size:15px;line-height:1.3}.tkt small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.tko{border:0;background:#fff;color:var(--purtext);font:inherit;font-weight:700;font-size:13.5px;border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.tko:hover{background:var(--pur2)}
+.tkmore{display:inline-block;margin-top:14px;color:var(--purtext);font-weight:700;font-size:14px;text-decoration:none}
+.tke{margin:0;color:var(--mute)}
+.hsec{margin-top:4px}
+.hlook .alerts{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:0}
+.hlook .alert{padding:10px 12px;gap:10px;box-shadow:none;border:1px solid var(--edge);border-radius:14px;align-items:center}
+.hlook .alert:hover{border-color:#cfdaec;box-shadow:none}
+.hlook .alert b{font-size:14px;line-height:1.3}.hlook .alert small{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hlook .alert .ai{width:34px;height:34px;flex:none}
+.hrail{display:grid;gap:20px}
+.hrail>.clockc{margin:0;background:var(--card);box-shadow:var(--sh);border:1px solid var(--edge);border-radius:20px}
+.cnav{display:flex;gap:6px}.cnav button{width:36px;height:36px;border-radius:10px;border:0;background:var(--panel);font-size:18px;line-height:1;cursor:pointer;color:var(--ink)}.cnav button:hover{background:var(--pur2)}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px 2px;text-align:center;margin-bottom:16px}
+.cgrid b{font-size:12px;color:var(--mute);font-weight:600;padding:4px 0}
+.cd{position:relative;aspect-ratio:1;border:0;background:none;border-radius:50%;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;display:grid;place-items:center;min-height:0;max-width:38px;width:100%;justify-self:center;padding:0;font-variant-numeric:tabular-nums}
+.cd:hover{background:var(--panel)}
+.cd.now{color:var(--purtext);box-shadow:inset 0 0 0 1.5px var(--pur)}
+.cd.on{background:var(--pur);color:#fff;box-shadow:none}
+.cd.has::after{content:'';position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--org)}
+.agh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid var(--line);padding-top:14px;margin-bottom:10px}.agh h3{font-size:16px}.agh span{font-size:13px;color:var(--mute);font-weight:600}
+.ag{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.ag li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start}
+.ag li.empty{display:block;padding:4px 0}
+.agt{font-size:12.5px;color:var(--mute);font-weight:600;padding-top:10px;font-variant-numeric:tabular-nums}
+.age{display:grid;gap:1px;text-align:left;border:0;border-radius:14px;padding:9px 12px;cursor:pointer;font:inherit;color:var(--ink);background:var(--pur2);transition:filter .15s}
+.age:hover{filter:brightness(.97)}
+.age.k-drop{background:#fff1d9}.age.k-due{background:var(--panel)}
+.age b{font-size:14px;line-height:1.3}.age small{font-size:12.5px;color:var(--mute)}
+.age .avs{margin-top:5px}.age .av{width:22px;height:22px;font-size:8.5px}
+.hlow{margin-top:28px;display:grid;gap:20px}
+.hlow .dash{margin:0}.hlow .goals{margin:0}
+.hdash{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)!important}
+@media(max-width:1380px){.hm{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:'main' 'rail' 'look';gap:0}.hrail{margin-bottom:24px}.hrail{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.hrail>.clockc{grid-column:1/-1}}
+@media(max-width:1000px){.hcards{grid-template-columns:repeat(2,minmax(0,1fr))}.hdash{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:760px){.hrail{grid-template-columns:minmax(0,1fr)}.hcards{gap:12px}.hc{padding:15px 14px 14px;gap:10px}.hcv b{font-size:28px}.hci{width:32px;height:32px}
+ .tk li{grid-template-columns:auto minmax(0,1fr);padding:12px}.tk .tko{grid-column:2;justify-self:start;min-height:36px;padding:6px 12px}
+ #side nav a.on{background:var(--pur2);color:var(--purtext);box-shadow:none}
+ #top .me small#merole{display:block;font-size:11px;font-weight:600;color:var(--mute);padding-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:118px}}
 </style>
 </head>
 <body>
 <div id="app">
 <aside id="side">
  <a class="brand" href="#welcome" title="Shop Command front page"><span class="logo"><i></i><i></i><i></i><i></i></span>Shop Command</a>
+ <div class="sprof" id="sprof"></div>
  <div class="navh">Workspace</div>
  <nav>
   <a href="#home"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></svg><span>Home</span></a>
@@ -1065,19 +1210,20 @@ select{color-scheme:only light}select option,select optgroup{background:#fff;col
   <a href="#reports"><svg viewBox="0 0 24 24"><path d="M3.5 20.5h17M6.5 17v-6M11.5 17V6.5M16.5 17v-9"/></svg><span>Reports</span></a>
   <a href="#commission"><svg viewBox="0 0 24 24"><path d="M18.5 5.5l-13 13"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg><span>Commissions</span></a>
   <a href="#books"><svg viewBox="0 0 24 24"><path d="M5 4.5h11.5a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2z"/><path d="M5 17.5a2 2 0 0 1 2-2h11.5M9 8.5h6M9 11.5h4"/></svg><span>Accounting</span></a>
+  <a href="#auto"><svg viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/></svg><span>Automations</span></a>
   <a href="#team"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.2 6.5-6.2s6.5 2.6 6.5 6.2M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2c1.8.7 3 2.9 3 5.8"/></svg><span>Team</span></a>
   <a href="#access"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Employee access</span></a>
   <a href="#settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Settings</span></a>
   <a href="#custom"><svg viewBox="0 0 24 24"><path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/></svg><span>Customize</span></a>
  </nav>
- <div class="side-foot">Prototype with sample jobs and staff. Switch the account at the top right to try each level. Changes stay in this browser.<button id="reset" data-act="reset">Reset sample data</button></div>
+ <div class="side-foot">Prototype with sample jobs and staff. Switch the account under your name to try each level. Changes stay in this browser.<button id="reset" data-act="reset">Reset sample data</button></div>
 </aside>
 <div id="main">
  <header id="top">
   <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" type="search" placeholder="Search jobs, customers, job number" aria-label="Search jobs"></div>
   <a id="clock" class="clk" href="#time" hidden></a>
   <button id="bell" class="bell" data-act="updates" aria-label="Updates"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5h4"/></svg><span id="belln" hidden></span></button>
-  <div class="me"><span id="meav"></span><label><small>Signed in as (demo)</small><select id="me" aria-label="Signed in as (demo)"></select></label></div>
+  <div class="me"><span id="meav"></span><label><select id="me" aria-label="Signed in as (demo)"></select><small id="merole"></small></label></div>
   <button class="btn" id="newbtn" data-act="new">+<span class="newlbl"> New job</span></button>
  </header>
  <main id="view"></main>
@@ -1100,6 +1246,9 @@ const fmtD=s=>s?parse(s).toLocaleDateString(undefined,{weekday:'short',month:'sh
 const fmtDY=s=>s?parse(s).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'—';
 const rel=s=>{if(!s)return '';const n=diff(s);return n<0?`${-n}d late`:n===0?'Today':n===1?'Tomorrow':n<7?parse(s).toLocaleDateString(undefined,{weekday:'long'}):fmtD(s)};
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'};
+const PHQ=matchMedia('(max-width:760px)');
+function placeMe(){const me=document.querySelector('.me'),sp=$('#sprof'),top=$('#top');if(!me||!sp||!top)return;if(PHQ.matches){if(me.parentNode!==top)top.insertBefore(me,$('#newbtn'))}else if(me.parentNode!==sp)sp.appendChild(me)}
+PHQ.addEventListener('change',placeMe);
 const greet=()=>{const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'};
 
 const seedPeople=[
@@ -1122,10 +1271,10 @@ const stages=[
 const stations=[{id:'latex',n:'Latex printer',st:'print'},{id:'solvent',n:'Solvent printer',st:'print'},{id:'lam',n:'Laminator',st:'finish'},{id:'plotter',n:'Plotter',st:'finish'}];
 const typeN={wrap:'Wrap',sign:'Sign',graphics:'Graphics'},typeP={wrap:'Wraps',sign:'Signs',graphics:'Graphics'};
 const bays=['Bay 1','Bay 2','Bay 3'];
-const P=id=>people.find(p=>p.id===id)||people[0];
+const P=id=>id==='auto'?AUTOP:people.find(p=>p.id===id)||people[0];
 const can=k=>{const p=P(state.me);if(k==='grant')return p.acct!=='employee';return perms[p.acct].includes(k)||(p.acct==='employee'&&!!(p.extra&&p.extra[k])&&!['team','settings'].includes(k))};
 const vis=()=>can('viewAll')?state.jobs:state.jobs.filter(j=>j.who.includes(state.me));
-const routes={estore:'sales',books:'money',pricing:'price',access:'grant',custom:'settings',follow:'sales',leads:'sales',commission:'money',command:'viewAll',team:'team',quotes:'sales',invoices:'sales',customers:'sales',reports:'reports',settings:'settings'};
+const routes={auto:'reports',estore:'sales',books:'money',pricing:'price',access:'grant',custom:'settings',follow:'sales',leads:'sales',commission:'money',command:'viewAll',team:'team',quotes:'sales',invoices:'sales',customers:'sales',reports:'reports',settings:'settings'};
 const allowed=r=>!routes[r]||can(routes[r]);
 const home=()=>'home';
 const money=n=>'$'+Math.round(n).toLocaleString();
@@ -1255,6 +1404,16 @@ function vCommand(h){
   const dn=j.check.filter(c=>c.d).length;
   return `<button class="bay" data-job="${j.id}"><span class="bn">${b}<span class="chip up">${sN(j.stage)}</span></span>${veh(j.kind,j.paint,j.accent)}<b>${esc(j.spec.Vehicle||j.title)}</b><small>${esc(j.cust)} · ${j.who.map(w=>esc(P(w).name.split(' ')[0])).join(', ')}</small><span class="bar2" title="${dn} of ${j.check.length} steps"><i style="width:${j.check.length?dn/j.check.length*100:0}%"></i></span></button>`}).join('');
  const v=act.reduce((t,j)=>t+(+j.price||0),0),d=act.reduce((t,j)=>t+(+j.dep||0),0);
+ const typeC=`<section class="cardx"><h2 class="sec">Jobs by type</h2>
+   <div class="donut"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="${R}" fill="none" style="stroke:var(--pur2)" stroke-width="15"/><g transform="rotate(-90 80 80)">${segs}</g></svg><div class="dc"><small>Total</small><b>${act.length}</b></div></div>
+   <div class="legend">${types.map(x=>`<span><i style="background:${x.c}"></i>${typeP[x.t]} ${x.n}</span>`).join('')}</div></section>`;
+ const pipeC=`<section class="cardx wide"><div class="ch"><h2 class="sec">Production pipeline</h2><a class="va" href="#board">Open board →</a></div>
+   <div class="vchart"><div class="yax"><span>${top}</span><span>${top/2}</span><span>0</span></div><div class="vbars">${stages.map(s=>{const c=cnt(s.id),n=soon(s.id);return `<button class="vcol" data-act="go" data-v="${s.id}" title="${s.n}: ${c} jobs, ${n} due within 7 days"><span class="pair"><i style="height:${c/top*100}%"></i><i class="l" style="height:${n/top*100}%"></i></span><small><span class="fl">${{proof:'Proof',finish:'Lam/cut'}[s.id]||s.n}</span><span class="sh">${shortN[s.id]}</span></small></button>`}).join('')}</div></div>
+   <div class="legend"><span><i style="background:var(--org)"></i>Jobs in stage</span><span><i style="background:var(--org2)"></i>Due within 7 days</span></div></section>`;
+ const bayC=`<section class="cardx"><div class="ch"><h2 class="sec">Install bays</h2><span class="chip n">${used} of ${bays.length} in use</span></div><div class="bays">${bayH}</div></section>`;
+ const actC=`<section class="cardx"><h2 class="sec">Latest activity</h2>
+  <ul class="feed act two">${feed.map(l=>`<li data-job="${l.j.id}">${l.cust?custAv(l.cust):av(l.who)}<div><b>${esc(l.cust||P(l.who).name)}</b> ${esc(l.text)}<small>#${l.j.id} ${esc(l.j.cust)} · ${ago(l.t)}</small></div></li>`).join('')}</ul></section>`;
+ if(h===2)return `${goalCard()}<div class="dash hdash">${pipeC}${typeC}</div>${bayC}${actC}`;
  return `<div class="vh"><h1>${h?'Home':'Dashboard'}</h1><p class="mute">${greet()}, ${esc(P(state.me).name.split(' ')[0])}. Here is the shop for ${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}.</p></div>
  <div class="kpis">${kpi('Active jobs',act.length,rush?rush+' rush':'',rush?'dn':'n')}${kpi('Due in 7 days',week.length,dueT?dueT+' today':'','n')}${kpi('Past due',late.length,late.length?'Needs attention':'On track',late.length?'dn':'up')}${kpi('Installs this week',inst.length,instT?instT+' today':'','up')}</div>
  ${can('sales')?salesKpis():''}
@@ -1794,9 +1953,7 @@ const cpAct=(a,v)=>{
  if(a==='cpre'){ui.ptab='order';ui.wore=v;ui.pot=null;ui.wo={};ui.wodone=null;ui.woerr=null;return true}
  if(a==='cpclr'){ui.pot=null;ui.wore=null;ui.wo={};ui.woerr=null;return true}
  if(a==='cpnew'){ui.wodone=null;ui.pot=null;ui.wore=null;ui.wo={};return true}
- if(a==='wq'){if(!can('sales'))return false;const w=worders().find(x=>x.id===v);if(!w)return false;const cid=w.kind==='store'?stCustFor(w):w.cid,id='Q-'+state.seq.q++,t=w.tid&&PT(w.tid)||w.kind==='store'&&PT(((w.lines||[])[0]||{}).tid),j=w.kind==='re'&&job(w.job);
-  state.quotes.unshift({id,cid,title:w.kind==='re'?w.title.replace(/^Reorder: /,'').replace(/\s*×\s*\d+$/,'')+`, reorder of ${nF(w.qty)}`:w.title,type:t&&typeN[t.ty]?t.ty:j?j.type:'sign',status:'draft',created:iso(today()),expires:off(30),items:woLines(w).map(l=>L(l.d,l.qty,l.price,l.u)),disc:0,tax:S().tax,notes:S().qterms,jobId:null,worder:w.id});
-  w.st='quoted';w.qid=id;ui.doc=['q',id];ui.cust=null;ui.open=null;ui.prev=false;return true}
+ if(a==='wq'){if(!can('sales'))return false;const w=worders().find(x=>x.id===v);if(!w)return false;const id=woQuote(w);ui.doc=['q',id];ui.cust=null;ui.open=null;ui.prev=false;return true}
  if(a==='wx'){if(!can('sales'))return false;const w=worders().find(x=>x.id===v);if(w)w.st='closed';return true}
  return undefined};
 const cpSubmit=f=>{
@@ -1940,6 +2097,224 @@ const ptInput=t=>{const id=t.id||'';
  if(t.dataset.pto){const [j,k]=t.dataset.pto.split('|'),o=tp.opts[+j];if(o)o[k]=k==='on'?(t.checked?1:0):t.value;save();keepFocus(t,render);return true}
  return true};
 
+/* ---------- automations: things Shop Command does by itself ---------- */
+const AUTOP={id:'auto',name:'Shop Command',role:'Automation',acct:'system',c:'#0749a6',active:false};
+const AUR=[
+ ['qfu','money','Quote not answered'],['qok','money','Quote approved'],['late','money','Late invoices'],['done','money','Install finished'],
+ ['proof','prod','Proof approved'],['stuck','prod','Job stuck'],['pickup','prod','Ready for pickup'],['store','prod','Online store order'],
+ ['tmrw','crew','Day before an install'],['stock','crew','Low material'],['clock','crew','Forgot to clock out'],
+ ['week','you','Monday summary']];
+const AUG=[['money','Money'],['prod','Production'],['crew','Crew and materials'],['you','For you']];
+const AUIC={qfu:'doc',qok:'check',late:'money',done:'cam',proof:'check',stuck:'bell',pickup:'box',store:'inbox',tmrw:'clip',stock:'box',clock:'bell',week:'chart'};
+const roleP=(re,acct)=>(people.find(p=>p.active&&re.test(p.role||''))||people.find(p=>p.active&&p.acct===(acct||'manager'))||people.find(p=>p.active&&p.acct==='owner')||people[0]).id;
+const AUOPT=()=>({qfu:{d1:3,d2:7,exp:30},qok:{dep:50,who:roleP(/design/i)},late:{d1:7,d2:14,d3:30},done:{rv:3,link:''},proof:{who:roleP(/print/i)},stuck:{d:3},pickup:{},
+ store:{who:roleP(/office|sales/i,'manager')},tmrw:{},stock:{day:5},clock:{at:'18:00'},week:{}});
+let AB=0;
+const AU=()=>{if(!state.auto)initAuto();return state.auto};
+const aOn=k=>AU().on[k]!==false;
+const aOpt=k=>{const a=AU();a.opt=a.opt||{};const d=AUOPT()[k]||{};a.opt[k]={...d,...(a.opt[k]||{})};return a.opt[k]};
+const aSeen=k=>!!AU().done[k];
+const aMark=k=>{AU().done[k]=AB?1:Date.now()};
+const mgrs=()=>people.filter(p=>p.active&&(p.acct==='owner'||p.acct==='manager')).map(p=>p.id);
+const owners=()=>people.filter(p=>p.active&&p.acct==='owner').map(p=>p.id);
+const aoList=()=>AU().outbox||(AU().outbox=[]);
+function aLog(r,text,go,to){AU().log.unshift({id:'al'+Date.now()+Math.random().toString(36).slice(2,5),t:Date.now(),r,text,go:go||'',to:to&&to.length?[...new Set(to)]:null});if(AU().log.length>200)AU().log.length=200}
+function aMail(o){const l=aoList();if(o.key&&l.some(x=>x.key===o.key))return;l.unshift({id:'ao'+Date.now()+Math.random().toString(36).slice(2,5),t:Date.now(),...o})}
+function aTodo(to,text,job){if(!to)return;state.todos.unshift({id:'td'+(state.seq.td++),to,by:'auto',text,due:off(0),job:job||null,t:Date.now(),done:null})}
+const jLog=(j,text)=>j.log.unshift({who:'auto',text,t:Date.now()});
+function etMailX(tid,k,id){const t=ET(tid),r=etCtx(k,id);if(!r)return null;const tt=t||{subj:'',body:''};return {to:r.c.email||'',cid:r.c.id||'',subj:etFill(tt.subj,r.x),body:etFill(tt.body,r.x),c:r.c}}
+const qSent=q=>q.sentAt||parse(q.created).getTime();
+const atClock=(dayMs,hm)=>{const [h,m]=String(hm||'18:00').split(':').map(Number),d=new Date(dayMs);d.setHours(h||0,m||0,0,0);return d.getTime()};
+const monOf=d=>{const x=new Date(d);x.setHours(0,0,0,0);const w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x};
+
+/* quote approved: make the job (shared with the Quote page button) */
+function qToJob(q,who,stage){const id=Math.max(...state.jobs.map(x=>x.id))+1,tp=typeN[q.type]?q.type:Object.keys(typeN)[0];
+ state.jobs.push({id,price:calc(q).total,dep:0,title:q.title||'Untitled job',cust:cName(q.cid),cid:q.cid,type:tp,stage:stage||'intake',station:null,due:off(14),install:null,time:null,dropoff:null,dtime:null,bay:null,rush:false,paint:null,accent:null,kind:'van',run:null,who:[...new Set(who)],spec:{},check:(checks[tp]||[]).map(c=>({t:c,d:c==='Proof approved'})),files:[],notes:[],log:[{who:who[0]==='auto'?'auto':state.me,text:`Created from quote ${q.id}`,t:Date.now()}]});
+ q.status='converted';q.jobId=id;return id}
+/* store order: make the customer and the draft quote (shared with the Make the quote button) */
+function woQuote(w){const cid=w.kind==='store'?stCustFor(w):w.cid,id='Q-'+state.seq.q++,t=w.tid&&PT(w.tid)||w.kind==='store'&&PT(((w.lines||[])[0]||{}).tid),j=w.kind==='re'&&job(w.job);
+ state.quotes.unshift({id,cid,title:w.kind==='re'?w.title.replace(/^Reorder: /,'').replace(/\s*×\s*\d+$/,'')+`, reorder of ${nF(w.qty)}`:w.title,type:t&&typeN[t.ty]?t.ty:j?j.type:'sign',status:'draft',created:iso(today()),expires:off(30),items:woLines(w).map(l=>L(l.d,l.qty,l.price,l.u)),disc:0,tax:S().tax,notes:S().qterms,jobId:null,worder:w.id});
+ w.st='quoted';w.qid=id;return id}
+
+const AUF={
+ qfu(){const o=aOpt('qfu'),now=Date.now();
+  state.quotes.filter(q=>q.status==='sent').forEach(q=>{const d=Math.floor((now-qSent(q))/864e5),lv=d>=o.exp?3:d>=o.d2?2:d>=o.d1?1:0;if(!lv)return;
+   const k=`qfu:${q.id}:${lv}`;if(aSeen(k))return;for(let i=1;i<=lv;i++)aMark(`qfu:${q.id}:${i}`);if(AB)return;
+   if(lv===3){q.status='expired';aoDrop('q:'+q.id);aLog('qfu',`Marked quote ${q.id} (${cName(q.cid)}) as expired after ${d} days with no answer`,'r:quotes');return}
+   const m=etMailX('qfu','q',q.id);if(!m)return;if(lv===2)m.subj='Second follow-up: '+m.subj;
+   aMail({key:'q:'+q.id,r:'qfu',k:'q',ref:q.id,...m,title:`${lv===2?'Second follow-up':'Follow-up'} on quote ${q.id}`,sub:`${cName(q.cid)} · ${money(calc(q).total)} · sent ${d} days ago`});
+   aLog('qfu',`Wrote ${lv===2?'a second':'a'} follow-up for quote ${q.id} (${cName(q.cid)}), ready to send`,'r:follow')})},
+ qok(){const o=aOpt('qok');
+  state.quotes.filter(q=>q.status==='approved'&&!q.jobId).forEach(q=>{const k='qok:'+q.id;if(aSeen(k))return;aMark(k);if(AB)return;
+   const des=people.find(p=>p.id===o.who&&p.active)?o.who:roleP(/design/i),jid=qToJob(q,[des],'design'),j=job(jid);jLog(j,`Job made by itself when quote ${q.id} was approved`);
+   let dv='';const dep=Math.max(0,Math.min(100,+o.dep||0));
+   if(dep>0){const T=calc(q).total,amt=r2(T*dep/100);dv=newInv({cid:q.cid,title:`Deposit: ${q.title||'your project'}`,jobId:jid,items:[L(`${dep}% deposit for ${q.title||'your project'} (quote ${q.id})`,1,amt)],disc:0,tax:0,due:off(7),dep:1});
+    jLog(j,`Made deposit invoice ${dv}`);const m=etMailX('inv','i',dv);if(m)aMail({key:'i:'+dv,r:'qok',k:'i',ref:dv,...m,mark:1,title:`Deposit invoice ${dv}`,sub:`${cName(q.cid)} · ${money2(amt)}`})}
+   aTodo(des,`Start the design for #${jid} ${j.title} (${j.cust})`,jid);
+   aLog('qok',`Quote ${q.id} was approved: made job #${jid}${dv?`, deposit invoice ${dv}`:''} and gave the design to ${fN(P(des).name)}`,'j:'+jid,[des])})},
+ late(){const o=aOpt('late'),lv3=[+o.d1||7,+o.d2||14,+o.d3||30];
+  state.invoices.filter(v=>invSt(v)==='overdue').forEach(v=>{const d=-diff(v.due),lv=d>=lv3[2]?3:d>=lv3[1]?2:d>=lv3[0]?1:0;if(!lv)return;
+   const k=`late:${v.id}:${lv}`;if(aSeen(k))return;for(let i=1;i<=lv;i++)aMark(`late:${v.id}:${i}`);if(AB)return;
+   const m=etMailX('rem','i',v.id);if(!m)return;const pre=['','Reminder','Second reminder','Final notice'][lv];
+   m.subj=`${pre}: invoice ${v.id}`;if(lv===2)m.body=m.body.replace(/\n\n/,`\n\nWe sent a reminder about this last week and haven't seen the payment yet.\n\n`);
+   if(lv===3)m.body=m.body.replace(/\n\n/,`\n\nThis invoice is now ${d} days past due. Please pay the balance this week or call us to set up a plan, so we can keep your account open.\n\n`);
+   aoDrop('i:'+v.id);aMail({key:'i:'+v.id,r:'late',k:'i',ref:v.id,...m,title:`${pre} for invoice ${v.id}`,sub:`${cName(v.cid)} · ${money2(balOf(v))} due · ${d} days late`});
+   aLog('late',`Wrote the ${pre.toLowerCase()} for invoice ${v.id} (${cName(v.cid)}, ${d} days late)`,'r:follow',lv===3?owners():null)})},
+ done(){const o=aOpt('done'),now=Date.now();
+  state.jobs.filter(j=>j.stage==='done'&&(j.install||(j.inst&&j.inst.done))).forEach(j=>{const k='done:'+j.id;if(aSeen(k))return;aMark(k);if(AB)return;
+   const inv=state.invoices.filter(v=>v.jobId===j.id),dep=inv.filter(v=>v.dep),other=inv.filter(v=>!v.dep);let id='';
+   if(!other.length){const q=state.quotes.find(x=>x.jobId===j.id),items=q?q.items.map(i=>({...i})):[L(j.title,1,+j.price||0)],tax=q?q.tax:S().tax,disc=q?q.disc:0;
+    const dsum=dep.reduce((t,v)=>t+calc(v).total,0)||(+j.dep||0);if(dsum>0)items.push(L(dep.length?`Less deposit (${dep.map(v=>v.id).join(', ')})`:'Less deposit received',1,-r2(dsum/(1+Math.max(0,+tax||0)/100))));
+    id=newInv({cid:j.cid||'',title:j.title,jobId:j.id,items,disc,tax});jLog(j,`Made the final invoice ${id}`);const m=etMailX('inv','i',id);
+    if(m)aMail({key:'i:'+id,r:'done',k:'i',ref:id,...m,mark:1,title:`Final invoice ${id}`,sub:`${j.cust} · ${money2(calc(state.invoices.find(v=>v.id===id)).total)}`})}
+   aLog('done',`#${j.id} ${j.title} is finished${id?`: made the final invoice ${id}, ready to send`:''}`,'j:'+j.id)});
+  state.jobs.filter(j=>j.stage==='done'&&aSeen('done:'+j.id)&&!aSeen('rv:'+j.id)).forEach(j=>{const at=AU().done['done:'+j.id];if(at===1){aMark('rv:'+j.id);return}if(now-at<(+o.rv||0)*864e5)return;aMark('rv:'+j.id);if(AB)return;
+   const c=C(j.cid);if(!c)return;const link=(o.link||'').trim();
+   aMail({key:'rv:'+j.id,r:'done',k:'j',ref:String(j.id),cid:c.id,to:c.email||'',subj:`Thank you from ${shopN()}`,body:`Hi ${fN(c.contact||c.name)},\n\nThank you for choosing ${shopN()} for ${j.title}. We hope you love how it turned out.\n\n${link?`If you have a minute, a quick review helps a small shop like ours a lot:\n${link}\n\n`:'If you have a minute, a quick review on Google helps a small shop like ours a lot.\n\n'}Thanks again,\n${shopN()}`,title:`Thank-you and review request`,sub:`${j.cust} · ${j.title}`});
+   aLog('rv',`Wrote a thank-you and review request for ${j.cust}`,'r:follow')})},
+ proof(){const o=aOpt('proof');
+  state.jobs.forEach(j=>{const p=lastProof(j);if(!p||p.st!=='approved')return;const k=`pa:${j.id}:${p.v}`;if(aSeen(k))return;aMark(k);if(AB)return;
+   if(!['intake','design','proof','ready'].includes(j.stage))return;const pr=people.find(x=>x.id===o.who&&x.active)?o.who:roleP(/print/i);
+   move(j,'print');if(j.log[0]){j.log[0].who='auto';j.log[0].p=1}if(!j.who.includes(pr))j.who.push(pr);
+   aTodo(pr,`Print #${j.id} ${j.title}: the customer approved proof v${p.v}`,j.id);
+   aLog('proof',`${j.cust} approved proof v${p.v}: moved #${j.id} to Print and put it on ${fN(P(pr).name)}'s day`,'j:'+j.id,[pr])})},
+ stuck(){const o=aOpt('stuck'),now=Date.now(),lim=(+o.d||3)*864e5;
+  state.jobs.filter(j=>j.stage!=='done').forEach(j=>{const e=j.log.find(l=>/^Moved from|^Created|^Job made/.test(l.text)),t=e?e.t:null;if(!t||now-t<lim)return;
+   const k=`stk:${j.id}:${j.stage}:${t}`;if(aSeen(k))return;aMark(k);if(AB)return;const d=Math.floor((now-t)/864e5);
+   aLog('stuck',`#${j.id} ${j.title} has been in ${sN(j.stage)} for ${d} days`,'j:'+j.id,mgrs())})},
+ pickup(){state.jobs.filter(j=>j.stage==='done'&&!j.install&&!(j.inst&&j.inst.done)).forEach(j=>{const k='pu:'+j.id;if(aSeen(k))return;aMark(k);if(AB)return;
+   const m=etMailX('pickup','j',j.id);if(!m)return;aMail({key:'pu:'+j.id,r:'pickup',k:'j',ref:String(j.id),...m,title:`Ready for pickup: #${j.id}`,sub:`${j.cust} · ${j.title}`});
+   aLog('pickup',`#${j.id} ${j.title} is done: wrote the pickup email to ${j.cust}`,'r:follow')})},
+ store(){const o=aOpt('store');
+  worders().filter(w=>w.kind==='store'&&w.st==='new').forEach(w=>{const k='so:'+w.id;if(aSeen(k))return;aMark(k);if(AB)return;
+   const qid=woQuote(w),q=state.quotes.find(x=>x.id===qid),who=people.find(p=>p.id===o.who&&p.active)?o.who:roleP(/office|sales/i,'manager');
+   aTodo(who,`Check and send quote ${qid} for ${cName(q.cid)} (online store order ${w.id})`);
+   aLog('store',`Online store order ${w.id}: ${C(q.cid)&&C(q.cid).notes==='Came from the online store.'?'added the customer and ':''}made quote ${qid} for ${cName(q.cid)}, handed to ${fN(P(who).name)}`,'r:quotes',[who])})},
+ tmrw(){const tm=off(1);
+  state.jobs.filter(j=>j.install===tm&&j.stage!=='done').forEach(j=>{const k=`tm:${j.id}:${j.install}`;if(aSeen(k))return;aMark(k);if(AB)return;
+   const c=custOf(j),m=etMailX('inst','j',j.id);if(m)aMail({key:'tm:'+j.id,r:'tmrw',k:'j',ref:String(j.id),...m,title:`Install reminder: #${j.id}`,sub:`${j.cust} · tomorrow${j.time?' at '+j.time:''}`});
+   const crew=j.who.filter(p=>/install/i.test(P(p).role||''));const to=crew.length?crew:j.who;const where=(c&&c.addr)||'address on the job';
+   to.forEach(p=>aTodo(p,`Tomorrow${j.time?' '+j.time:''}: install ${j.title} for ${j.cust} at ${where}. Check the notes and the route on Installs.`,j.id));
+   aLog('tmrw',`Install tomorrow for ${j.cust}: wrote the customer reminder and told ${to.map(p=>fN(P(p).name)).join(', ')}`,'r:installs',to)})},
+ stock(){const o=aOpt('stock'),now=new Date();
+  state.stock.filter(s=>stSt(s)!=='ok'&&!s.req&&!onOrder(s.id)&&!inDraft(s.id)).forEach(s=>{const k=`low:${s.id}:${s.qty}`;if(aSeen(k))return;aMark(k);if(AB)return;
+   s.req={by:'auto',t:Date.now(),qty:Math.max(1,s.min*2-s.qty),note:'Running low, added by itself'};aLog('stock',`${s.n} is ${stSt(s)==='out'?'out':'low'} (${s.qty} left): put it on the order list`,'r:stock',null)});
+  if(now.getDay()!==(+o.day)||now.getHours()<8)return;const k='po:'+dKey();if(aSeen(k))return;aMark(k);if(AB)return;
+  const list=state.stock.filter(s=>(stSt(s)!=='ok'||(s.req&&!s.req.po))&&!onOrder(s.id)&&!inDraft(s.id));if(!list.length)return;const touched=new Set();
+  list.forEach(s=>{const vd=s.vendor||'No vendor yet';let p=state.pos.find(x=>x.st==='draft'&&x.vendor===vd);if(!p){p={id:'PO-'+state.seq.po++,vendor:vd,st:'draft',created:iso(today()),eta:null,items:[]};state.pos.push(p)}if(!p.items.some(i=>i.sid===s.id))p.items.push({sid:s.id,qty:Math.max(1,s.req&&+s.req.qty||0,s.min*2-s.qty),cost:+s.cost||0});touched.add(p)});
+  touched.forEach(p=>{const lines=p.items.map(i=>{const s=state.stock.find(x=>x.id===i.sid)||{n:'Item',u:'each'};return `- ${i.qty} ${plU(s.u||'each',+i.qty)} of ${s.n}`}).join('\n');
+   aMail({key:'po:'+p.id,r:'stock',k:'po',ref:p.id,to:'',cid:'',subj:`Order from ${shopN()} (${p.id})`,body:`Hi,\n\nPlease send us the following:\n\n${lines}\n\nPlease confirm the price and when it will arrive.\n\nThanks,\n${shopN()}`,title:`Order email to ${p.vendor}`,sub:`${p.id} · ${p.items.length} item${p.items.length>1?'s':''}`})});
+  aLog('stock',`Friday order: made ${touched.size} draft order${touched.size>1?'s':''} and wrote the supplier email${touched.size>1?'s':''}`,'r:stock',people.filter(p=>p.active&&(p.acct==='owner'||p.acct==='manager')).map(p=>p.id))},
+ clock(){const o=aOpt('clock'),now=Date.now();
+  state.time.filter(t=>!t.e).forEach(t=>{const end=atClock(t.s,o.at);if(!(t.s<end&&now>end))return;const k='co:'+t.id;if(aSeen(k))return;aMark(k);if(AB)return;
+   const was=`${fmtD(iso(new Date(t.s)))} ${tmS(t.s)} to now`;t.e=end;t.ed={by:'auto',t:now,was,r:'Forgot to clock out. Clocked out at closing time'};t.flag=1;
+   aLog('clock',`${P(t.who).name} forgot to clock out on ${fmtD(iso(new Date(t.s)))}: clocked out at ${tmS(end)}. Check the time.`,'r:time',mgrs())})},
+ week(){const now=new Date(),mon=monOf(now),start=new Date(mon);start.setHours(7,0,0,0);if(now<start)return;const wk=iso(mon),k='wk:'+wk;if(aSeen(k))return;aMark(k);
+  const a=AU();a.sum=a.sum||[];if(!a.sum.some(s=>s.wk===wk)){a.sum.unshift(weekSum(mon));a.sum.length=Math.min(a.sum.length,8)}
+  if(AB)return;aLog('week',`Your summary for last week is ready`,'r:auto',owners())}};
+
+function weekSum(mon){const lm=new Date(mon);lm.setDate(lm.getDate()-7);const a=iso(lm),b=iso(new Date(mon.getTime()-864e5)),ne=new Date(mon);ne.setDate(ne.getDate()+6);const c=iso(mon),e=iso(ne);
+ const inR=(d,x,y)=>d&&d>=x&&d<=y;
+ const sales=state.invoices.filter(v=>v.sent&&inR(v.issued,a,b)).reduce((t,v)=>t+calc(v).total,0);
+ let mi=0;state.invoices.forEach(v=>(v.pay||[]).forEach(p=>{if(inR(p.date,a,b))mi+=+p.amt||0}));
+ const un=state.invoices.filter(v=>v.sent&&balOf(v)>0.005),od=un.filter(v=>invSt(v)==='overdue');
+ const inst=state.jobs.filter(j=>inR(j.install,c,e)).sort((x,y)=>x.install<y.install?-1:1).map(j=>({id:j.id,t:j.title,c:j.cust,d:j.install,tm:j.time||''}));
+ return {wk:c,from:a,to:b,t:Date.now(),sales,mi,un:un.reduce((t,v)=>t+balOf(v),0),unN:un.length,odN:od.length,od:od.reduce((t,v)=>t+balOf(v),0),inst,
+  done:state.jobs.filter(j=>inR(j.doneAt,a,b)).length,qs:state.quotes.filter(q=>inR(q.created,a,b)).length}}
+
+function aoDrop(key){const l=aoList(),i=l.findIndex(x=>x.key===key);if(i>=0)l.splice(i,1)}
+function initAuto(){
+ const on={};AUR.forEach(([k])=>on[k]=true);
+ state.auto={on,opt:{},log:[],done:{},outbox:[],since:Date.now(),runs:{}};
+ AB=1;try{AUR.forEach(([k])=>{try{AUF[k]()}catch(e){}})}finally{AB=0}
+ /* a little history so the page is not empty: real items from the sample shop */
+ const a=state.auto,q=state.quotes.find(x=>x.status==='sent'&&C(x.cid));
+ if(q){const m=etMailX('qfu','q',q.id);if(m){aMail({key:'q:'+q.id,r:'qfu',k:'q',ref:q.id,...m,title:`Follow-up on quote ${q.id}`,sub:`${cName(q.cid)} · ${money(calc(q).total)}`});aoList()[0].t=Date.now()-2*36e5;a.log.unshift({id:'al0',t:Date.now()-2*36e5,r:'qfu',text:`Wrote a follow-up for quote ${q.id} (${cName(q.cid)}), ready to send`,go:'r:follow',to:null})}}
+ const v=state.invoices.find(x=>invSt(x)==='overdue'&&C(x.cid));
+ if(v){const m=etMailX('rem','i',v.id);if(m){aMail({key:'i:'+v.id,r:'late',k:'i',ref:v.id,...m,subj:`Reminder: invoice ${v.id}`,title:`Reminder for invoice ${v.id}`,sub:`${cName(v.cid)} · ${money2(balOf(v))} due · ${-diff(v.due)} days late`});aoList()[0].t=Date.now()-36e5;a.log.unshift({id:'al1',t:Date.now()-36e5,r:'late',text:`Wrote a reminder for invoice ${v.id} (${cName(v.cid)}, ${-diff(v.due)} days late)`,go:'r:follow',to:null})}}
+ if(a.sum&&a.sum[0])a.log.push({id:'al2',t:a.sum[0].t-6e4,r:'week',text:'Your summary for last week is ready',go:'r:auto',to:owners()});
+ a.log.sort((x,y)=>y.t-x.t);
+}
+/* run everything that is on; returns true when something changed */
+function autoRun(){if(!state||!state.jobs)return false;const a=AU(),before=JSON.stringify([a.log.length,a.outbox.length,a.done&&Object.keys(a.done).length]);
+ AUR.forEach(([k])=>{if(!aOn(k))return;try{AUF[k]()}catch(e){console.warn('automation',k,e)}});
+ a.last=Date.now();
+ const changed=JSON.stringify([a.log.length,a.outbox.length,Object.keys(a.done).length])!==before;if(changed)save();return changed}
+setInterval(()=>{try{if(!state)return;if(autoRun()){const ae=document.activeElement;if(!ae||!/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))render()}}catch(e){}},60000);
+
+/* ready-to-send emails, shown on Follow-ups */
+function aoRow(x){const open=ui.aoopen===x.id,R=(AUR.find(r=>r[0]===x.r)||[0,0,'Automation'])[2];
+ return `<article class="fu ao${open?' open':''}"><button class="fuh" data-act="aoopen" data-v="${esc(x.id)}" aria-expanded="${open}"><span class="chip b">${esc(R)}</span><span class="grow"><b>${esc(x.title)}</b><small>${esc(x.sub||'')} · written ${ago(x.t)}</small></span><span class="fua">${open?'Close':'Look it over'}</span></button>
+ ${open?`<div class="fub"><label class="f">To<input id="ao-to" type="email" value="${esc(x.to||'')}" placeholder="${x.k==='po'?'Supplier email':'name@example.com'}"></label>
+  <label class="f">Subject<input id="ao-subj" value="${esc(x.subj)}"></label><textarea id="ao-body" class="fum" rows="10" aria-label="Message">${esc(x.body)}</textarea>
+  <div class="acts"><a class="btn" id="ao-go" href="${esc(mHref(x))}" data-act="aosend" data-v="${esc(x.id)}">Open in my email app</a><button class="pill" data-act="aocopy" data-v="${esc(x.id)}">Copy</button><button class="pill" data-act="aoskip" data-v="${esc(x.id)}">Don't send</button>${x.k==='q'||x.k==='i'?`<button class="linkb" data-doc="${x.k}:${esc(x.ref)}">Open ${x.k==='q'?'quote':'invoice'}</button>`:x.k==='j'?`<button class="linkb" data-job="${esc(x.ref)}">Open job</button>`:x.k==='po'?'<a class="va" href="#stock" data-act="stab" data-v="po">Open orders</a>':''}</div>
+  <p class="note-s">Written by the "${esc(R)}" automation. In the full version it sends by itself.</p></div>`:''}</article>`}
+function aoSent(x,how){const l=aoList(),i=l.indexOf(x);if(i<0)return;l.splice(i,1);
+ if(['q','i','j','c'].includes(x.k)&&x.cid){mlog().unshift({k:x.k,id:String(x.ref),cid:x.cid,tid:'',subj:x.subj,to:x.to,how,by:state.me,t:Date.now(),auto:x.r});const c=C(x.cid);if(c&&!c.email&&/\S+@\S+/.test(x.to||''))c.email=x.to.trim()}
+ if(x.mark&&x.k==='i'){const v=state.invoices.find(y=>y.id===x.ref);if(v&&!v.sent){v.sent=true;v.issued=iso(today())}}
+ if(x.k==='j'){const j=job(+x.ref);if(j)log(j,`Emailed the customer: ${x.subj}`)}
+ if(x.key&&/^[qi]:/.test(x.key)){state.fu=state.fu||{};state.fu[x.key]={t:Date.now(),how:'email',by:state.me,title:x.title}}
+ aLog(x.r,`${fN(P(state.me).name)} sent "${x.subj}"`,'',null);save()}
+function aoAct(a,v,el){
+ if(a==='aoopen'){ui.aoopen=ui.aoopen===v?null:v;return true}
+ const x=aoList().find(y=>y.id===v);
+ if(a==='aosend'){if(!x)return false;setTimeout(()=>{aoSent(x,'email');ui.aoopen=null;render()},60);return false}
+ if(a==='aocopy'){if(!x)return false;const txt=`To: ${x.to||''}\nSubject: ${x.subj}\n\n${x.body}`;try{navigator.clipboard.writeText(txt).then(()=>{el.textContent='Copied';aoSent(x,'copy');setTimeout(()=>{ui.aoopen=null;render()},700)},()=>{el.textContent='Press Ctrl+C';const b=$('#ao-body');if(b)b.select()})}catch(e){}return false}
+ if(a==='aoskip'){if(!x)return false;aoList().splice(aoList().indexOf(x),1);aLog(x.r,`${fN(P(state.me).name)} chose not to send "${x.subj}"`,'',null);ui.aoopen=null;save();return true}
+ if(a==='autog'){if(!can('settings'))return false;const A=AU();A.on[v]=!aOn(v);aLog(v,`${fN(P(state.me).name)} turned ${A.on[v]?'on':'off'} "${(AUR.find(r=>r[0]===v)||[])[2]}"`,'',null);if(A.on[v])autoRun();save();return true}
+ if(a==='auall'){if(!can('settings'))return false;const A=AU(),to=v==='on';AUR.forEach(([k])=>A.on[k]=to);if(to)autoRun();save();return true}
+ if(a==='aurun'){autoRun();ui.aurun=Date.now();return true}
+ if(a==='ausum'){ui.ausum=v;return true}
+ return undefined}
+function aoInput(t){const id=t.id||'';
+ if(id==='ausum'){ui.ausum=t.value;render();return true}
+ if(/^ao-(to|subj|body)$/.test(id)){const x=aoList().find(y=>y.id===ui.aoopen);if(!x)return true;x[id.slice(3)]=t.value;const g=$('#ao-go');if(g)g.href=mHref(x);save();return true}
+ const m=id.match(/^au-(\w+)-(\w+)$/);if(m){if(!can('settings'))return true;const o=aOpt(m[1]),k=m[2];
+  if(k==='link'||k==='at')o[k]=t.value;else if(k==='who'||k==='day')o[k]=k==='day'?+t.value:t.value;else{const n=parseFloat(t.value);if(!isNaN(n)&&n>=0)o[k]=Math.min(365,Math.round(n))}save();return true}
+ return false}
+
+/* the Automations page */
+function vAuto(){const A=AU(),ed=can('settings'),now=Date.now(),on=AUR.filter(([k])=>aOn(k)).length,wk=A.log.filter(x=>now-x.t<7*864e5&&!/ (turned|chose|sent ")/.test(x.text)).length,ob=aoList().length;
+ const num=(r,k,w)=>`<input id="au-${r}-${k}" class="aun" type="text" inputmode="numeric" value="${esc(aOpt(r)[k])}" aria-label="${esc(w)}"${ed?'':' disabled'}>`;
+ const pick=(r,k,w)=>`<select id="au-${r}-${k}" class="aus" aria-label="${esc(w)}"${ed?'':' disabled'}>${people.filter(p=>p.active).map(p=>`<option value="${p.id}"${aOpt(r)[k]===p.id?' selected':''}>${esc(fN(p.name))}</option>`).join('')}</select>`;
+ const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+ const D={
+  qfu:`Email a follow-up ${num('qfu','d1','Days before the first follow-up')} days after a quote is sent and another at ${num('qfu','d2','Days before the second follow-up')} days. Mark it expired at ${num('qfu','exp','Days before the quote expires')} days.`,
+  qok:`Make the job, make a ${num('qok','dep','Deposit percent')} % deposit invoice and give the design to ${pick('qok','who','Designer')}.`,
+  late:`Write reminders at ${num('late','d1','First reminder, days late')}, ${num('late','d2','Second reminder, days late')} and ${num('late','d3','Final notice, days late')} days late, each one firmer. The owners get a flag at the last one.`,
+  done:`Make the final invoice, minus the deposit, and write the email. ${num('done','rv','Days before the review request')} days later, write a thank-you that asks for a review.<label class="aul">Review link <input id="au-done-link" type="url" value="${esc(aOpt('done').link)}" placeholder="Your Google review link"${ed?'':' disabled'}></label>`,
+  proof:`Move the job to Print and put it at the top of ${pick('proof','who','Print person')}'s day.`,
+  stuck:`Tell the managers when a job sits in the same step for ${num('stuck','d','Days in one step')} days.`,
+  pickup:`When a job with no install is marked done, write the email telling the customer it's ready to pick up.`,
+  store:`Add the customer, make the quote from the order, and give it to ${pick('store','who','Salesperson')} to check and send.`,
+  tmrw:`Write the customer a reminder, and give the installers a to-do with the address, the time and a pointer to the route.`,
+  stock:`Put anything low or out on the order list. Every <select id="au-stock-day" class="aus" aria-label="Order day"${ed?'':' disabled'}>${days.map((d,i)=>`<option value="${i}"${+aOpt('stock').day===i?' selected':''}>${d}</option>`).join('')}</select>, make the orders and write the email to each supplier.`,
+  clock:`At <input id="au-clock-at" class="aut" type="time" value="${esc(aOpt('clock').at)}" aria-label="Closing time"${ed?'':' disabled'}> closing time, clock out anyone still on the clock and flag it for a manager.`,
+  week:`Every Monday morning, write a one-page summary of last week for the owners: sales, money in, unpaid invoices and this week's installs.`};
+ const card=([k,,n])=>{const ru=A.log.filter(x=>x.r===k&&!/ (turned|chose|sent ")/.test(x.text)),last=ru[0],o=aOn(k);
+  return `<article class="au${o?' on':''}"><div class="auh"><span class="auic">${AUSV[AUIC[k]]}</span><h3>${esc(n)}</h3><button class="sosw${o?' on':''}" role="switch" aria-checked="${o}" data-act="autog" data-v="${k}" aria-label="${esc(n)}"${ed?'':' disabled'}><i></i></button></div>
+  <p class="aud">${D[k]}</p><small class="aum">${o?(last?`Last ran ${ago(last.t)} · ${ru.length} time${ru.length>1?'s':''} so far`:'On. Nothing to do yet.'):'Off'}</small></article>`};
+ const s=(A.sum||[]).find(x=>x.wk===ui.ausum)||(A.sum||[])[0];
+ const sum=s&&can('money')?`<section class="cardx ausum"><div class="ch"><h2 class="sec" style="margin:0">Monday summary <span>week of ${fmtD(s.from)}</span></h2>${(A.sum||[]).length>1?`<select id="ausum" aria-label="Pick a week">${A.sum.map(x=>`<option value="${x.wk}"${x.wk===s.wk?' selected':''}>Week of ${fmtD(x.from)}</option>`).join('')}</select>`:''}</div>
+  <div class="aust"><div><small>Sales</small><b>${money(s.sales)}</b></div><div><small>Money in</small><b>${money(s.mi)}</b></div><div><small>Unpaid</small><b>${money(s.un)}</b><em>${s.unN} invoice${s.unN!==1?'s':''}${s.odN?`, ${s.odN} late`:''}</em></div><div><small>Jobs finished</small><b>${s.done}</b><em>${s.qs} quote${s.qs!==1?'s':''} made</em></div></div>
+  <h3 class="auh3">Installs this week <span>${s.inst.length}</span></h3>${s.inst.length?`<ul class="auin">${s.inst.slice(0,8).map(i=>`<li><b>${esc(fmtD(i.d))}${i.tm?' · '+esc(i.tm):''}</b><span>${esc(i.c)}: ${esc(i.t)}</span></li>`).join('')}</ul>`:'<p class="empty">No installs on the calendar this week.</p>'}</section>`:'';
+ const act=A.log.slice(0,25);
+ return `<div class="vh ch"><div><h1>Automations</h1><p class="mute">Things Shop Command does by itself. ${ed?'Turn each one on or off and set the timing.':'Only the owner can change these.'}</p></div>${ed?`<div class="acts" style="margin:0"><button class="pill" data-act="aurun">${ui.aurun&&now-ui.aurun<4000?'Checked just now':'Check now'}</button></div>`:''}</div>
+ <div class="kpis own four">${kpi('Turned on',`${on} of ${AUR.length}`)}${kpi('Done this week',wk)}${kpi('Emails ready to send',ob,ob?'Open':'',ob?'n':'')}${kpi('Last check',A.last?ago(A.last):'not yet')}</div>
+ ${ob&&can('sales')?`<a class="aubar" href="#follow"><b>${ob} email${ob>1?'s are':' is'} written and waiting for you</b><span>Open Follow-ups →</span></a>`:''}
+ <p class="aunote"><b>How they run for now:</b> while Shop Command is open on any computer or phone, it checks every minute, and emails wait on Follow-ups for one tap. Once Shop Command is live, they run all day and send by themselves.</p>
+ <div class="auw"><div>${AUG.map(([g,gn])=>`<h2 class="sec">${gn}</h2><div class="aug">${AUR.filter(r=>r[1]===g).map(card).join('')}</div>`).join('')}</div>
+ <aside>${sum}<section class="cardx"><h2 class="sec">What happened <span>${A.log.length}</span></h2>${act.length?`<ul class="aulog">${act.map(x=>`<li>${x.go?`<button data-act="updgo" data-v="${esc(x.go)}">`:'<div>'}<span class="auli">${AUSV[AUIC[x.r]]||AUSV.bell}</span><span><b>${esc(x.text)}</b><small>${ago(x.t)}</small></span>${x.go?'</button>':'</div>'}</li>`).join('')}</ul>`:'<p class="empty">Nothing yet.</p>'}</section></aside></div>`}
+const AUSV={doc:'<svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M14 3.5V8h4M9.5 12h5M9.5 15.5h5"/></svg>',
+ check:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.2 9.5"/></svg>',
+ money:'<svg viewBox="0 0 24 24"><path d="M12 3.5v17M16.5 7.5c-.6-1.6-2.3-2.5-4.5-2.5-2.6 0-4.5 1.3-4.5 3.3 0 4.7 9.5 2.4 9.5 7.3 0 2-2 3.4-5 3.4-2.4 0-4.3-1-5-2.8"/></svg>',
+ cam:'<svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
+ bell:'<svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5h4"/></svg>',
+ box:'<svg viewBox="0 0 24 24"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/></svg>',
+ inbox:'<svg viewBox="0 0 24 24"><path d="M3.5 13.5 6 5.5h12l2.5 8V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="M3.5 13.5H8l1.5 2.5h5l1.5-2.5h4.5"/></svg>',
+ clip:'<svg viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9 4.5V3.5h6v1M8.5 12.5l2.5 2.5 4.5-5"/></svg>',
+ chart:'<svg viewBox="0 0 24 24"><path d="M3.5 20.5h17M6.5 17v-6M11.5 17V6.5M16.5 17v-9"/></svg>',
+ bolt:'<svg viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/></svg>'};
 /* ---------- front page: what Shop Command is, with sample accounts to try ---------- */
 const WCK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const WIC={
@@ -2404,7 +2779,7 @@ function mailBox(){const el=$('#mail');if(!el)return;const m=ui.mail;
 function mRecord(how){const m=ui.mail;if(!m)return;
  const c=C(m.cid);if(c&&!c.email&&/\S+@\S+/.test(m.to))c.email=m.to.trim();
  mlog().unshift({k:m.k,id:m.id,cid:m.cid,tid:m.tid,subj:m.subj,to:m.to,how,by:state.me,t:Date.now()});
- const mk=mMark(m);if(mk&&m.mark){if(m.k==='q')mk[1].status='sent';else mk[1].sent=true}
+ const mk=mMark(m);if(mk&&m.mark){if(m.k==='q'){mk[1].status='sent';mk[1].sentAt=Date.now()}else mk[1].sent=true}
  if(m.k==='j'){const j=job(+m.id);if(j)log(j,`Emailed the customer: ${m.subj||'(no subject)'}`)}
  save()}
 /* editor, on Customize > Emails */
@@ -2664,7 +3039,7 @@ function portalSubmit(f){
 }
 
 /* ---------- round 4: planner, installs, check-in, machines, follow-ups, leads, gallery, time off, commissions, profit, goals ---------- */
-const fN=n=>String(n||'').replace(/^Dr\.\s*/,'').split(' ')[0];
+const fN=n=>n==='Shop Command'?n:String(n||'').replace(/^Dr\.\s*/,'').split(' ')[0];
 const ymNow=()=>iso(today()).slice(0,7);
 const tmin=s=>{const m=/(\d+):(\d+)\s*(AM|PM)/i.exec(s||'');if(!m)return 9999;let h=+m[1]%12;if(/pm/i.test(m[3]))h+=12;return h*60+ +m[2]};
 const mapQ=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
@@ -3065,7 +3440,7 @@ function fuItems(){
  state.leads.filter(l=>l.st==='new'&&now-l.t>4*36e5).forEach(l=>{const h=Math.round((now-l.t)/36e5);out.push({key:'l:'+l.id,kind:'Lead',ic:'up',title:`${l.name}${l.company?', '+l.company:''} · ${l.kind}`,c:{contact:l.name,phone:l.phone,email:l.email},age:h/24,sub:`asked ${h<48?h+' hours':Math.round(h/24)+' days'} ago, no reply yet`,lead:l.id,
   text:`Hi ${fN(l.name)}, this is ${meF()} from ${shopN()}. Thanks for your request about ${l.kind.toLowerCase()}${l.veh?' for your '+l.veh:''}. When is a good time for a quick call to go over it?`,
   subj:`Your ${l.kind.toLowerCase()} request`,email:`Hi ${fN(l.name)},\n\nThanks for reaching out to ${shopN()} about ${l.kind.toLowerCase()}${l.veh?' for your '+l.veh:''}.\n\nTo get you an accurate price, could you send a few photos and any logo files you have? Or reply with a good time to call.\n\nThanks,\n${P(state.me).name}\n${shopN()}`})});
- return out;
+ {const ok=new Set(state.auto?aoList().map(x=>x.key):[]);return out.filter(x=>!ok.has(x.key))}
 }
 const careDue=()=>{const out=[],now=today();
  state.wraps.forEach(w=>{const age=(now-parse(w.inst))/864e5,end=new Date(parse(w.inst));end.setFullYear(end.getFullYear()+w.warr);const toEnd=(end-now)/864e5,c=C(w.cid)||{contact:w.cust},yrs=Math.round(age/365*10)/10;
@@ -3096,7 +3471,8 @@ function vFollow(){
   <section class="cardx" style="margin-top:24px"><h2 class="sec">Wraps on file <span>${state.wraps.length} · added when a wrap job is finished</span></h2>
   <div class="scroll"><table class="ptab wt"><thead><tr><th>Customer and vehicle</th><th>Film</th><th>Installed</th><th>Warranty until</th><th>Age</th></tr></thead><tbody>${state.wraps.slice().sort((a,b)=>a.inst<b.inst?1:-1).map(w=>{const e=new Date(parse(w.inst));e.setFullYear(e.getFullYear()+w.warr);const y=yrsOf(w),lim=w.warr<=3?3:6;
    return `<tr><td><b>${esc(w.cust)}</b><small>${esc(w.veh)}</small></td><td>${esc(w.film)}</td><td>${fmtDY(w.inst)}</td><td class="${e<today()?'late':''}">${fmtDY(iso(e))}</td><td><span class="agebar"><i style="width:${Math.min(100,y/lim*100)}%;background:${y>lim*.75?'var(--rush)':y>lim*.5?'var(--org)':'var(--ok)'}"></i></span>${y<1?Math.round(y*12)+' mo':y.toFixed(1)+' yr'}</td></tr>`}).join('')}</tbody></table></div></section>`}
- return head+`${items.map(fuRow).join('')||'<p class="empty">Nothing is waiting. Nice.</p>'}
+ const ob=state.auto?aoList():[];
+ return head+`${ob.length?`<h2 class="sec">Written by automations <span>${ob.length} ready to send</span></h2>${ob.map(aoRow).join('')}<h2 class="sec" style="margin-top:26px">Waiting on customers <span>${items.length}</span></h2>`:''}${items.map(fuRow).join('')||'<p class="empty">Nothing is waiting. Nice.</p>'}
  ${recent.length?`<h2 class="sec" style="margin-top:28px">Followed up this week <span>${recent.length}</span></h2><ul class="list">${recent.map(([k,v])=>`<li class="li" style="cursor:default"><span class="chip up">${v.how==='text'?'Texted':'Emailed'}</span><span class="grow"><b>${esc(v.title||k)}</b><small>${esc(P(v.by).name)} · ${ago(v.t)}</small></span></li>`).join('')}</ul>`:''}`;
 }
 
@@ -3271,7 +3647,7 @@ function featAlerts(a){
  teamAlerts(a);
  bkAlert(a);
  if(can('sales')){const nl=state.leads.filter(l=>l.st==='new');if(nl.length)a.push(['#leads','up',`${nl.length} new lead${nl.length>1?'s':''}`,nl.slice(0,2).map(l=>l.company||l.name).join(', '),ICO.inbox]);
-  const fu=fuItems().filter(x=>!(state.fu[x.key]&&Date.now()-state.fu[x.key].t<RULES.snooze*864e5)).length+careDue().length;if(fu)a.push(['#follow','o',`${fu} follow-up${fu>1?'s':''} to send`,'Quotes, proofs, invoices and wrap care',ICO.bell])}
+  const fu=fuItems().filter(x=>!(state.fu[x.key]&&Date.now()-state.fu[x.key].t<RULES.snooze*864e5)).length+careDue().length+(state.auto?aoList().length:0);if(fu)a.push(['#follow','o',`${fu} follow-up${fu>1?'s':''} to send`,'Quotes, proofs, invoices and wrap care',ICO.bell])}
  if(can('edit')){const p=state.off.filter(o=>o.st==='pending');if(p.length){const cl=p.filter(o=>offClash(o).length).length;a.push(['#time','o',`${p.length} time-off request${p.length>1?'s':''}`,cl?`${cl} clash${cl>1?'':'es'} with an install`:p.map(o=>fN(P(o.who).name)).join(', '),ICO.cal])}}
 }
 function featMove(j,st){
@@ -3280,6 +3656,7 @@ function featMove(j,st){
  else j.doneAt=null;
 }
 function featAct(a,v,el){
+ {const r=aoAct(a,v,el);if(r!==undefined)return r}
  {const r=wAct(a,v,el);if(r!==undefined)return r}
  {const r=etAct(a,v,el);if(r!==undefined)return r}
  {const r=bkAct(a,v,el);if(r!==undefined)return r}
@@ -3341,7 +3718,8 @@ function featAct(a,v,el){
 }
 const featChange=t=>{
  if(t.dataset&&(t.dataset.bks!=null||t.dataset.bkm)||/^bk-/.test(t.id||''))return true;
- if(t.id&&/^(pt|tq|po|pte|ptt|pto|wo|pm|cm|et|ml|so|sc)-/.test(t.id)&&t.id!=='wo-files')return true;
+ if(t.id&&/^(pt|tq|po|pte|ptt|pto|wo|pm|cm|et|ml|so|sc|ao|au)-/.test(t.id)&&t.id!=='wo-files')return true;
+ if(t.id==='ausum')return true;
  if(t.name==='sc-how'||t.dataset&&(t.dataset.so||t.dataset.sot||t.dataset.sod))return true;
  if(czChange(t))return true;
  if(grantChange(t))return true;
@@ -3359,6 +3737,7 @@ const featChange=t=>{
  if(t.id==='gl-sales'||t.id==='gl-jobs'){render();return true}
  return false};
 const featInput=t=>{
+ if(aoInput(t))return true;
  if(stInput(t))return true;
  if(etInput(t))return true;
  if(bkInput(t))return true;
@@ -3634,6 +4013,7 @@ function updatesFor(me){
  state.time.forEach(t=>{if(t.who===me&&t.ed&&t.ed.by!==me)u.push({t:t.ed.t,who:t.ed.by,txt:`changed your time for ${fmtD(iso(new Date(t.s)))}: ${tmS(t.s)} to ${t.e?tmS(t.e):'now'}${t.ed.r?` (${t.ed.r})`:''}`,go:'r:time'})});
  Object.entries(P(me).extra||{}).forEach(([k,x])=>{if(x.by!==me)u.push({t:x.t,who:x.by,txt:`gave you access: ${(PERML.find(y=>y[0]===k)||[k,k])[1].toLowerCase()}`,go:'r:home'})});
  if(can('sales'))state.leads.forEach(l=>{if(l.st==='new')u.push({t:l.t,cust:l.company||l.name,txt:`sent a quote request: ${l.kind}`,go:'r:leads'})});
+ (state.auto?state.auto.log:[]).forEach(x=>{if(x.to&&x.to.includes(me))u.push({t:x.t,cust:'Shop Command:',txt:x.text,go:x.go||'r:auto'})});
  portalUpdates(u);
  return u.filter(x=>x.t>cut&&x.t<=Date.now()+6e4).sort((a,b)=>b.t-a.t).slice(0,40)}
 const unseen=()=>{const s=(state.seen||{})[state.me]||0;return updatesFor(state.me).filter(x=>x.t>s).length};
@@ -3798,7 +4178,7 @@ const MI={"command": "<svg viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"3.5\" width
 const SALES=['quotes','invoices','customers','leads','follow'];
 const MORE=[['In the shop',[['huddle','Shop today','To-dos, opening and closing checklists, shop board'],['today','My day','Your jobs, mentions and installs this week'],['floor','Shop floor','What each printer and laminator is working on'],['installs','Installs','Today’s install route and install checklists'],['checkin','Vehicle check-in','Photos and damage notes when a vehicle drops off'],['plan','Wrap planner','Panels, film and rolls for a wrap'],['proofs','Proofs','Send proofs and see what customers said'],['gallery','Gallery','Photos of finished work']]],
  ['People and time',[['time','Time clock','Clock in, timesheets and time off'],['team','Team','People and account levels']]],
- ['Business',[['command','Dashboard','Numbers and alerts for the whole shop'],['reports','Reports','Sales, money in and job profit by month'],['commission','Commissions','What each salesperson earned'],['books','Accounting','Send invoices, customers and payments to QuickBooks or Xero']]],
+ ['Business',[['command','Dashboard','Numbers and alerts for the whole shop'],['reports','Reports','Sales, money in and job profit by month'],['commission','Commissions','What each salesperson earned'],['books','Accounting','Send invoices, customers and payments to QuickBooks or Xero'],['auto','Automations','Things Shop Command does by itself']]],
  ['Setup',[['settings','Settings','Shop name, tax, price list and wording'],['custom','Customize','Job types, stages, machines, lists, colors']]]];
 const MOREOF=Object.fromEntries(MORE.flatMap(g=>g[1].map(x=>[x[0],1])));
 const navOf=r=>SALES.includes(r)?'quotes':MOREOF[r]||r==='more'?'more':r;
@@ -3828,9 +4208,57 @@ function homeYou(){const all=nextFor(state.me).filter(x=>x.ic!=='bell'),l=all.sl
  return `<div class="hyou">${clockCard()}<section class="cardx hnext"><div class="ch"><h2 class="sec">Next for you ${all.length?`<span>${all.length}</span>`:''}</h2><a class="va" href="#today">My day →</a></div>
  ${l.length?`<ol class="nx sm">${l.map((x,i)=>`<li class="${x.hot?'hot':''}"><span class="nn">${i+1}</span><span class="nt"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span>
   ${x.act?`<button class="btn${x.ok?' okb':''}" data-act="${x.act}" data-v="${esc(x.v)}">${x.ok?CHK:''}${esc(x.b)}</button>`:x.job?`<button class="btn ghostb" data-job="${x.job}">${esc(x.b)}</button>`:`<a class="btn ghostb" href="${x.href}">${esc(x.b)}</a>`}</li>`).join('')}</ol>`:`<p class="mute" style="margin:0">Nothing waiting on you right now.</p>`}</section></div>`}
-function vHome(){return vCommand(1)}
+const HIC={jobs:'<svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="4.5" height="16" rx="1.5"/><rect x="9.75" y="4" width="4.5" height="10" rx="1.5"/><rect x="16" y="4" width="4.5" height="13" rx="1.5"/></svg>',
+ due:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+ inst:'<svg viewBox="0 0 24 24"><path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3.5v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>',
+ money:'<svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2.5-1.5-2 1.5-1.5-1.5-1.5 1.5-2-1.5L6 20.5z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg>',
+ me:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l3 3 5-6"/></svg>'};
+const homeEvents=()=>{const ev=[];vis().forEach(j=>{if(j.install&&j.stage!=='done')ev.push({d:j.install,k:'install',l:'Install',time:j.time,j});if(j.dropoff&&j.stage!=='done')ev.push({d:j.dropoff,k:'drop',l:'Drop-off',time:j.dtime,j});if(j.stage!=='done'&&j.due&&j.due!==j.install)ev.push({d:j.due,k:'due',l:'Due',time:'',j})});return ev};
+function homeRail(){
+ const ev=homeEvents(),t=iso(today()),sel=ui.hday||t,now=today();
+ const m0=new Date(now.getFullYear(),now.getMonth()+(ui.hmon||0),1),dim=new Date(m0.getFullYear(),m0.getMonth()+1,0).getDate();
+ const has=new Set(ev.map(e=>e.d));
+ const cells=[...Array(m0.getDay())].map(()=>'<span></span>').join('')+[...Array(dim)].map((_,i)=>{const d=iso(new Date(m0.getFullYear(),m0.getMonth(),i+1));
+  return `<button class="cd${d===t?' now':''}${d===sel?' on':''}${has.has(d)?' has':''}" data-act="hday" data-v="${d}" aria-label="${esc(fmtD(d))}${has.has(d)?', has work':''}"${d===sel?' aria-pressed="true"':''}>${i+1}</button>`}).join('');
+ const day=ev.filter(e=>e.d===sel).sort((a,b)=>tmin(a.time)-tmin(b.time)||(a.k<b.k?-1:1));
+ const dl=sel===t?'Today':diff(sel)===1?'Tomorrow':parse(sel).toLocaleDateString(undefined,{weekday:'long'});
+ return `<aside class="hrail">
+ ${clockCard()}
+ <section class="cardx hcal"><div class="ch"><h2 class="sec">${m0.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</h2><span class="cnav"><button data-act="hmon" data-v="-1" aria-label="Previous month">‹</button><button data-act="hmon" data-v="1" aria-label="Next month">›</button></span></div>
+  <div class="cgrid"><b>S</b><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b>${cells}</div>
+  <div class="agh"><h3>${dl}</h3><span>${parse(sel).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${day.length} item${day.length===1?'':'s'}</span></div>
+  <ul class="ag">${day.map(e=>`<li><span class="agt">${esc(e.time||(e.k==='due'?'Due':'Any time'))}</span><button class="age k-${e.k}" data-job="${e.j.id}"><b>${esc(e.j.title)}</b><small>${e.l} · ${esc(e.j.cust)}</small><span class="avs">${e.j.who.slice(0,3).map(av).join('')}</span></button></li>`).join('')||'<li class="empty">Nothing booked this day.</li>'}</ul>
+  <a class="va" href="#schedule">Full schedule →</a></section>
+ <section class="cardx hann"><div class="ch"><h2 class="sec">Shop board</h2><a class="va" href="#huddle">See all →</a></div>
+  <ul class="feed">${state.ann.slice(0,3).map(a=>`<li>${av(a.who)}<div><b>${esc(P(a.who).name)}</b> ${esc(a.text)}<small>${ago(a.t)}</small></div></li>`).join('')||'<li class="empty">No notes posted yet.</li>'}</ul></section>
+ </aside>`}
+function vHome(){
+ const me=state.me,p=P(me),first=fN(p.name),act=vis().filter(j=>j.stage!=='done');
+ const late=act.filter(j=>diff(j.due)<0),week=act.filter(j=>{const n=diff(j.due);return n>=0&&n<=6}),inst=act.filter(j=>j.install&&diff(j.install)>=0&&diff(j.install)<=6);
+ const pc=(a,b)=>b?Math.round(a/b*100):0;
+ const prod=act.filter(j=>['print','finish','install'].includes(j.stage)).length,near=week.filter(j=>['finish','install'].includes(j.stage)).length,ready=inst.filter(j=>j.stage==='install').length;
+ const hc=(cl,href,ic,t,v,sub,a,b,flag)=>`<a class="hc ${cl}" href="${href}"><span class="hct"><span>${t}</span><span class="hci">${HIC[ic]}</span></span><span class="hcv"><b>${v}</b>${flag?`<span class="hcf">${flag}</span>`:''}</span><span class="hcb" role="img" aria-label="${pc(a,b)} percent"><i style="width:${pc(a,b)}%"></i></span><span class="hcs"><span>${sub}</span><span>${pc(a,b)}%</span></span></a>`;
+ let c4;
+ if(can('sales')){const un=state.invoices.filter(v=>['sent','partial','overdue'].includes(invSt(v))),od=un.filter(v=>invSt(v)==='overdue').length,owe=un.reduce((t,v)=>t+balOf(v),0);
+  const ym=iso(today()).slice(0,7),coll=state.invoices.flatMap(v=>v.pay).filter(x=>x.date.slice(0,7)===ym).reduce((t,x)=>t+(+x.amt||0),0);
+  c4=hc('c4','#invoices','money','Money owed to you',money(owe),`${money(coll)} paid this month`,coll,coll+owe,od?od+' overdue':'')}
+ else{const mine=state.jobs.filter(j=>j.who.includes(me)&&j.stage!=='done'),tot=mine.reduce((t,j)=>t+j.check.length,0),dn=mine.reduce((t,j)=>t+j.check.filter(c=>c.d).length,0);
+  c4=hc('c4','#today','me','Your jobs',mine.length,`${dn} of ${tot} steps done`,dn,tot,'')}
+ const all=nextFor(me).filter(x=>x.ic!=='bell'),l=all.slice(0,5);
+ const tasks=`<section class="cardx htk"><div class="ch"><h2 class="sec">Today's tasks ${all.length?`<span>${all.length}</span>`:''}</h2><a class="va" href="#today">My day →</a></div>
+ ${l.length?`<ul class="tk">${l.map(x=>`<li class="k-${x.ic}${x.hot?' hot':''}">${x.act?`<button class="tkc" data-act="${x.act}" data-v="${esc(x.v)}" aria-label="${esc(x.b)}" title="${esc(x.b)}">${CHK}</button>`:`<span class="tkc ic" aria-hidden="true">${HI[x.ic]||''}</span>`}
+  <span class="tkt"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span>${x.job?`<button class="tko" data-job="${x.job}">Open</button>`:x.href?`<a class="tko" href="${x.href}">${esc(x.b)}</a>`:''}</li>`).join('')}</ul>${all.length>l.length?`<a class="tkmore" href="#today">${all.length-l.length} more in My day</a>`:''}`:`<p class="tke">Nothing waiting on you right now. New work shows up here as it lands.</p>`}</section>`;
+ const al=alertsRow(0);
+ return `<div class="hm"><div class="hmain">
+ <header class="hhead"><p>${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1>${greet()}, ${esc(first)}</h1></header>
+ <div class="hcards">${hc('c1','#board','jobs','Jobs in progress',act.length,`${prod} in production`,prod,act.length,'')}${hc('c2','#schedule','due','Due in 7 days',week.length,`${near} almost done`,near,week.length,late.length?late.length+' past due':'')}${hc('c3','#installs','inst','Installs this week',inst.length,`${ready} ready to go`,ready,inst.length,'')}${c4}</div>
+ ${tasks}
+ </div>${homeRail()}${al?`<div class="hlook"><h2 class="sec hsec">Needs a look</h2>${al}</div>`:''}</div>
+ <div class="hlow">${vCommand(2)}</div>`}
 const homeAct=(a,v,el)=>{
  if(a==='hmore'){ui.hmore=!ui.hmore;return true}
+ if(a==='hday'){ui.hday=v;return true}
+ if(a==='hmon'){ui.hmon=(ui.hmon||0)+(+v);return true}
  if(a==='hstep'){const [id,i]=v.split('|'),j=job(+id),c=j&&j.check[+i];if(!c||!can('check'))return false;c.d=true;log(j,`Checked “${c.t}”`);return true}
  return undefined};
 
@@ -3884,7 +4312,7 @@ const teAct=(a,v)=>{if(a==='tedit'){if(!can('edit'))return false;ui.tedit=v||nul
  if(a==='tenow'){if(!can('edit'))return false;const t=state.time.find(x=>x.id===v);if(!t||t.e)return false;const was=`${fmtD(iso(new Date(t.s)))} ${tmS(t.s)} to now`;t.e=Date.now();t.ed={by:state.me,t:Date.now(),was,r:'Clocked out by '+fN(P(state.me).name)};ui.tedit=null;return true}
  return undefined};
 
-const views={estore:vEstore,books:vBooks,pricing:vPricing,access:vAccess,home:vHome,more:vMore,custom:vCustom,huddle:vHuddle,plan:vPlan,installs:vInstalls,checkin:vCheckin,follow:vFollow,leads:vLeads,gallery:vGallery,commission:vComm,command:vCommand,board:vBoard,today:vToday,schedule:vSchedule,floor:vFloor,team:vTeam,quotes:vQuotes,invoices:vInvoices,customers:vCustomers,proofs:vProofs,time:vTime,stock:vStock,reports:vReports,settings:vSettings};
+const views={auto:vAuto,estore:vEstore,books:vBooks,pricing:vPricing,access:vAccess,home:vHome,more:vMore,custom:vCustom,huddle:vHuddle,plan:vPlan,installs:vInstalls,checkin:vCheckin,follow:vFollow,leads:vLeads,gallery:vGallery,commission:vComm,command:vCommand,board:vBoard,today:vToday,schedule:vSchedule,floor:vFloor,team:vTeam,quotes:vQuotes,invoices:vInvoices,customers:vCustomers,proofs:vProofs,time:vTime,stock:vStock,reports:vReports,settings:vSettings};
 const fmtNote=t=>esc(t).replace(/@(\w+)/g,'<span class="at">@$1</span>');
 const extOf=n=>(n.split('.').pop()||'file').toUpperCase().slice(0,4);
 
@@ -3956,6 +4384,7 @@ function modal(){
 
 function render(){
  applyCust();
+ if(state&&state.jobs){try{autoRun()}catch(e){console.warn(e)}}
  document.body.classList.toggle('pmode',!!(ui.portal||ui.req||ui.store||ui.welcome));
  if(ui.portal||ui.req||ui.store||ui.welcome){$('#view').innerHTML=ui.welcome?vWelcome():ui.req?vRequest():ui.store?vStore():vPortal();const dr=$('#drawer');dr.hidden=true;dr.innerHTML='';const mo=$('#modal');mo.hidden=true;mo.innerHTML='';ui.mail=null;mailBox();document.body.style.overflow='';save();return}
  const r=ui.route;
@@ -3963,9 +4392,9 @@ function render(){
  {const sd=document.getElementById('side'),on=sd&&sd.querySelector('nav a.on');if(on&&sd.scrollWidth>sd.clientWidth+4&&sd.dataset.at!==r){sd.dataset.at=r;const a=on.getBoundingClientRect(),b=sd.getBoundingClientRect();if(a.left<b.left+8||a.right>b.right-8)sd.scrollLeft+=a.left-b.left-(b.width-a.width)/2}}
  $('#navadmin').hidden=!can('reports')&&!can('grant');
  $('#navsales').hidden=!can('sales');
- $('#me').innerHTML=people.filter(p=>p.active).map(p=>`<option value="${p.id}">${esc(p.name)} · ${acctN[p.acct]}</option>`).join('')+'<option value="__out">Sign out (front page)</option>';
+ $('#me').innerHTML=people.filter(p=>p.active).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')+'<option value="__out">Sign out (front page)</option>';
  $('#newbtn').hidden=!can('create');
- $('#meav').innerHTML=av(state.me);
+ $('#meav').innerHTML=av(state.me);{const mr=$('#merole');if(mr)mr.textContent=[P(state.me).role,acctN[P(state.me).acct]].filter(Boolean).join(' · ');placeMe()}
  {const ck=clockOf(state.me),cl=$('#clock');cl.hidden=!ck;cl.innerHTML=ck?`<i></i><span>On the clock</span><b data-since="${ck.s}">${hm(Date.now()-ck.s)}</b>`:''}
  if(['home','command','today','huddle'].includes(r))markSeen();
  const b=$('.board'),sl=b?b.scrollLeft:0;
@@ -4029,13 +4458,11 @@ function act(a,v,el){
  case 'addline':doc().items.push(L('',1,0));break;
  case 'rmline':doc().items.splice(+v,1);break;
  case 'prev':ui.prev=!ui.prev;break;
- case 'qsend':doc().status='sent';break;
+ case 'qsend':{const d=doc();d.status='sent';d.sentAt=Date.now();break}
  case 'qok':doc().status='approved';break;
  case 'qno':doc().status='declined';break;
  case 'qdraft':doc().status='draft';break;
- case 'qjob':{const q=doc();if(q.jobId)break;const id=Math.max(...state.jobs.map(x=>x.id))+1,tp=typeN[q.type]?q.type:Object.keys(typeN)[0];
-  state.jobs.push({id,price:calc(q).total,dep:0,title:q.title||'Untitled job',cust:cName(q.cid),cid:q.cid,type:tp,stage:'intake',station:null,due:off(14),install:null,time:null,dropoff:null,dtime:null,bay:null,rush:false,paint:null,accent:null,kind:'van',run:null,who:[state.me],spec:{},check:checks[tp].map(c=>({t:c,d:c==='Proof approved'})),files:[],notes:[],log:[{who:state.me,text:`Created from quote ${q.id}`,t:Date.now()}]});
-  q.status='converted';q.jobId=id;ui.doc=null;ui.open=id;break}
+ case 'qjob':{const q=doc();if(q.jobId)break;const id=qToJob(q,[state.me]);ui.doc=null;ui.open=id;break}
  case 'qinv':{const q=doc(),id=newInv({cid:q.cid,title:q.title,jobId:q.jobId,items:q.items.map(i=>({...i})),disc:q.disc,tax:q.tax});ui.doc=['i',id];ui.prev=false;break}
  case 'jinv':{const jb=job(ui.open);if(!jb)return;const q=state.quotes.find(x=>x.jobId===jb.id),id=newInv({cid:jb.cid||'',title:jb.title,jobId:jb.id,items:q?q.items.map(i=>({...i})):[L(jb.title,1,+jb.price||0)],disc:q?q.disc:0,tax:q?q.tax:0,due:jb.install||off(14)});log(jb,`Created invoice ${id}`,1);ui.open=null;ui.doc=['i',id];ui.prev=false;break}
  case 'isend':doc().sent=true;break;
