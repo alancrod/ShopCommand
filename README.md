@@ -42,7 +42,7 @@ The sample shop is a complete template: every person has jobs, hours, to-dos and
 
 **Wraps and installs**
 - Price calculator: a tab for each kind of product (vehicle wrap, lettering and decals, banners, signs, window graphics, wall graphics, channel letters, magnets, T-shirts), and "Add a product type" for anything else you sell
-- Vehicle wrap pricing: 38 real vehicle models with panel sizes you can change, coverage (full, no roof, 3/4, half, sides and back), the roll layout and film used, then the price with your cost, profit and margin, add-ons, fleet discount, rush and shop hours, checked against your past wraps
+- Vehicle wrap pricing: 38 real vehicle models with panel sizes you can change, coverage (full, no roof, 3/4, half, sides and back), the film and rolls needed, then the price with your cost, profit and margin, add-ons, fleet discount, rush and shop hours, checked against your past wraps
 - Lettering pricing: each piece of lettering (name, phone, website, DOT numbers, logo and more) with its size, cut or printed, colors and detail, priced with weeding, setup and a minimum charge
 - Install app for the crew's phones: stops in order, directions, before and after photos, checklist and customer signature
 - Vehicle check-in: damage marked on a drawing of the vehicle, mileage, fuel, keys, photos, signature and a printable sheet
