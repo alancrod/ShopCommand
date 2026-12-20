@@ -35,7 +35,7 @@ The sample shop is a complete template: every person has jobs, hours, to-dos and
 - Your shop's name at the top of the menu; the owner clicks the pencil next to it to change it (the same name as in Settings)
 - Home: a greeting with today's date, a big time clock card next to it so people can clock in and out as they walk in, four soft colored cards with progress bars (jobs in progress, due in 7 days, installs this week, money owed or your own jobs), today's tasks with round checks to tick them off, things that need a look, and a side panel with your time clock, a month calendar with each day's installs, drop-offs and due dates, and the shop board. Goals, the production pipeline, install bays and latest activity sit below.
 - Job board by production stage (drag and drop), with rush, type and crew filters; arrows move it sideways and empty stages fold into narrow strips
-- Job panel with specs, checklist, files, proofs, time logged, crew and team chat
+- Job panel: a progress bar of the stages with a one-tap "Move to the next step" button, a due-date badge, call, text and email buttons for the customer, due, install, bay and station cards, rush and "On hold" (with the reason), and tabs for the job, chat, files, time and materials, money and history
 - My day for each person (your jobs, to-dos, mentions and installs), and a schedule of installs, drop-offs and due dates by week or by month. Drag a job to another day to reschedule it (press and hold on a phone): the crew gets a note, the job history records it, and Undo puts it back. If a customer cancels, drag it to "Waiting for a new date" until they pick one
 - Shop floor mode with big buttons for print, laminate and cut, plus a printer and cutter status board
 - Work orders and duplicate job
@@ -53,7 +53,7 @@ The sample shop is a complete template: every person has jobs, hours, to-dos and
 - Product prices: set how each product is priced once (by size, each, by length or by letter height), with quantity breaks, options, minimum order, setup fee, your cost and profit, right in its price calculator tab, and use them inside a quote
 - Customer page (a private link for each customer): approve proofs and quotes, see invoices and where each job stands, place an order with an estimated price from your product prices, order again from past jobs, see order history, and message the shop
 - Email templates: send quotes, invoices, proofs, install reminders and pickup notices from the right template with the customer's details filled in, open it in your email app or copy it, mark the quote or invoice as sent, and keep a record of every email. Edit the wording in Customize, Emails; follow-ups use the same templates.
-- Accounting: send invoices and customers to QuickBooks Online or Xero as import files, see what is new or changed since you last sent, untick anything to hold back, keep a history with undo, and work through payments to record. Owner only.
+- Your books are built in: invoices, payments, costs, profit and taxes all live in Shop Command, so you don't need QuickBooks or another bookkeeping app
 - Online store: a public page where customers pick products from your product prices, type a size and quantity, see the price, add to a cart and check out with pickup, delivery or install, artwork files and a needed-by date. Nothing is charged online; orders land on Quotes and one click makes the quote and the customer. Choose what is for sale, the wording and the delivery fee on the Online store page.
 - Online orders land on the Quotes page, where one click turns an order into a draft quote
 - Leads, and a "Get a quote" form for your website
@@ -86,7 +86,6 @@ The sample shop is a complete template: every person has jobs, hours, to-dos and
 - Read supplier PDF bills into expenses
 - Printed invoices and quotes in a clean, universal look with your colors and logo, a PAID stamp, a job site line, your own numbering, and several emails per customer
 - Lock the app with a password after a set idle time, and back up or restore all the shop's data to a file
-- Import from MyBooks, a desktop bookkeeping app, as an accounting choice
 
 ## Prototype limits
 
@@ -106,7 +105,7 @@ The sample shop is a complete template: every person has jobs, hours, to-dos and
 | ![Schedule by month](docs/screenshots/schedule-month.jpg) | ![Shop floor](docs/screenshots/shop-floor.jpg) |
 | ![Customer page: place an order](docs/screenshots/customer-order.jpg) | |
 | ![Email a customer](docs/screenshots/email-compose.jpg) | ![Email templates](docs/screenshots/email-templates.jpg) |
-| ![Accounting](docs/screenshots/accounting.jpg) | ![Accounting file preview](docs/screenshots/accounting-file.jpg) |
+| ![Job panel](docs/screenshots/job-panel.jpg) | ![Job on hold](docs/screenshots/job-panel-hold.jpg) |
 | ![Online store](docs/screenshots/online-store.jpg) | ![Store orders on Quotes](docs/screenshots/online-store-orders.jpg) |
 | ![Vehicle check-in](docs/screenshots/vehicle-check-in.jpg) | ![Follow-ups](docs/screenshots/follow-ups.jpg) |
 | ![Leads](docs/screenshots/leads.jpg) | ![Gallery](docs/screenshots/gallery.jpg) |
