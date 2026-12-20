@@ -56,13 +56,20 @@ Pick a sample person on the front page, or use the account picker under your nam
 - Follow-ups for quotes, proofs, overdue invoices and new leads, with messages already written
 
 **Works by itself**
-- Automations: 12 things Shop Command does on its own, each with an on/off switch and its own timing. It writes quote follow-ups and marks old quotes expired, turns an approved quote into a job with a deposit invoice, writes late-invoice reminders that get firmer, makes the final invoice and a thank-you after an install, moves approved proofs to print, flags stuck jobs, writes pickup notices, quotes online store orders, reminds customers and installers the day before an install, drafts purchase orders for low material, clocks out anyone who forgot, and sends the owner a Monday summary. Emails it writes wait on Follow-ups for one tap.
+- Automations: 14 things Shop Command does on its own, each with an on/off switch and its own timing. It writes quote follow-ups and marks old quotes expired, turns an approved quote into a job with a deposit invoice, writes late-invoice reminders that get firmer, makes the final invoice and a thank-you after an install, moves approved proofs to print, flags stuck jobs, writes pickup notices, quotes online store orders, reminds customers and installers the day before an install, drafts purchase orders for low material, clocks out anyone who forgot, warns the owner when a job goes over budget, tells you when a contractor finishes and adds a to-do to pay them, and sends the owner a Monday summary. Emails it writes wait on Follow-ups for one tap.
 
 **Team and money**
 - Time clock and timesheets, and time-off requests with approval
 - Owners and managers can fix an employee's clock times, with the reason and the old times shown to the employee
 - Inventory with low-stock alerts and purchase orders; anyone can mark a material to order and managers see the request
-- Reports, job profit, profit margin by job type, commissions and install bonuses, and monthly goals
+- Finances: sales, money in, costs and profit by month for any year; where the money goes and where it comes from; top customers and best sellers
+- Contractors: mark an invoice line or a job cost as done by a contractor, track what each one was paid, see who needs a 1099, and download the year's totals
+- Contractor page: a private link for each contractor with their jobs, addresses, dates and pay, where they mark work done with photos
+- Expenses and mileage: regular costs that repeat by themselves, one-time costs with receipt photos, and install trips that log their own mileage
+- Cash ahead: money coming in and going out week by week for the next 60 days, with a warning before a tight week
+- Taxes: sales tax by quarter, income tax to put aside by IRS due date, and a year-end file for your accountant
+- Materials used on a job come out of inventory and give job profit its real material cost
+- Job profit, profit margin by job type, commissions and install bonuses, and monthly goals
 - Gallery of finished work for marketing
 - Settings, including the shop name (it shows "Your shop name" until you set it)
 - Customize: job types, production stages, machines, bays, inventory lists, vehicles, hours, colors, logo and what each account level can do
@@ -92,5 +99,9 @@ Pick a sample person on the front page, or use the account picker under your nam
 | ![Leads](docs/screenshots/leads.jpg) | ![Gallery](docs/screenshots/gallery.jpg) |
 | ![Time off](docs/screenshots/time-off.jpg) | ![Job profit](docs/screenshots/job-profit.jpg) |
 | ![Install app on a phone](docs/screenshots/phone-installs.jpg) | ![Install stop on a phone](docs/screenshots/phone-install-stop.jpg) |
+| ![Finances](docs/screenshots/finances.jpg) | ![Top customers and best sellers](docs/screenshots/finances-customers.jpg) |
+| ![Contractors](docs/screenshots/finances-contractors.jpg) | ![Contractor page](docs/screenshots/contractor-page.jpg) |
+| ![Expenses and mileage](docs/screenshots/finances-expenses.jpg) | ![Cash ahead](docs/screenshots/finances-cash-ahead.jpg) |
+| ![Taxes](docs/screenshots/finances-taxes.jpg) | |
 | ![Automations](docs/screenshots/automations.jpg) | ![Home for an installer](docs/screenshots/home-employee.jpg) |
 | ![Home on a phone](docs/screenshots/home-phone.jpg) | ![Job board](docs/screenshots/job-board.jpg) |

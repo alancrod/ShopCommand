@@ -431,6 +431,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .art-sign{aspect-ratio:2/1;display:grid;place-content:center;text-align:center;color:#fff;padding:18px}.art-sign b{font-size:clamp(20px,3vw,30px);font-weight:900;line-height:1.1}.art-sign small{opacity:.85;margin-top:8px;font-size:13px}
 .wm{position:absolute;right:8px;bottom:-4px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.92);color:#1d1c2f;padding:3px 8px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .pspec{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:14px}.pspec dt{color:var(--mute)}.pspec dd{margin:0}
+.pspec a{color:var(--pur);font-weight:600}
 .pchg{margin:0;font-size:14px;background:var(--panel);border-radius:12px;padding:8px 12px}
 .pfile{margin:0;font-size:13px;color:var(--mute)}
 .pacts{display:flex;gap:8px;flex-wrap:wrap}.pacts .pill{box-shadow:none;background:var(--panel)}
@@ -1295,6 +1296,136 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 #toast[hidden]{display:none}#toast .linkb{color:#ffd28a;font-weight:700}#toast .tx{border:0;background:transparent;color:#fff;width:30px;height:30px;display:grid;place-items:center;cursor:pointer;border-radius:8px}#toast .tx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 @media(max-width:760px){.mgrid{padding:6px}.mhd,.mdays{gap:3px}.mc{min-height:54px;padding:4px 2px;border-radius:10px}.mcl{display:none}.mdots{display:flex}.mcd{flex-direction:column;gap:3px;height:100%;justify-content:flex-start}.mcd span{font-size:12.5px;min-width:24px;height:24px}
  .stip{margin:4px 0 0;flex-basis:100%}#toast{bottom:84px}.mdl{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- finances and contractors */
+.fintop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.fintop .stabs{margin-bottom:18px}
+.fyear{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute)}.fyear select{min-height:40px;width:auto;padding:6px 34px 6px 12px}
+.rep12 .vbars{grid-template-columns:repeat(12,minmax(0,1fr))}.rep12 .pair i{width:9px}.rep12 .pair i.l.g{background:var(--ok)}
+.fstack{display:flex;height:14px;border-radius:8px;overflow:hidden;background:var(--panel);margin:6px 0 14px}.fstack i{display:block;height:100%}
+.fgo{display:grid}.fgo>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.fgo>div:first-child{border-top:0}
+.fgo span{display:grid;gap:2px}.fgo span:first-child{grid-template-columns:12px minmax(0,1fr);column-gap:10px;align-items:center}.fgo span:first-child i{width:12px;height:12px;border-radius:4px;grid-row:1/3;align-self:start;margin-top:4px}
+.fgo small{color:var(--mute);font-size:12.5px;font-weight:500}.fgo span:first-child{flex:1;min-width:0}.fgo span:last-child{text-align:right;font-variant-numeric:tabular-nums;flex:none}
+.fsplit{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 12px}.fsplit>div{background:var(--panel);border-radius:14px;padding:12px 14px;display:grid;gap:2px}.fsplit small{color:var(--mute);font-weight:600;font-size:12.5px}.fsplit b{font-size:22px}.fsplit span{font-size:13px;color:var(--mute)}
+.fcust .rh,.fcust .rw{grid-template-columns:minmax(0,2fr) minmax(0,.6fr) minmax(0,.8fr) minmax(0,1.1fr) minmax(0,.8fr) minmax(0,.7fr)}
+.fprod .rh,.fprod .rw{grid-template-columns:minmax(0,2.2fr) minmax(0,.8fr) minmax(0,.9fr) minmax(0,.8fr) minmax(0,1.2fr)}
+.fprod .rw{cursor:default}.fprod .rw:hover{background:none}
+.frk{width:28px;height:28px;border-radius:999px;background:var(--panel);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mute);flex:none}
+.fsh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.fsh .tr{height:8px;background:var(--panel);border-radius:6px;overflow:hidden}.fsh .tr i{display:block;height:100%;background:var(--pur);border-radius:6px}.fsh small{font-size:12.5px;color:var(--mute);font-weight:600;min-width:3ch;text-align:right}
+.seg.fseg{display:inline-flex;gap:4px;background:var(--panel);border-radius:999px;padding:4px}.seg.fseg .pill{border:0;background:transparent;min-height:32px;box-shadow:none}.seg.fseg .pill.on{background:var(--card);color:var(--purtext);box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.fconh{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}.fconh .note-s{margin:0;max-width:62ch}.fconb{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fklist{display:grid;gap:12px;margin-bottom:12px}
+.fkrow{background:var(--card);border-radius:18px;box-shadow:var(--sh)}.fkrow.on{box-shadow:var(--sh),inset 0 0 0 2px color-mix(in srgb,var(--pur) 30%,transparent)}
+.fkh{display:grid;grid-template-columns:44px minmax(0,1.4fr) minmax(0,1.2fr) repeat(3,minmax(0,.7fr));gap:14px;align-items:center;width:100%;border:0;background:transparent;padding:14px 18px;text-align:left;cursor:pointer;color:var(--ink);border-radius:18px}
+.fkh:hover{background:color-mix(in srgb,var(--panel) 60%,transparent)}
+.fkh .cav{width:44px;height:44px}.fkn{display:grid;gap:2px;min-width:0}.fkn b{font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fkn small{color:var(--mute);font-size:13px}
+.fkc{display:flex;gap:6px;flex-wrap:wrap}.fkv{display:grid;gap:2px;text-align:right}.fkv small{color:var(--mute);font-size:12px;font-weight:600}.fkv b{font-variant-numeric:tabular-nums;font-size:15.5px}
+.fkb{padding:4px 18px 18px;display:grid;gap:12px}
+.fkd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;align-items:end}
+.ck{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:500;min-height:40px}.ck input{width:18px;height:18px;min-height:0;accent-color:var(--pur)}
+.fkt{margin:8px 0 0;font-size:15px}.fkt span{color:var(--mute);font-weight:500;font-size:13px;margin-left:6px}
+.fpay{list-style:none;margin:0;padding:0;display:grid}.fpay li{display:grid;grid-template-columns:7rem minmax(0,1fr) auto auto 36px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.fpay li:first-child{border-top:0}
+.fpd{color:var(--mute);font-size:13.5px}.fpw{display:grid;gap:2px;min-width:0}.fpw small{font-size:13px;color:var(--mute)}.fpa{font-variant-numeric:tabular-nums}
+button.chip{border:0;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700}
+.fadd{display:grid;grid-template-columns:minmax(0,1.6fr) 110px minmax(0,1.2fr) 150px auto auto;gap:8px;align-items:center;background:var(--panel);border-radius:14px;padding:10px}.fadd input,.fadd select{background:var(--card);border:0;min-height:40px}
+.fkx{display:flex;justify-content:flex-end}.linkb.fdel{color:#b42318}
+.ftab{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}.ftab th{text-align:left;color:var(--mute);font-weight:600;font-size:12.5px;padding:8px 6px;border-bottom:1px solid var(--line)}.ftab td{padding:10px 6px;border-bottom:1px solid var(--line)}
+.ftab th:not(:first-child),.ftab td:not(:first-child){text-align:right;white-space:nowrap}.ftab tr.tot td{font-weight:700;border-bottom:0}.ftab tr.fnext td{background:color-mix(in srgb,var(--org) 8%,transparent)}
+.fpct{max-width:320px;margin-bottom:6px}.fpct input{max-width:120px}
+.fcsv{display:grid;gap:8px;margin-top:12px}.fcsv textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;white-space:pre;overflow:auto;background:var(--panel);border:0}
+.pfpay{padding:2px 8px;margin-left:4px}
+.ihead.wk,.irow.wk{grid-template-columns:minmax(0,1fr) 72px 72px 92px 100px 36px 36px}
+.ikb svg,.isk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ikb{color:var(--mute)}.ikb.on{color:var(--purtext);background:color-mix(in srgb,var(--pur) 10%,var(--card))}
+.isub{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px;background:color-mix(in srgb,#7a49d6 7%,var(--card));border-radius:12px;padding:8px 12px;margin:-2px 0 4px}.isub .isk{color:#6a3fc0;display:grid}
+.isub.ed{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:12px}.isub.ed>.isb,.isub.ed>.note-s{grid-column:2}.isub.ed .note-s{margin:0}
+.isf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}.isf input,.isf select{background:var(--card);border:0}
+.isb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:1000px){.fkh{grid-template-columns:44px minmax(0,1fr) auto}.fkc{grid-column:2/-1;grid-row:2}.fkv:not(:nth-of-type(4)){display:none}.fkd{grid-template-columns:1fr 1fr}.fadd{grid-template-columns:1fr 1fr}.isf{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.fintop{flex-direction:column-reverse}.fcust .rh,.fcust .rw{grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) minmax(0,.9fr)}.fcust .rh span:nth-child(2),.fcust .rw>span:nth-child(2),.fcust .rh span:nth-child(5),.fcust .rw>span:nth-child(5),.fcust .rh span:nth-child(6),.fcust .rw>span:nth-child(6){display:none}
+ .fprod .rh,.fprod .rw{grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) minmax(0,.9fr)}.fprod .rh span:nth-child(2),.fprod .rw>span:nth-child(2),.fprod .rh span:nth-child(3),.fprod .rw>span:nth-child(3){display:none}
+ .fkd{grid-template-columns:1fr}.fpay li{grid-template-columns:minmax(0,1fr) auto 36px}.fpd{grid-column:1/-1}.fpay li .fpb,.fpay li .pill{grid-column:1/3;justify-self:start}.fpay li .x{grid-row:2;grid-column:3}
+ .fadd{grid-template-columns:1fr}.fsplit{grid-template-columns:1fr}.isf{grid-template-columns:1fr}
+ .irow.wk{grid-template-columns:repeat(3,minmax(0,1fr)) 36px 36px}.ihead.wk{display:none}}
+
+/* expenses, mileage, cash ahead, materials used, contractor page */
+.expf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.expf .f:first-child{grid-column:1/-1}
+.expf .exrc{grid-column:1/-1}
+.expf .exrc img{max-width:140px;max-height:110px;border-radius:10px;object-fit:cover;margin-top:8px;display:block}
+.expb{grid-column:1/-1;display:flex;gap:12px;align-items:center}
+.exl{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.exl li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.exl li:last-child{border-bottom:0}
+.exl li>span:not(.exd):not(.exno){flex:1;min-width:0;display:grid}
+.exl li small{color:var(--mute);font-size:12.5px}
+.exl li>b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.exl li.off{opacity:.6}
+.exd{font-size:12.5px;color:var(--mute);width:96px;flex:none;white-space:nowrap}
+.exno{font-size:12px;color:var(--mute);white-space:nowrap}
+.exth{border:0;padding:0;background:none;cursor:pointer;flex:none;width:40px;height:40px;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.exth img{width:100%;height:100%;object-fit:cover;display:block}
+.exl li.exbig{justify-content:center}
+.exl li.exbig img{max-width:100%;max-height:320px;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.mil{margin-top:18px}
+.mrows .rh,.mrows .rw{grid-template-columns:90px minmax(0,2.2fr) minmax(0,.9fr) 70px 90px 84px}
+.tripf{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tripf input{flex:1 1 140px;min-width:0}
+.tripf input[type=date]{flex:0 1 160px}
+.fcash{display:flex;align-items:center;gap:4px;margin-top:6px}
+.fcash span{font-size:22px;font-weight:800;color:var(--mute)}
+.fcash input{font-size:22px;font-weight:800;width:100%;min-width:0;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:2px 0;background:none;font-variant-numeric:tabular-nums}
+.fcash input:focus{outline:none;border-bottom-color:var(--pur)}
+.fcush{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.fcush input{width:96px}
+.cwarn{background:#fff4e0;border-radius:14px;padding:14px 18px;margin:0 0 18px;color:#6b4300}
+.cweeks{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin-top:6px}
+.cwk{border:0;background:var(--bg,#f5f7fb);border-radius:14px;padding:10px 6px 8px;display:grid;gap:6px;justify-items:center;cursor:pointer;font:inherit;color:inherit}
+.cwk:hover,.cwk.on{box-shadow:0 0 0 2px var(--pur) inset}
+.cwk.low{background:#fff4e0}
+.cwk small{font-size:11.5px;color:var(--mute);white-space:nowrap}
+.cwk b{font-size:13.5px;font-variant-numeric:tabular-nums}
+.cbars{height:96px;display:flex;align-items:flex-end;gap:4px;width:100%;justify-content:center}
+.cbars i{width:14px;border-radius:5px 5px 2px 2px;min-height:2px}
+.cbars i.in{background:var(--ok)}.cbars i.out{background:var(--org)}
+.cwl{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.cwl h3{font-size:15px;margin:0 0 8px;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.cwl h3 span{font-size:13px;color:var(--mute);font-weight:600}
+.cwl ul{list-style:none;margin:0;padding:0}
+.cwl li{display:grid;grid-template-columns:80px minmax(0,1fr) auto;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.cwl li:last-child{border-bottom:0}
+.cwl li>span:first-child{color:var(--mute);font-size:13px}
+.cin{color:var(--ok);font-variant-numeric:tabular-nums}.cout{font-variant-numeric:tabular-nums}
+.mused{list-style:none;margin:0 0 10px;padding:0}
+.mused li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.mused li>span{flex:1;min-width:0;display:grid}
+.mused small{color:var(--mute);font-size:12px}
+.fdone{color:var(--ok)!important;font-weight:600}
+.phs.sm{display:flex;gap:6px;margin-top:6px}
+.phs.sm img{width:44px;height:44px;border-radius:8px;object-fit:cover}
+.sbl{margin:4px 0 6px}
+.pcd.sbc{grid-template-columns:minmax(0,1fr)}
+.sbc .ch{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.sbproof{display:grid;gap:6px;max-width:360px}
+.sbproof small{color:var(--mute)}
+.sbform{display:grid;gap:12px}
+.sbpast{list-style:none;margin:0;padding:0;background:var(--card);border-radius:18px;box-shadow:var(--sh)}
+.sbpast li{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.sbpast li:last-child{border-bottom:0}
+.sbpast li>span:first-child{flex:1;min-width:0;display:grid}
+.sbpast small{color:var(--mute);font-size:12.5px}
+@media (max-width:1000px){.cweeks{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:760px){.expf{grid-template-columns:minmax(0,1fr)}
+ .mrows .rh,.mrows .rw{grid-template-columns:56px minmax(0,1fr) 34px 28px;gap:10px}
+ .mrows .rw>span:first-child{font-size:12px}
+ .mrows .rw .chip{display:none}
+ .mrows .rh span:nth-child(2),.mrows .rw>span:nth-child(2){display:flex}
+ .exl li{flex-wrap:wrap;gap:4px 10px}
+ .exl li>span:not(.exd):not(.exno){flex:1 1 55%}
+ .exd{flex:1 1 100%;width:auto}
+ .exno{display:none}
+ .mrows .rh span:nth-child(3),.mrows .rw>span:nth-child(3),.mrows .rh span:nth-child(5),.mrows .rw>span:nth-child(5){display:none}
+ .cweeks{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cwl li{grid-template-columns:62px minmax(0,1fr) auto}
+ .fcush{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -1330,7 +1461,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
  </nav>
  <div class="navh" id="navadmin">Admin</div>
  <nav data-g="2">
-  <a href="#reports"><svg viewBox="0 0 24 24"><path d="M3.5 20.5h17M6.5 17v-6M11.5 17V6.5M16.5 17v-9"/></svg><span>Reports</span></a>
+  <a href="#reports"><svg viewBox="0 0 24 24"><path d="M3.5 20.5h17M6.5 17v-6M11.5 17V6.5M16.5 17v-9"/></svg><span>Finances</span></a>
   <a href="#commission"><svg viewBox="0 0 24 24"><path d="M18.5 5.5l-13 13"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg><span>Commissions</span></a>
   <a href="#books"><svg viewBox="0 0 24 24"><path d="M5 4.5h11.5a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2z"/><path d="M5 17.5a2 2 0 0 1 2-2h11.5M9 8.5h6M9 11.5h4"/></svg><span>Accounting</span></a>
   <a href="#auto"><svg viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/></svg><span>Automations</span></a>
@@ -1400,7 +1531,7 @@ const vis=()=>can('viewAll')?state.jobs:state.jobs.filter(j=>j.who.includes(stat
 const routes={auto:'reports',estore:'sales',books:'money',pricing:'price',access:'grant',custom:'settings',follow:'sales',leads:'sales',commission:'money',command:'viewAll',team:'team',quotes:'sales',invoices:'sales',customers:'sales',reports:'reports',settings:'settings'};
 const allowed=r=>!routes[r]||can(routes[r]);
 const home=()=>'home';
-const money=n=>'$'+Math.round(n).toLocaleString();
+const money=n=>{const r=Math.round(+n||0);return (r<0?'−':'')+'$'+Math.abs(r).toLocaleString()};
 const annLi=a=>`<li class="ann">${av(a.who)}<div><b>${esc(P(a.who).name)}</b> ${esc(a.text)}<small>${ago(a.t)}</small>${a.seen&&a.seen.length?`<span class="seenby"><span class="avs">${a.seen.slice(0,6).map(av).join('')}</span>Seen by ${a.seen.length}</span>`:''}</div></li>`;
 const sN=id=>(stages.find(s=>s.id===id)||{}).n||id;
 const stN=id=>(stations.find(s=>s.id===id)||{}).n||'';
@@ -1812,9 +1943,9 @@ function docPanel(){
  ${d.notes?`<p class="pnote">${esc(d.notes)}</p>`:''}</div>
  <p class="note-s">This is what the customer sees. In the full version it goes out by email with an Approve button or a Pay link.</p>`;
  const acts=isQ?({draft:[['qsend','Mark as sent','btn']],sent:[['qok','Customer approved','btn'],['qno','Declined','pill']],expired:[['qok','Customer approved','btn'],['qno','Declined','pill']],approved:[['qjob','Create job','btn'],['qinv','Create invoice','pill']],converted:[['qinv','Create invoice','pill']],declined:[['qdraft','Reopen as draft','pill']]}[st]||[]):(d.sent?[]:[['isend','Mark as sent','btn']]);
- const items=`<div class="items"><div class="ihead"><span>Description</span><span>Qty</span><span>Unit</span><span>Price</span><span>Total</span><span></span></div>
- ${d.items.map((it,i)=>`<div class="irow"><input data-li="${i}" data-k="d" value="${esc(it.d)}" placeholder="Description" aria-label="Description"><input data-li="${i}" data-k="qty" type="number" step="any" min="0" value="${+it.qty||0}" aria-label="Quantity"><input data-li="${i}" data-k="u" value="${esc(it.u||'')}" aria-label="Unit"><input data-li="${i}" data-k="price" type="number" step="any" min="0" value="${+it.price||0}" aria-label="Unit price"><span class="rt" data-rt="${i}">${money2((+it.qty||0)*(+it.price||0))}</span><button class="x sm" data-act="rmline" data-v="${i}" aria-label="Remove line">×</button></div>`).join('')||'<p class="empty">No line items yet. Add one from the price list or type your own.</p>'}
- <div class="iadd"><select id="d-cat" aria-label="Add from price list"><option value="">+ Add from price list</option>${ptpls().length?`<optgroup label="Price templates: size, quantity and options">${ptpls().map(t=>`<option value="t:${esc(t.id)}">${esc(t.n)} · ${esc(ptFrom(t))}</option>`).join('')}</optgroup>`:''}<optgroup label="Simple items">${cat().map((x,i)=>`<option value="${i}">${esc(x.n)} · ${money2(x.p)} / ${esc(x.u)}</option>`).join('')}</optgroup></select><button class="pill" data-act="addline">+ Custom line</button><button class="pill" data-act="ctog">${ui.calcOpen?'Hide calculator':'Square footage calculator'}</button></div>${ui.calcOpen?calcBox(isQ):''}${ui.tqt?tqBox(isQ):''}</div>
+ const items=`<div class="items"><div class="ihead${!isQ&&can('sales')?' wk':''}"><span>Description</span><span>Qty</span><span>Unit</span><span>Price</span><span>Total</span>${!isQ&&can('sales')?'<span></span>':''}<span></span></div>
+ ${d.items.map((it,i)=>`<div class="irow${!isQ&&can('sales')?' wk':''}"><input data-li="${i}" data-k="d" value="${esc(it.d)}" placeholder="Description" aria-label="Description"><input data-li="${i}" data-k="qty" type="number" step="any" min="0" value="${+it.qty||0}" aria-label="Quantity"><input data-li="${i}" data-k="u" value="${esc(it.u||'')}" aria-label="Unit"><input data-li="${i}" data-k="price" type="number" step="any" min="0" value="${+it.price||0}" aria-label="Unit price"><span class="rt" data-rt="${i}">${money2((+it.qty||0)*(+it.price||0))}</span>${!isQ&&can('sales')?`<button class="x sm ikb${subs().some(x=>x.inv===d.id&&x.li===i)?' on':''}" data-act="lisub" data-v="${i}" aria-label="Done by a contractor" title="Done by a contractor">${ICK}</button>`:''}<button class="x sm" data-act="rmline" data-v="${i}" aria-label="Remove line">×</button></div>${isQ?'':liSub(d,i)}`).join('')||'<p class="empty">No line items yet. Add one from the price list or type your own.</p>'}
+ <div class="iadd"><select id="d-cat" aria-label="Add from price list"><option value="">+ Add from price list</option>${ptpls().length?`<optgroup label="Product prices: size, quantity and options">${ptpls().map(t=>`<option value="t:${esc(t.id)}">${esc(t.n)} · ${esc(ptFrom(t))}</option>`).join('')}</optgroup>`:''}<optgroup label="Simple items">${cat().map((x,i)=>`<option value="${i}">${esc(x.n)} · ${money2(x.p)} / ${esc(x.u)}</option>`).join('')}</optgroup></select><button class="pill" data-act="addline">+ Custom line</button><button class="pill" data-act="ctog">${ui.calcOpen?'Hide calculator':'Square footage calculator'}</button></div>${ui.calcOpen?calcBox(isQ):''}${ui.tqt?tqBox(isQ):''}</div>
  <div class="tots"><div><span>Subtotal</span><b id="t-sub">${money2(t.sub)}</b></div><div><label for="d-disc">Discount ($)</label><input id="d-disc" type="number" min="0" step="any" value="${+d.disc||0}"></div><div><label for="d-tax">Sales tax (%)</label><input id="d-tax" type="number" min="0" step="any" value="${+d.tax||0}"></div><div class="grand"><span>Total</span><b id="t-tot">${money2(t.total)}</b></div>${isQ?'':`<div><span>Paid</span><b>-${money2(paid)}</b></div><div class="grand"><span>Balance due</span><b id="t-bal">${money2(t.total-paid)}</b></div>`}</div>`;
  const pays=isQ?'':`<h3>Payments <span>${money2(paid)} of ${money2(t.total)}</span></h3>
  <ul class="pays">${d.pay.map((p,i)=>`<li><span><b>${money2(p.amt)}</b> · ${esc(p.method)} · ${fmtD(p.date)}</span><button class="x sm" data-act="delpay" data-v="${i}" aria-label="Remove payment">×</button></li>`).join('')||'<li class="empty">No payments yet.</li>'}</ul>
@@ -1846,7 +1977,7 @@ function custPanel(){
  <p class="note-s">Each customer has their own private link. Text or email it to them; in the full version it goes out with every proof, quote and invoice.</p>
  ${(()=>{const h=state.cact.filter(x=>x.cid===c.id).slice(0,3);return h.length?`<ul class="feed">${h.map(x=>`<li>${custAv(c.contact||c.name)}<div><b>${esc(c.contact||c.name)}</b> ${esc(x.text)}<small>${ago(x.t)}, on the customer page</small></div></li>`).join('')}</ul>`:''})()}
  ${custMsgs(c)}
- <h3>Details</h3><div class="meta">${f('name','Company or name')}${f('contact','Contact person')}${f('phone','Phone','tel')}${f('email','Email','email')}</div>${f('addr','Address')}
+ <h3>Details</h3><div class="meta">${f('name','Company or name')}${f('contact','Contact person')}${f('phone','Phone','tel')}${f('email','Email','email')}</div><div class="meta">${f('addr','Address')}${f('miles','Miles from the shop, one way','number')}</div>
  <label class="f" style="margin-top:12px">Notes<textarea id="c-notes" rows="3">${esc(c.notes||'')}</textarea></label>
  <h3>Jobs <span>${jobs.length}</span></h3><ul class="list">${jobs.map(j=>`<li class="li" data-job="${j.id}" tabindex="0"><span class="grow"><b>${esc(j.title)}</b><small>#${j.id} · ${sN(j.stage)} · ${j.stage==='done'?'delivered':'due '+esc(rel(j.due))}</small></span><span class="amt">${money(+j.price||0)}</span></li>`).join('')||'<li class="empty">No jobs yet.</li>'}</ul>
  <h3>Quotes <span>${qs.length}</span></h3><div class="docs">${qs.map(q=>docChip('q',q)).join('')||'<p class="empty">No quotes yet.</p>'}</div>
@@ -1999,43 +2130,400 @@ function vStock(){
 }
 
 /* reports */
+/* ---------- finances: contractors, costs, taxes ---------- */
+const CTR=['Installer','Designer','Printer','Electrician','Fabricator','Other'];
+const cons=()=>state.cons||(state.cons=[]),subs=()=>state.subs||(state.subs=[]);
+const KN=id=>cons().find(k=>k.id===id);
+const kName=k=>k?(k.co||k.name||'New contractor'):'Contractor';
+const t1099=y=>+y<=2025?600:2000;
+const subAmt=l=>l.reduce((a,s)=>a+(+s.amt||0),0);
+const subsJob=j=>subs().filter(s=>s.jobId===j.id);
+const netOf=v=>{const t=calc(v);return t.total-t.tax};
+const yrOf=d=>String(d||'').slice(0,4);
+const finY=()=>ui.finy||String(today().getFullYear());
+const sentY=y=>state.invoices.filter(v=>v.sent&&yrOf(v.issued)===y);
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ICK=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5a8 8 0 0 1 16 0"/><path d="M2.5 16.5h19v2h-19zM10 9V6.5h4V9"/></svg>`;
+/* what an invoice cost you: its job's costs, or an estimate from its lines */
+function invCost(v){const net=netOf(v),j=v.jobId&&job(v.jobId);
+ if(j){const r=profitOf(j),sib=state.invoices.filter(x=>x.jobId===j.id&&x.sent),tot=sib.reduce((a,x)=>a+netOf(x),0),sh=tot>0?net/tot:1;
+  return {mat:r.mat*sh,lab:r.lab*sh,con:subAmt(subsJob(j))*sh,oth:(j.costs||[]).reduce((a,c)=>a+(+c.amt||0),0)*sh}}
+ const own=subs().filter(s=>s.inv===v.id),done=new Set(own.map(s=>s.li));let mat=0,lab=0,rest=0;
+ v.items.forEach((i,n)=>{const q=+i.qty||0,amt=q*(+i.price||0);if(done.has(n)||/deposit/i.test(i.d||''))return;if(i.u==='hr'){lab+=q*S().rate;return}lab+=amt*.15;if(matRate[i.d]!=null)mat+=matRate[i.d]*q;else rest+=amt});
+ return {mat:mat+rest*.2,lab,con:subAmt(own),oth:0}}
+function finYear(y){const inv=sentY(y),M=MN.map(()=>({s:0,c:0,in:0,tx:0,txin:0})),t={s:0,mat:0,lab:0,con:0,oth:0,tx:0,txin:0,in:0};
+ inv.forEach(v=>{const m=+v.issued.slice(5,7)-1,n=netOf(v),c=invCost(v),tx=calc(v).tax;M[m].s+=n;M[m].c+=c.mat+c.lab+c.con+c.oth;M[m].tx+=tx;t.s+=n;t.mat+=c.mat;t.lab+=c.lab;t.con+=c.con;t.oth+=c.oth;t.tx+=tx});
+ state.invoices.forEach(v=>{const T=calc(v),r=T.total>0?T.tax/T.total:0;(v.pay||[]).forEach(p=>{if(yrOf(p.date)!==y)return;const m=+p.date.slice(5,7)-1,a=+p.amt||0;M[m].in+=a;M[m].txin+=a*r;t.in+=a;t.txin+=a*r})});
+ t.run=0;expYear(y).forEach(o=>{const m=+o.d.slice(5,7)-1;M[m].c+=o.amt;t.run+=o.amt});
+ t.cost=t.mat+t.lab+t.con+t.oth+t.run;t.pr=t.s-t.cost;return {inv,M,t}}
+const fHb=(rows,fmt,cl)=>{const m=Math.max(1,...rows.map(r=>r[1]));return rows.map(([n,v,sub])=>`<div class="hb"><span class="hl">${n}${sub?`<small>${esc(sub)}</small>`:''}</span><span class="tr"><i style="width:${Math.max(2,v/m*100)}%${cl?';background:'+cl:''}"></i></span><b>${fmt(v)}</b></div>`).join('')};
+const pct=(a,b)=>b>0?Math.round(a/b*100)+'%':'–';
+const kM=n=>(n<=-0.5?'−':'')+(Math.abs(n)>=1000?'$'+(Math.round(Math.abs(n)/100)/10).toLocaleString()+'k':'$'+Math.round(Math.abs(n)));
+
 function vReports(){
- const now=today(),ym=iso(now).slice(0,7);
- const months=[...Array(6)].map((_,i)=>iso(new Date(now.getFullYear(),now.getMonth()-5+i,1)).slice(0,7));
- const sent=state.invoices.filter(v=>v.sent);
- const invM=m=>sent.filter(v=>v.issued.slice(0,7)===m).reduce((a,v)=>a+calc(v).total,0);
- const colM=m=>state.invoices.flatMap(v=>v.pay).filter(p=>p.date.slice(0,7)===m).reduce((a,p)=>a+(+p.amt||0),0);
- const mx=Math.max(1000,...months.map(m=>Math.max(invM(m),colM(m)))),pw=Math.pow(10,Math.floor(Math.log10(mx))),top=Math.ceil(mx/pw*2)/2*pw;
- const k=n=>n>=1000?'$'+(Math.round(n/100)/10).toLocaleString()+'k':'$'+Math.round(n);
- const mN=m=>parse(m+'-01').toLocaleDateString(undefined,{month:'short'});
- const prev=months[4],ti=invM(ym),pi=invM(prev),chg=pi?Math.round((ti-pi)/pi*100):0;
- const dec=state.quotes.filter(q=>['approved','converted','declined'].includes(q.status)),won=dec.filter(q=>q.status!=='declined');
- const avg=sent.length?sent.reduce((a,v)=>a+calc(v).total,0)/sent.length:0;
+ const tabs=[['over','Overview'],['cust','Customers and products'],...(can('sales')?[['con','Contractors']]:[]),...(can('money')?[['exp','Expenses and mileage'],['cash','Cash ahead'],['tax','Taxes']]:[])];
+ let tab=ui.fint||'over';if(!tabs.some(t=>t[0]===tab))tab='over';
+ const y=finY(),yrs=[...new Set([String(today().getFullYear()),y,...state.invoices.filter(v=>v.sent).map(v=>yrOf(v.issued))])].filter(Boolean).sort().reverse();
+ return `<div class="vh"><h1>Finances</h1><p class="mute">What the shop sold, what it cost, what's left, and who it came from. Change the year to look back.</p></div>
+ <div class="fintop"><div class="stabs" role="tablist" aria-label="Finances">${tabs.map(([k,n])=>`<button class="pill${tab===k?' on':''}" role="tab" aria-selected="${tab===k}" data-act="fint" data-v="${k}">${n}</button>`).join('')}</div>
+ ${tab==='cash'?'':`<label class="fyear"><span>Year</span><select id="fin-y" aria-label="Year">${yrs.map(x=>`<option${x===y?' selected':''}>${x}</option>`).join('')}</select></label>`}</div>
+ ${{over:finOver,cust:finCust,con:finCon,exp:finExp,cash:finCash,tax:finTax}[tab](y)}`}
+
+function finOver(y){const {M,t,inv}=finYear(y),own=can('money'),ly=String(+y-1),lt=sentY(ly).length?finYear(ly).t:null;
+ const chg=lt&&lt.s?Math.round((t.s-lt.s)/lt.s*100):null;
+ const avg=inv.length?t.s/inv.length:0,un=state.invoices.filter(v=>v.sent&&balOf(v)>0.005),owed=un.reduce((a,v)=>a+balOf(v),0);
+ const kp=own?kpi('Sales',money(t.s),chg!=null?(chg>=0?'+':'')+chg+'% vs '+ly:'before tax',chg!=null?(chg>=0?'up':'dn'):'g')+kpi('Money in',money(t.in),'collected','n')+kpi('Costs',money(t.cost),pct(t.cost,t.s)+' of sales','o')+kpi('Profit',money(t.pr),pct(t.pr,t.s)+' margin',t.pr>=0?'up':'dn')
+  :kpi('Sales',money(t.s),chg!=null?(chg>=0?'+':'')+chg+'% vs '+ly:'before tax',chg!=null?(chg>=0?'up':'dn'):'g')+kpi('Invoices sent',inv.length,'','')+kpi('Average invoice',money(avg),'','')+kpi('Owed to you',money(owed),un.length+' unpaid','o');
+ const a=own?M.map(m=>m.s):M.map(m=>m.s),b=own?M.map(m=>Math.max(0,m.s-m.c)):M.map(m=>m.in);
+ const mx=Math.max(1000,...a,...b),pw=Math.pow(10,Math.floor(Math.log10(mx))),top=Math.ceil(mx/pw*2)/2*pw;
+ const chart=`<div class="vchart rep6 rep12"><div class="yax"><span>${kM(top)}</span><span>${kM(top/2)}</span><span>$0</span></div><div class="vbars">${MN.map((n,i)=>`<div class="vcol" title="${n} ${y}: sales ${money(M[i].s)}, ${own?`profit ${money(M[i].s-M[i].c)}`:`money in ${money(M[i].in)}`}"><span class="pair"><i style="height:${a[i]/top*100}%"></i><i class="l${own?' g':''}" style="height:${b[i]/top*100}%"></i></span><small>${n}</small></div>`).join('')}</div></div>
+  <div class="legend"><span><i style="background:var(--pur)"></i>Sales</span><span><i style="background:${own?'var(--ok)':'var(--org)'}"></i>${own?'Profit':'Money in'}</span></div>`;
  const tyOf=v=>v.type||(v.jobId&&job(v.jobId)||{}).type||'other',tN={...typeP,other:'Other'};
- const byT=[...Object.keys(typeN),'other'].map(t=>[tN[t],sent.filter(v=>tyOf(v)===t).reduce((a,v)=>a+calc(v).total,0)]).filter(x=>x[1]>0);
- const un=sent.filter(v=>balOf(v)>0.005);
+ const byT=[...Object.keys(typeN),'other'].map(k=>{const l=inv.filter(v=>tyOf(v)===k),s=l.reduce((a,v)=>a+netOf(v),0);return [tN[k],s,l.length+' invoice'+(l.length===1?'':'s')+' · '+pct(s,t.s)]}).filter(x=>x[1]>0).sort((p,q)=>q[1]-p[1]);
+ const buyers=[...new Set(inv.map(v=>v.cid).filter(Boolean))],nOrd=c=>state.invoices.filter(v=>v.sent&&v.cid===c&&yrOf(v.issued)<=y).length;
+ const rep=buyers.filter(c=>nOrd(c)>1),nw=buyers.filter(c=>nOrd(c)<=1),sOf=l=>inv.filter(v=>l.includes(v.cid)).reduce((a,v)=>a+netOf(v),0);
  const ag=[['Not due yet',v=>diff(v.due)>=0],['1 to 30 days late',v=>diff(v.due)<0&&diff(v.due)>=-30],['31 to 60 days late',v=>diff(v.due)<-30&&diff(v.due)>=-60],['Over 60 days late',v=>diff(v.due)<-60]].map(([n,fn])=>{const l=un.filter(fn);return [n,l.reduce((a,v)=>a+balOf(v),0),l.length+' invoice'+(l.length===1?'':'s')]});
- const owed=un.reduce((a,v)=>a+balOf(v),0);
- const cust=state.customers.map(c=>[c,sent.filter(v=>v.cid===c.id).reduce((a,v)=>a+calc(v).total,0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,6);
- const lab=people.map(p=>[p,state.time.filter(t=>t.who===p.id&&t.s>=Date.now()-7*864e5).reduce((a,t)=>a+hrs(durOf(t)),0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
- const mxv=rows=>Math.max(1,...rows.map(r=>r[1]));
- const hb=(rows,fmt,cl)=>{const m=mxv(rows);return rows.map(([n,v,sub])=>`<div class="hb"><span class="hl">${n}${sub?`<small>${esc(sub)}</small>`:''}</span><span class="tr"><i style="width:${Math.max(2,v/m*100)}%${cl?';background:'+cl:''}"></i></span><b>${fmt(v)}</b></div>`).join('')};
- const cost=can('money')?state.jobs.filter(j=>jobHrs(j.id)>0&&+j.price>0).map(j=>{const h=jobHrs(j.id),c=h*S().rate;return {j,h,c,pct:c/j.price*100}}).sort((a,b)=>b.pct-a.pct).slice(0,8):[];
- return `<div class="vh"><h1>Reports</h1><p class="mute">How the shop is doing, built from invoices, payments, quotes and the time clock.</p></div>
- <div class="kpis">${kpi('Invoiced this month',money(ti),pi?(chg>=0?'+':'')+chg+'% vs '+mN(prev):'',chg>=0?'up':'dn')}${can('money')?kpi('Collected this month',money(colM(ym)),'Owner only','n'):kpi('Invoices sent this month',sent.filter(v=>v.issued.slice(0,7)===ym).length,'','')}${kpi('Average invoice',money(avg),sent.length+' sent','')}${kpi('Quote win rate',dec.length?Math.round(won.length/dec.length*100)+'%':'–',dec.length?`${won.length} of ${dec.length}`:'','n')}</div>
- <div class="dash2 rep">
-  <section class="cardx"><h2 class="sec">Sales by month <span>last 6 months</span></h2>
-   <div class="vchart rep6"><div class="yax"><span>${k(top)}</span><span>${k(top/2)}</span><span>$0</span></div><div class="vbars">${months.map(m=>{const a=invM(m),b=colM(m);return `<div class="vcol" title="${mN(m)}: invoiced ${money(a)}, collected ${money(b)}"><span class="pair"><i style="height:${a/top*100}%"></i><i class="l" style="height:${b/top*100}%"></i></span><small>${mN(m)}</small></div>`}).join('')}</div></div>
-   <div class="legend"><span><i style="background:var(--pur)"></i>Invoiced</span><span><i style="background:var(--org)"></i>Collected</span></div></section>
-  <section class="cardx"><h2 class="sec">Sales by job type <span>all invoices</span></h2>${hb(byT,money)}
-   <h2 class="sec" style="margin-top:24px">Money owed to you <span>${money(owed)}</span></h2>${hb(ag,money,'var(--org)')}</section>
- </div>
- <div class="dash2 rep">
-  <section class="cardx"><h2 class="sec">Top customers <span>by amount invoiced</span></h2>${hb(cust.map(([c,v])=>[`<button class="linkb" data-cust="${esc(c.id)}">${esc(c.name)}</button>`,v]),money)||'<p class="empty">No invoices yet.</p>'}</section>
-  <section class="cardx"><div class="ch"><h2 class="sec">Hours by person <span>last 7 days</span></h2><a class="va" href="#time">Timesheets →</a></div>${hb(lab.map(([p,h])=>[esc(p.name),h,p.role]),fmtH,'var(--ok)')||'<p class="empty">No time logged.</p>'}</section>
- </div>
- ${can('money')?`<section class="cardx"><h2 class="sec">Labor cost by job <span>owner only · ${money(S().rate)} an hour, set in Settings</span></h2><div class="rows cost-rows"><div class="rh"><span>Job</span><span>Hours</span><span>Labor cost</span><span>Job total</span><span>Labor share</span></div>
-  ${cost.map(x=>`<button class="rw" data-job="${x.j.id}"><span class="jn"><span><b>${esc(x.j.title)}</b><small>#${x.j.id} · ${esc(x.j.cust)} · ${sN(x.j.stage)}</small></span></span><span>${fmtH(x.h)}</span><span>${money(x.c)}</span><span>${money(x.j.price)}</span><span><span class="chip ${x.pct>35?'dn':x.pct>20?'o':'up'}">${Math.round(x.pct)}%</span></span></button>`).join('')||'<p class="empty">No jobs with time logged yet.</p>'}</div></section>`:''}${profitReport()}`;
+ const goes=[['Materials','var(--org)',t.mat,'From your material cost per sq ft, or 20% of the price when a line has none'],['Shop labor','var(--pur)',t.lab,`Hours × ${money(S().rate)} an hour: the time clock on jobs, or for invoices without a job, their labor lines plus about 15% of the price for print and production`],['Contractors','#7a49d6',t.con,'What you pay contractors for their part of each job'],['Other outside costs','#9aa3b2',t.oth,'Permits, rentals and anything else added on a job'],['Running costs','#3b93c4',t.run,'Rent, bills, insurance and the rest, from Expenses and mileage'],['Profit','var(--ok)',Math.max(0,t.pr),'What is left']];
+ const lab=people.map(p=>[p,state.time.filter(x=>x.who===p.id&&x.s>=Date.now()-7*864e5).reduce((a,x)=>a+hrs(durOf(x)),0)]).filter(x=>x[1]>0).sort((p,q)=>q[1]-p[1]);
+ const cost=own?state.jobs.filter(j=>jobHrs(j.id)>0&&+j.price>0).map(j=>{const h=jobHrs(j.id),c=h*S().rate;return {j,h,c,pct:c/j.price*100}}).sort((p,q)=>q.pct-p.pct).slice(0,8):[];
+ return `<div class="kpis">${kp}</div>
+ <div class="dash2 rep"><section class="cardx"><h2 class="sec">Month by month <span>${y}</span></h2>${chart}</section>
+ ${own?`<section class="cardx"><h2 class="sec">Where the money goes <span>out of every ${money(t.s)} in sales</span></h2>
+  <div class="fstack" aria-hidden="true">${goes.map(([n,c,v])=>`<i style="width:${t.s?Math.max(0,v/t.s*100):0}%;background:${c}"></i>`).join('')}</div>
+  <div class="fgo">${goes.map(([n,c,v,h])=>`<div><span><i style="background:${c}"></i><b>${n}</b><small>${h}</small></span><span><b>${money(n==='Profit'?t.pr:v)}</b><small>${pct(n==='Profit'?t.pr:v,t.s)}</small></span></div>`).join('')}</div></section>`
+  :`<section class="cardx"><h2 class="sec">Money owed to you <span>${money(owed)}</span></h2>${fHb(ag,money,'var(--org)')}</section>`}</div>
+ <div class="dash2 rep"><section class="cardx"><h2 class="sec">Where the money comes from <span>sales by kind of job</span></h2>${fHb(byT,money)||'<p class="empty">No invoices sent this year.</p>'}
+  <div class="fsplit"><div><small>Repeat customers, ordered more than once</small><b>${rep.length}</b><span>${money(sOf(rep))} · ${pct(sOf(rep),t.s)} of sales</span></div><div><small>Ordered once</small><b>${nw.length}</b><span>${money(sOf(nw))} · ${pct(sOf(nw),t.s)} of sales</span></div></div>
+  <button class="linkb" data-act="fint" data-v="cust">Top customers and best sellers →</button></section>
+ ${own?`<section class="cardx"><h2 class="sec">Money owed to you <span>${money(owed)}</span></h2>${fHb(ag,money,'var(--org)')}</section>`:`<section class="cardx"><div class="ch"><h2 class="sec">Hours by person <span>last 7 days</span></h2><a class="va" href="#time">Timesheets →</a></div>${fHb(lab.map(([p,h])=>[esc(p.name),h,p.role]),fmtH,'var(--ok)')||'<p class="empty">No time logged.</p>'}</section>`}</div>
+ ${own?`<div class="dash2 rep"><section class="cardx"><div class="ch"><h2 class="sec">Hours by person <span>last 7 days</span></h2><a class="va" href="#time">Timesheets →</a></div>${fHb(lab.map(([p,h])=>[esc(p.name),h,p.role]),fmtH,'var(--ok)')||'<p class="empty">No time logged.</p>'}</section>
+ <section class="cardx"><h2 class="sec">Labor cost by job <span>${money(S().rate)} an hour, set in Settings</span></h2><div class="rows cost-rows"><div class="rh"><span>Job</span><span>Hours</span><span>Labor</span><span>Job total</span><span>Share</span></div>
+  ${cost.map(x=>`<button class="rw" data-job="${x.j.id}"><span class="jn"><span><b>${esc(x.j.title)}</b><small>#${x.j.id} · ${esc(x.j.cust)}</small></span></span><span>${fmtH(x.h)}</span><span>${money(x.c)}</span><span>${money(x.j.price)}</span><span><span class="chip ${x.pct>35?'dn':x.pct>20?'o':'up'}">${Math.round(x.pct)}%</span></span></button>`).join('')||'<p class="empty">No jobs with time logged yet.</p>'}</div></section></div>${profitReport()}`:''}`}
+
+/* customers and products */
+const prodKey=d=>{d=String(d||'').trim();if(!d||/deposit|discount/i.test(d))return null;const l=d.toLowerCase(),names=[...ptpls().map(t=>t.n),...cat().map(x=>x.n),...Object.keys(matRate)].sort((a,b)=>b.length-a.length);
+ return names.find(n=>l.startsWith(n.toLowerCase()))||d.split(',')[0].trim()};
+function finCust(y){const {inv,t}=finYear(y),before=new Set(state.invoices.filter(v=>v.sent&&yrOf(v.issued)<y).map(v=>v.cid));
+ const cs=[...new Set(inv.map(v=>v.cid).filter(Boolean))].map(id=>{const l=inv.filter(v=>v.cid===id),s=l.reduce((a,v)=>a+netOf(v),0);return {c:C(id),id,n:l.length,s,last:l.map(v=>v.issued).sort().pop(),owed:custBal(id),nw:!before.has(id),rp:state.invoices.filter(v=>v.sent&&v.cid===id&&yrOf(v.issued)<=y).length>1}}).filter(x=>x.c).sort((a,b)=>b.s-a.s);
+ const P0={};inv.forEach(v=>v.items.forEach(i=>{const k=prodKey(i.d),amt=(+i.qty||0)*(+i.price||0);if(!k||amt<=0)return;const p=P0[k]||(P0[k]={k,s:0,q:0,o:new Set(),u:new Set()});p.s+=amt;p.q+=+i.qty||0;p.o.add(v.id);p.u.add(i.u||'each')}));
+ const by=ui.fbs==='o'?'o':'s',ps=Object.values(P0).sort((a,b)=>by==='o'?b.o.size-a.o.size||b.s-a.s:b.s-a.s),pt=ps.reduce((a,p)=>a+p.s,0);
+ const all=ui.fcall,shown=all?cs:cs.slice(0,10),top=cs[0],mxs=Math.max(1,...cs.map(x=>x.s)),mxp=Math.max(1,...ps.map(p=>p.s));
+ const qty=p=>p.u.size===1?`${fmtQty(p.q)} ${[...p.u][0]}`:'';
+ return `<div class="kpis">${kpi('Customers who bought',cs.length,y,'g')}${kpi('Repeat customers',cs.filter(x=>x.rp).length,pct(cs.filter(x=>x.rp).length,cs.length)+' ordered again','n')}${kpi('Average per customer',money(cs.length?t.s/cs.length:0),'','')}${kpi('Top customer',top?money(top.s):'–',top?pct(top.s,t.s)+' of sales':'',top&&top.s/t.s>.25?'o':'g')}</div>
+ <section class="cardx"><div class="ch"><h2 class="sec">Top customers <span>by sales in ${y}, before tax</span></h2></div>
+ <div class="rows fcust"><div class="rh"><span>Customer</span><span>Invoices</span><span>Sales</span><span>Share</span><span>Last order</span><span>Owes you</span></div>
+ ${shown.map((x,i)=>`<button class="rw" data-cust="${esc(x.id)}"><span class="jn"><span class="frk">${i+1}</span><span><b>${esc(x.c.name)}</b><small>${x.rp?'Repeat customer':'One order so far'}</small></span></span><span>${x.n}</span><span class="amt">${money(x.s)}</span><span class="fsh"><span class="tr"><i style="width:${Math.max(2,x.s/mxs*100)}%"></i></span><small>${pct(x.s,t.s)}</small></span><span>${fmtD(x.last)}</span><span class="${x.owed>0.005?'late':''}">${x.owed>0.005?money(x.owed):'–'}</span></button>`).join('')||'<p class="empty">No sales this year.</p>'}</div>
+ ${cs.length>10?`<button class="pill" data-act="fcall" style="margin-top:12px">${all?'Show the top 10':`Show all ${cs.length}`}</button>`:''}</section>
+ <section class="cardx" style="margin-top:20px"><div class="ch"><h2 class="sec">Best sellers <span>what you sold most in ${y}</span></h2>
+  <div class="seg fseg" role="tablist" aria-label="Sort best sellers"><button class="pill${by==='s'?' on':''}" data-act="fbs" data-v="s" role="tab" aria-selected="${by==='s'}">By sales</button><button class="pill${by==='o'?' on':''}" data-act="fbs" data-v="o" role="tab" aria-selected="${by==='o'}">By times ordered</button></div></div>
+ <div class="rows fprod"><div class="rh"><span>Product or service</span><span>Times ordered</span><span>How many</span><span>Sales</span><span>Share</span></div>
+ ${ps.slice(0,15).map((p,i)=>`<div class="rw"><span class="jn"><span class="frk">${i+1}</span><span><b>${esc(p.k)}</b></span></span><span>${p.o.size}</span><span>${esc(qty(p))||'–'}</span><span class="amt">${money(p.s)}</span><span class="fsh"><span class="tr"><i style="width:${Math.max(2,p.s/mxp*100)}%;background:var(--org)"></i></span><small>${pct(p.s,pt)}</small></span></div>`).join('')||'<p class="empty">No sales this year.</p>'}</div>
+ <p class="note-s">Lines with the same product name are added together, so "Banner, hemmed and grommeted" counts every banner size. Deposits and discounts are left out.</p></section>`}
+
+/* contractors */
+const kYear=(k,y)=>subs().filter(s=>s.con===k.id&&s.paid&&yrOf(s.paidOn||s.date)===y);
+const kOwed=k=>subs().filter(s=>s.con===k.id&&!s.paid);
+const subWhat=s=>{const j=s.jobId&&job(s.jobId),v=s.inv&&state.invoices.find(x=>x.id===s.inv);return [j?`<button class="linkb" data-job="${j.id}">#${j.id} ${esc(j.title)}</button>`:'',v?`<button class="linkb" data-doc="i:${esc(v.id)}">${esc(v.id)}</button>`:''].filter(Boolean).join(' · ')};
+function finCon(y){const ks=cons(),th=t1099(y),open=ui.fk;
+ const paidY=subs().filter(s=>s.paid&&yrOf(s.paidOn||s.date)===y),owedAll=subs().filter(s=>!s.paid);
+ const need=ks.filter(k=>!k.corp&&subAmt(kYear(k,y))>=th);
+ const jobs=state.jobs.filter(j=>j.stage!=='done'||diff(j.due)>-60).sort((a,b)=>b.id-a.id);
+ const row=k=>{const py=subAmt(kYear(k,y)),ow=kOwed(k),n=new Set(subs().filter(s=>s.con===k.id&&yrOf(s.date)===y).map(s=>s.jobId||s.inv)).size,is=open===k.id;
+  const chips=[!k.corp&&py>=th?`<span class="chip o">Needs a 1099</span>`:'',!k.corp&&py>=th&&!k.w9?`<span class="chip dn">No W-9 yet</span>`:'',k.corp?'<span class="chip g">Corporation</span>':'',k.active===false?'<span class="chip g">Not used now</span>':'',ow.some(s=>s.done)?'<span class="chip up">Done, ready to pay</span>':''].join('');
+  const ps=subs().filter(s=>s.con===k.id&&(yrOf(s.date)===y||!s.paid)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const fi=(f,l,ty)=>`<label class="f">${l}<input id="fk-${f}" data-k="${esc(k.id)}"${ty?` type="${ty}"`:''} value="${esc(k[f]||'')}"></label>`;
+  return `<article class="fkrow${is?' on':''}"><button class="fkh" data-act="fkopen" data-v="${esc(k.id)}" aria-expanded="${is}"><span class="cav">${esc(kName(k).replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?')}</span>
+   <span class="fkn"><b>${esc(kName(k))}</b><small>${esc([k.co&&k.name?k.name:'',k.trade].filter(Boolean).join(' · '))}</small></span><span class="fkc">${chips}</span>
+   <span class="fkv"><small>Paid in ${y}</small><b>${money(py)}</b></span><span class="fkv"><small>Not paid yet</small><b class="${ow.length?'late':''}">${ow.length?money(subAmt(ow)):'–'}</b></span><span class="fkv"><small>Jobs</small><b>${n}</b></span></button>
+  ${is?`<div class="fkb"><div class="fkd">${fi('name','Name')}${fi('co','Company')}<label class="f">Kind of work<select id="fk-trade" data-k="${esc(k.id)}">${CTR.map(x=>`<option${x===k.trade?' selected':''}>${x}</option>`).join('')}</select></label>${fi('phone','Phone','tel')}${fi('email','Email','email')}${fi('rate','Usual rate','')}
+   <label class="ck"><input type="checkbox" id="fk-w9" data-k="${esc(k.id)}"${k.w9?' checked':''}> W-9 on file</label><label class="ck"><input type="checkbox" id="fk-corp" data-k="${esc(k.id)}"${k.corp?' checked':''}> It's a corporation (most don't get a 1099)</label><label class="ck"><input type="checkbox" id="fk-act" data-k="${esc(k.id)}"${k.active!==false?' checked':''}> Still working with them</label></div>
+   <h3 class="fkt">Their page <span>jobs, addresses and pay, with a button to mark work done</span></h3>${subLinkBox(k)}
+   <h3 class="fkt">Payments <span>${y} and anything not paid yet</span></h3>
+   <ul class="fpay">${ps.map(s=>`<li><span class="fpd">${fmtD(s.date)}</span><span class="fpw"><b>${esc(s.svc||'Work')}</b><small>${subWhat(s)||'Not linked to a job'}</small>${s.done&&!s.paid?`<small class="fdone">Marked done ${ago(s.done.t)}${s.done.note?`: “${esc(s.done.note)}”`:''}</small>${(s.done.photos||[]).length?`<span class="phs sm">${s.done.photos.map((u,i)=>`<img src="${esc(u)}" alt="Finished work photo ${i+1}">`).join('')}</span>`:''}`:''}</span><b class="fpa">${money2(s.amt)}</b>
+    ${s.paid?`<button class="chip up fpb" data-act="subpay" data-v="${esc(s.id)}" title="Click to mark as not paid">Paid ${esc(fmtD(s.paidOn||s.date))}</button>`:`<button class="pill sm" data-act="subpay" data-v="${esc(s.id)}">Mark paid</button>`}
+    <button class="x sm" data-act="subdel" data-v="${esc(s.id)}" aria-label="Remove this payment">×</button></li>`).join('')||'<li class="empty">No payments yet.</li>'}</ul>
+   <form id="subadd" data-k="${esc(k.id)}" class="fadd"><input id="sa-svc" placeholder="What they did, like Wrap install" aria-label="What they did" required><input id="sa-amt" type="number" min="0" step="0.01" placeholder="You pay $" aria-label="Amount you pay" required>
+    <select id="sa-job" aria-label="Job"><option value="">No job</option>${jobs.map(j=>`<option value="${j.id}">#${j.id} ${esc(j.title)}</option>`).join('')}</select><input id="sa-date" type="date" value="${iso(today())}" aria-label="Date"><label class="ck"><input type="checkbox" id="sa-paid"> Paid</label><button class="btn">Add payment</button></form>
+   <div class="fkx"><button class="linkb fdel" data-act="fkdel" data-v="${esc(k.id)}">Remove this contractor</button></div></div>`:''}</article>`};
+ return `<div class="kpis">${kpi('Paid to contractors',money(subAmt(paidY)),y,'g')}${kpi('Not paid yet',money(subAmt(owedAll)),owedAll.length+' payment'+(owedAll.length===1?'':'s'),owedAll.length?'o':'g')}${(()=>{const r=owedAll.filter(s=>s.done);return r.length?kpi('Ready to pay',money(subAmt(r)),r.length+' marked done','up'):kpi('Contractors',ks.filter(k=>k.active!==false).length,'working with you','n')})()}${kpi('Need a 1099',need.length,`paid ${money(th)} or more`,need.length?'o':'g')}</div>
+ <div class="fconh"><p class="note-s">Mark a line on an invoice as done by a contractor, add a cost on a job, or add a payment here. It all lands in one place, so at the end of the year you see what each one was paid and what you made on their jobs.</p>
+  <div class="fconb"><button class="pill" data-act="fin1099">Download ${y} totals for 1099s</button><button class="btn" data-act="fknew">+ Add a contractor</button></div></div>
+ ${ui.fincsv&&ui.fincsv.k==='1099'?finCsvBox():''}
+ <div class="fklist">${ks.slice().sort((a,b)=>(b.active!==false)-(a.active!==false)||subAmt(kYear(b,y))-subAmt(kYear(a,y))).map(row).join('')||'<p class="empty">No contractors yet. Add the people and companies you pay to help on jobs.</p>'}</div>
+ <p class="note-s">For ${y} a contractor who isn't a corporation needs a 1099-NEC once you pay them ${money(th)} or more in the year${+y>=2027?' (the $2,000 limit goes up with inflation from 2027, so check the current amount)':''}. Shop Command doesn't keep tax ID numbers. Keep W-9 forms somewhere safe, and check with your accountant.</p>`}
+
+/* taxes */
+function finTax(y){const {M,t}=finYear(y),q=[0,1,2,3].map(i=>M.slice(i*3,i*3+3).reduce((a,m)=>({s:a.s+m.s,tx:a.tx+m.tx,txin:a.txin+m.txin}),{s:0,tx:0,txin:0}));
+ const p=+S().itax>=0&&S().itax!==''&&S().itax!=null?+S().itax:25,per=[[0,3,`${y}-04-15`,'Jan to Mar'],[3,5,`${y}-06-15`,'Apr and May'],[5,8,`${y}-09-15`,'Jun to Aug'],[8,12,`${+y+1}-01-15`,'Sep to Dec']];
+ const rows=per.map(([a,b,due,n])=>{const pr=M.slice(a,b).reduce((x,m)=>x+m.s-m.c,0);return {n,pr,set:Math.max(0,pr)*p/100,due}}),nx=rows.find(r=>diff(r.due)>=0);
+ return `<div class="kpis">${kpi('Sales tax charged',money(t.tx),'on invoices in '+y,'g')}${kpi('Sales tax collected',money(t.txin),'from payments received','n')}${kpi('Profit',money(t.pr),'before income tax',t.pr>=0?'up':'dn')}${kpi('Put aside for income tax',money(Math.max(0,t.pr)*p/100),p+'% of profit','o')}</div>
+ <div class="dash2 rep"><section class="cardx"><h2 class="sec">Sales tax by quarter <span>${y}</span></h2>
+  <div class="scroll"><table class="ftab"><thead><tr><th>Quarter</th><th>Sales</th><th>Tax charged</th><th>Tax collected</th></tr></thead><tbody>${q.map((r,i)=>`<tr><td>${['Jan to Mar','Apr to Jun','Jul to Sep','Oct to Dec'][i]}</td><td>${money(r.s)}</td><td>${money2(r.tx)}</td><td>${money2(r.txin)}</td></tr>`).join('')}<tr class="tot"><td>Year</td><td>${money(t.s)}</td><td>${money2(t.tx)}</td><td>${money2(t.txin)}</td></tr></tbody></table></div>
+  <p class="note-s">Tax charged is the sales tax on the invoices you sent. Tax collected is the part of it customers have paid so far. The money isn't yours: it goes to the state, monthly or quarterly depending on where you are. Set the usual rate in Settings, and change it on any invoice.</p></section>
+ <section class="cardx"><h2 class="sec">Income tax to put aside <span>estimated payments</span></h2>
+  <label class="f fpct">Put aside this much of your profit (%)<input id="fin-pct" type="number" min="0" max="60" step="1" value="${p}"></label>
+  <div class="scroll"><table class="ftab"><thead><tr><th>Months</th><th>Profit</th><th>Put aside</th><th>Pay by</th></tr></thead><tbody>${rows.map(r=>`<tr${nx===r?' class="fnext"':''}><td>${r.n}</td><td class="${r.pr<0?'late':''}">${money(r.pr)}</td><td>${money(r.set)}</td><td>${fmtD(r.due)}${nx===r?' <span class="chip o">Next</span>':''}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note-s">These follow the IRS dates for quarterly estimated tax. Profit here is sales minus materials, shop labor, contractors and outside costs, so it's a guide, not your tax bill. Your accountant can tell you the right percentage.</p></section></div>
+ <div class="dash2 rep"><section class="cardx"><h2 class="sec">Costs that lower your taxes <span>${y}</span></h2>
+  ${[['Materials',t.mat,'Estimated from your material costs'],['Contractors',t.con,'Payments on jobs invoiced this year'],['Other outside costs',t.oth,'Permits, rentals and the like'],['Shop labor',t.lab,'Wages go through payroll, so your accountant counts them there'],...ECAT.map(c=>[c,expYear(y).filter(o=>o.e.cat===c).reduce((a,o)=>a+o.amt,0),'Running cost']).filter(x=>x[1]>0)].map(([n,v,h])=>`<div class="pfr"><span>${n}<small>${h}</small></span><b>${money(v)}</b></div>`).join('')}
+  ${(()=>{const tl=tripList(y),mi=tl.reduce((a,x)=>a+x.mi,0);return mi?`<div class="pfr"><span>Mileage<small>${fmtQty(Math.round(mi))} business miles at the IRS rate. If you use it, leave out that vehicle's gas and repairs.</small></span><b>${money(tripDed(tl))}</b></div>`:''})()}
+  <p class="note-s">Running costs and mileage come from the <button class="linkb" data-act="fint" data-v="exp">Expenses and mileage</button> tab.</p></section>
+ <section class="cardx"><h2 class="sec">For your accountant <span>year-end summary</span></h2>
+  <p class="note-s" style="margin-top:0">One file with sales, sales tax and costs by month, contractor totals for 1099s, and your top customers for ${y}. It opens in Excel or Google Sheets.</p>
+  <div class="fconb"><button class="btn" data-act="finyear">Download the ${y} summary</button><button class="pill" data-act="finprev" aria-expanded="${!!(ui.fincsv&&ui.fincsv.k==='year')}">${ui.fincsv&&ui.fincsv.k==='year'?'Hide the file':'See the file'}</button></div>
+  ${ui.fincsv&&ui.fincsv.k==='year'?finCsvBox():''}</section></div>
+ <p class="note-s">Estimates to help you plan. They are not tax advice.</p>`}
+function finCsv(kind,y){const th=t1099(y);
+ const kr=cons().map(k=>{const py=subAmt(kYear(k,y));return [kName(k),k.co&&k.name?k.name:'',k.trade||'',k.email||'',k.phone||'',k.w9?'Yes':'No',k.corp?'Yes':'No',py.toFixed(2),!k.corp&&py>=th?'Yes':'No']}).filter(r=>+r[7]>0);
+ const kh=['Contractor','Contact','Kind of work','Email','Phone','W-9 on file','Corporation',`Paid in ${y}`,'Needs a 1099'];
+ if(kind==='1099')return toCSV([kh,...kr]);
+ const {M,t}=finYear(y),cs=[...new Set(sentY(y).map(v=>v.cid).filter(Boolean))].map(id=>[cName(id),sentY(y).filter(v=>v.cid===id).reduce((a,v)=>a+netOf(v),0)]).sort((a,b)=>b[1]-a[1]).slice(0,20);
+ const f=n=>(+n).toFixed(2);
+ return toCSV([[`${S().shop||'Shop'} year-end summary ${y}`],[],['Month','Sales before tax','Sales tax charged','Money in','Sales tax collected','Costs','Profit'],...M.map((m,i)=>[MN[i],f(m.s),f(m.tx),f(m.in),f(m.txin),f(m.c),f(m.s-m.c)]),['Year',f(t.s),f(t.tx),f(t.in),f(t.txin),f(t.cost),f(t.pr)],[],
+  ['Costs','Amount'],['Materials (estimated)',f(t.mat)],['Shop labor (hours x rate)',f(t.lab)],['Contractors',f(t.con)],['Other outside costs',f(t.oth)],...ECAT.map(c=>[c,expYear(y).filter(o=>o.e.cat===c).reduce((a,o)=>a+o.amt,0)]).filter(x=>x[1]>0).map(([c,v])=>[c+' (running cost)',f(v)]),[],
+  ['Business miles','Mileage deduction'],(()=>{const tl=tripList(y);return [fmtQty(Math.round(tl.reduce((a,x)=>a+x.mi,0))),f(tripDed(tl))]})(),[],kh,...kr,[],['Top customers','Sales before tax'],...cs.map(([n,s])=>[n,f(s)])])}
+const finCsvBox=()=>`<div class="fcsv"><textarea readonly rows="8" aria-label="File contents">${esc(ui.fincsv.text)}</textarea><div class="fconb"><button class="pill" data-act="fincopy">Copy the whole file</button>${ui.fincsv.msg?`<span class="note-s">${esc(ui.fincsv.msg)}</span>`:''}</div></div>`;
+async function finDl(kind){const y=finY(),text=finCsv(kind,y),name=kind==='1099'?`contractors-1099-${y}.csv`:`year-end-summary-${y}.csv`;
+ const r=await bkSave(name,text);ui.fincsv={k:kind,text,msg:r==='saved'?'Saved '+name+'.':bkErrT(r).replace(', or mark them by hand after typing them in','')};
+ if(r==='saved'&&kind==='1099'){ui.fincsv=null;ui.toast='Saved '+name+'.'}render()}
+
+/* invoice line: done by a contractor */
+function liSub(d,i){if(!can('sales')||!d||ui.doc[0]!=='i')return '';const s=subs().find(x=>x.inv===d.id&&x.li===i),ed=ui.lisub===i;
+ if(!ed)return s?`<div class="isub"><span class="isk">${ICK}</span><span><b>Done by ${esc(kName(KN(s.con)))}</b> · you pay ${money2(s.amt)} · ${s.paid?`paid ${esc(fmtD(s.paidOn||s.date))}`:'<span class="late">not paid yet</span>'}</span><button class="linkb" data-act="lisub" data-v="${i}">Change</button></div>`:'';
+ const f=ui.sf||{},k=f.k!=null?f.k:(s?s.con:(cons().find(x=>x.active!==false)||{}).id||'__new');
+ return `<form id="subform" class="isub ed" data-li="${i}"><span class="isk">${ICK}</span><div class="isf">
+  <label class="f">Contractor<select id="sub-k">${cons().filter(x=>x.active!==false||x.id===k).map(x=>`<option value="${esc(x.id)}"${x.id===k?' selected':''}>${esc(kName(x))}</option>`).join('')}<option value="__new"${k==='__new'?' selected':''}>+ New contractor</option></select></label>
+  ${k==='__new'?`<label class="f">New contractor's name<input id="sub-nn" value="${esc(f.nn||'')}" placeholder="Name or company" required></label>`:''}
+  <label class="f">What they did<input id="sub-svc" value="${esc(f.svc!=null?f.svc:(s?s.svc:(d.items[i]||{}).d||''))}"></label>
+  <label class="f">You pay ($)<input id="sub-amt" type="number" min="0" step="0.01" value="${esc(f.amt!=null?f.amt:(s?s.amt:''))}" required></label>
+  <label class="ck"><input type="checkbox" id="sub-paid"${(f.paid!=null?f.paid:s&&s.paid)?' checked':''}> Already paid</label></div>
+  <div class="isb"><button class="btn sm">Save</button><button type="button" class="pill sm" data-act="lisubx">Cancel</button>${s?`<button type="button" class="linkb fdel" data-act="subdel" data-v="${esc(s.id)}">Not a contractor job</button>`:''}</div>
+  <p class="note-s">Only you and your managers see this. It isn't printed on the customer's invoice.</p></form>`}
+const newSub=o=>{const s={id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:iso(today()),paid:false,...o};if(s.paid&&!s.paidOn)s.paidOn=s.date;subs().push(s);return s};
+const newCon=o=>{const k={id:'k'+Date.now().toString(36),name:'',co:'',trade:'Installer',phone:'',email:'',rate:'',w9:false,corp:false,active:true,...o};cons().push(k);return k};
+
+function finAct(a,v,el){switch(a){
+ case 'fint':ui.fint=v;ui.fincsv=null;ui.toast=null;ui.undo=null;window.scrollTo(0,0);return true;
+ case 'fbs':ui.fbs=v;return true;
+ case 'fcall':ui.fcall=!ui.fcall;return true;
+ case 'fkopen':ui.fk=ui.fk===v?null:v;return true;
+ case 'fknew':{if(!can('sales'))return false;const k=newCon({});ui.fk=k.id;save();render();setTimeout(()=>{const e=$('#fk-name');if(e)e.focus()},30);return false}
+ case 'fkdel':{const k=KN(v);if(!k||!can('sales'))return false;const n=subs().filter(s=>s.con===k.id).length;
+  if(n){k.active=false;ui.toast=`${kName(k)} has ${n} payment${n===1?'':'s'} on record, so they're kept and marked as not used now.`}else{state.cons=cons().filter(x=>x.id!==k.id);ui.fk=null}save();return true}
+ case 'subpay':{const s=subs().find(x=>x.id===v);if(!s||!can('sales'))return false;s.paid=!s.paid;s.paidOn=s.paid?iso(today()):null;const j=s.jobId&&job(s.jobId);if(j)log(j,`${s.paid?'Paid':'Marked not paid'}: ${kName(KN(s.con))}, ${money2(s.amt)}`,1);save();return true}
+ case 'subdel':{const i=subs().findIndex(x=>x.id===v);if(i<0||!can('sales'))return false;const s=subs()[i];subs().splice(i,1);const j=s.jobId&&job(s.jobId);if(j)log(j,`Removed contractor cost: ${kName(KN(s.con))}, ${money2(s.amt)}`,1);ui.lisub=null;ui.sf=null;save();return true}
+ case 'lisub':ui.lisub=+v;ui.sf={};return true;
+ case 'lisubx':ui.lisub=null;ui.sf=null;return true;
+ case 'fin1099':finDl('1099');return false;
+ case 'finyear':finDl('year');return false;
+ case 'finprev':ui.fincsv=ui.fincsv&&ui.fincsv.k==='year'?null:{k:'year',text:finCsv('year',finY())};return true;
+ case 'fincopy':{const ta=document.querySelector('.fcsv textarea');if(!ta)return false;ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(()=>{},()=>{});ui.fincsv.msg=ok||navigator.clipboard?'Copied. Paste it into a spreadsheet or an email.':'Select the text and copy it.';return true}
+ }}
+function finInput(t){const id=t.id||'';
+ if(id.startsWith('fk-')&&t.dataset.k){const k=KN(t.dataset.k);if(!k||!can('sales'))return true;const f=id.slice(3);
+  if(f==='w9'||f==='corp')k[f]=t.checked;else if(f==='act')k.active=t.checked;else k[f]=t.value;save();
+  if(t.type==='checkbox'||t.tagName==='SELECT')render();else{const h=t.closest('.fkrow');const b=h&&h.querySelector('.fkn b');if(b&&(f==='name'||f==='co'))b.textContent=kName(k)}return true}
+ if(id.startsWith('sub-')){ui.sf=ui.sf||{};const f=id.slice(4);ui.sf[f]=t.type==='checkbox'?t.checked:t.value;if(f==='k'){render()}return true}
+ if(id.startsWith('sa-'))return true;
+ if(id==='fin-y'){if(t.tagName==='SELECT'){ui.finy=t.value;ui.fincsv=null;render()}return true}
+ if(id==='fin-pct'){if(can('money')){S().itax=Math.max(0,Math.min(90,+t.value||0));save()}return true}
+ return false}
+function finSubmit(t){
+ if(t.id==='subform'&&ui.doc&&can('sales')){const d=doc(),i=+t.dataset.li,f=ui.sf||{},s0=subs().find(x=>x.inv===d.id&&x.li===i);
+  let k=$('#sub-k').value;const amt=+$('#sub-amt').value,svc=$('#sub-svc').value.trim()||((d.items[i]||{}).d)||'Work',paid=$('#sub-paid').checked;
+  if(k==='__new'){const nn=($('#sub-nn')||{}).value;if(!nn||!nn.trim())return true;k=newCon({co:nn.trim()}).id}
+  if(!(amt>=0))return true;
+  if(s0)Object.assign(s0,{con:k,svc,amt,paid,paidOn:paid?(s0.paidOn||iso(today())):null,jobId:d.jobId||null});
+  else{const s=newSub({con:k,svc,amt,paid,inv:d.id,li:i,jobId:d.jobId||null,date:d.issued||iso(today())});const j=s.jobId&&job(s.jobId);if(j)log(j,`Contractor on ${d.id}: ${kName(KN(k))}, ${svc}, ${money2(amt)}`,1)}
+  ui.lisub=null;ui.sf=null;save();render();return true}
+ if(t.id==='subadd'&&can('sales')){const k=KN(t.dataset.k),svc=$('#sa-svc').value.trim(),amt=+$('#sa-amt').value;if(!k||!svc||!(amt>0))return true;
+  const jid=+$('#sa-job').value||null,s=newSub({con:k.id,svc,amt,jobId:jid,date:$('#sa-date').value||iso(today()),paid:$('#sa-paid').checked});
+  const j=jid&&job(jid);if(j)log(j,`Contractor cost added: ${kName(k)}, ${svc}, ${money2(amt)}`,1);save();render();return true}
+ return false}
+/* sample contractors and the first half of the year */
+function initFin(st){if(st.fin1)return;st.fin1=1;
+ st.cons=st.cons||[{id:'k1',name:'Marco Diaz',co:'Diaz Wrap Installs',trade:'Installer',phone:'555-0181',email:'marco@diazwraps.example',rate:'$45 an hour',w9:true,corp:false,active:true},
+  {id:'k2',name:'Sam Okafor',co:'Bright Line Electric',trade:'Electrician',phone:'555-0192',email:'sam@brightline.example',rate:'$450 a sign hookup',w9:true,corp:false,active:true},
+  {id:'k3',name:'Kelly Tran',co:'',trade:'Designer',phone:'555-0127',email:'kelly@kellytran.example',rate:'$55 an hour',w9:false,corp:false,active:true},
+  {id:'k4',name:'',co:'Precision Routing Co.',trade:'Fabricator',phone:'555-0145',email:'orders@precisionrouting.example',rate:'',w9:true,corp:true,active:true}];
+ st.subs=st.subs||[];const t0=today(),S0=(o)=>st.subs.push({id:'s'+(st.subs.length+1),paid:true,...o,paidOn:o.paid===false?null:(o.paidOn||o.date)});
+ // first half of the year: older paid invoices with sales tax
+ const T=[['c1','Van lettering, Ford Transit','graphics',[['Cut vinyl lettering',36,9,'sq ft'],['Install labor',3,95,'hr']]],['c6','Open house signs × 40','sign',[['Yard sign with stake',40,14.5]]],
+  ['c13','Full wrap, Ram ProMaster','wrap',[['Design time',4,85,'hr'],['Printed wrap film with laminate',260,12,'sq ft'],['Install labor',8,95,'hr']]],['c4','Patio banners','sign',[['Banner, hemmed and grommeted',96,6,'sq ft']]],
+  ['c10','Fleet wrap, 2 box trucks','wrap',[['Design time',6,85,'hr'],['Printed wrap film with laminate',760,12,'sq ft'],['Install labor',22,95,'hr']]],['c11','Lobby wall mural','graphics',[['Wall mural film',140,14,'sq ft'],['Install labor',4,95,'hr']]],
+  ['c2','Storefront channel letters','sign',[['Channel letter, 18 in., lit',9,520],['Install labor',4,95,'hr']]],['c12','Truck door logos × 6','graphics',[['DOT numbers and door logos, per truck',6,185]]],
+  ['c8','Real estate riders × 60','sign',[['Aluminum sign, 2 sided',60,31]]],['c3','Color change wrap, Tesla','wrap',[['Color change film',240,10,'sq ft'],['Install labor',12,95,'hr']]],['c9','Window perf, 3 panes','graphics',[['Window perf with laminate',72,11,'sq ft'],['Install labor',2,95,'hr']]]];
+ if(!st.invoices.some(v=>v.id==='INV-2990')){let seq=2990;
+  for(let mo=11;mo>=6;mo--){const cnt=mo%2?4:3;for(let i=0;i<cnt;i++){const [cid,title,type,items]=T[(mo*2+i)%T.length];
+   const iss=new Date(t0.getFullYear(),t0.getMonth()-mo,4+i*7),due=new Date(iss),pd=new Date(iss);due.setDate(due.getDate()+14);pd.setDate(pd.getDate()+9);
+   const v={id:'INV-'+(seq++),cid:st.customers.some(c=>c.id===cid)?cid:'',title,type,jobId:null,issued:iso(iss),due:iso(due),sent:true,items:items.map(([d,q,p,u])=>L(d,q,p,u)),disc:0,tax:8.25,notes:'Thank you for your business.',pay:[],by:'mike'};
+   v.pay=[{amt:+calc(v).total.toFixed(2),method:['Card','Check','ACH'][i%3],date:iso(pd)}];st.invoices.push(v);
+   const li=v.items.findIndex(x=>x.d==='Install labor'),dz=v.items.findIndex(x=>x.d==='Design time'),ch=v.items.findIndex(x=>/^Channel letter/.test(x.d));
+   if(type==='wrap'&&li>=0)S0({con:'k1',svc:'Wrap install',amt:v.items[li].qty*45,inv:v.id,li,jobId:null,date:v.issued,paidOn:iso(pd)});
+   if(ch>=0)S0({con:'k2',svc:'Sign hookup and permit wiring',amt:900,inv:v.id,li:ch,jobId:null,date:v.issued,paidOn:iso(pd)});
+   if(dz>=0)S0({con:'k3',svc:'Wrap design',amt:750,inv:v.id,li:dz,jobId:null,date:v.issued,paidOn:iso(pd)});
+   if(type==='sign'&&i===1)S0({con:'k4',svc:'CNC routing',amt:240,inv:v.id,li:0,jobId:null,date:v.issued,paidOn:iso(pd)})}}}
+ // older sample invoices charged sales tax too
+ st.invoices.filter(v=>/^INV-30[6-9]\d$/.test(v.id)&&!v.jobId&&!+v.tax).forEach(v=>{const old=calc(v).total,full=paidOf(v)>=old-0.005;v.tax=8.25;const nw=calc(v).total;if(old>0)v.pay.forEach(p=>{p.amt=+(p.amt*nw/old).toFixed(2)});if(full&&v.pay.length){const d=nw-paidOf(v);v.pay[v.pay.length-1].amt=+(v.pay[v.pay.length-1].amt+d).toFixed(2)}});
+ // recent invoices that used contractors
+ st.invoices.filter(v=>v.sent&&/^INV-30[6-9]/.test(v.id)).forEach((v,n)=>{const li=v.items.findIndex(x=>x.d==='Install labor'),dz=v.items.findIndex(x=>x.d==='Design time'),pd=(v.pay[0]||{}).date||v.issued;
+  if(v.type==='wrap'&&li>=0&&n%2===0)S0({con:'k1',svc:'Wrap install',amt:v.items[li].qty*45,inv:v.id,li,jobId:null,date:v.issued,paidOn:pd});
+  if(dz>=0&&n%3===1)S0({con:'k3',svc:'Wrap design',amt:v.items[dz].qty*55,inv:v.id,li:dz,jobId:null,date:v.issued,paidOn:pd})});
+ // outside costs already on jobs that were really contractors
+ st.jobs.forEach(j=>{(j.costs||[]).slice().forEach(c=>{const k=/electric/i.test(c.d)?'k2':/\(sub\)|install/i.test(c.d)?'k1':null;if(!k)return;
+  S0({con:k,svc:c.d.replace(/\s*\(sub\)/i,''),amt:+c.amt||0,jobId:j.id,date:j.due&&j.due<iso(t0)?j.due:iso(t0),paid:false});j.costs.splice(j.costs.indexOf(c),1)})});
+ st.settings.itax=st.settings.itax??25;
+}
+
+/* ---------- running costs, receipts, mileage, materials used, cash ahead, contractor page ---------- */
+const ECAT=['Rent','Utilities','Insurance','Vehicles and fuel','Software','Equipment','Supplies','Marketing','Fees and services','Other'];
+const exps=()=>state.exp||(state.exp=[]),trips=()=>state.trips||(state.trips=[]);
+const EVERY={once:'One time',month:'Every month',year:'Every year'};
+/* every time an expense lands between two dates (inclusive) */
+function expOcc(from,to){const out=[];
+ exps().forEach(e=>{const st=e.date,end=e.end||'9999-12-31';if(!st)return;
+  if(e.every==='once'){if(st>=from&&st<=to)out.push({d:st,amt:+e.amt||0,e});return}
+  const d0=parse(st),step=e.every==='year'?12:1;
+  for(let i=0;i<600;i+=step){const d=new Date(d0.getFullYear(),d0.getMonth()+i,Math.min(d0.getDate(),28)),s=iso(d);if(s>to||s>end)break;if(s>=from)out.push({d:s,amt:+e.amt||0,e})}});
+ return out.sort((a,b)=>a.d<b.d?-1:1)}
+const expYear=y=>expOcc(y+'-01-01',[y+'-12-31',iso(today())].sort()[0]);
+const perMonth=()=>exps().filter(e=>e.every!=='once'&&(!e.end||e.end>=iso(today()))).reduce((a,e)=>a+(+e.amt||0)/(e.every==='year'?12:1),0);
+/* IRS business mileage rate by date; the owner can set their own */
+const mRate=d=>{const o=+S().mrate;if(o>0)return o;return d<'2026-01-01'?0.70:d<'2026-07-01'?0.725:0.76};
+/* trips: every install visit counts by itself, plus trips added by hand */
+function tripList(y){const out=[],seen=new Set(),now=iso(today()),cm=c=>+((C(c)||{}).miles)||0;
+ state.jobs.forEach(j=>{if(!j.install||yrOf(j.install)!==y||j.install>now)return;const m=cm(j.cid);if(!m)return;seen.add(j.id);
+  out.push({d:j.install,why:`Install: #${j.id} ${j.title}`,who:(j.who||[]).filter(w=>/install/i.test((P(w)||{}).role||'')).map(w=>fN(P(w).name)).join(', ')||'Crew',mi:m*2,auto:1,cid:j.cid})});
+ state.invoices.forEach(v=>{if(!v.sent||yrOf(v.issued)!==y||v.issued>now||(v.jobId&&seen.has(v.jobId)))return;if(!v.items.some(i=>/install/i.test(i.d||'')))return;
+  if(subs().some(s=>s.inv===v.id&&/install/i.test(s.svc||'')))return;const m=cm(v.cid);if(!m)return;
+  out.push({d:v.issued,why:`Install: ${v.title||v.id}`,who:'Crew',mi:m*2,auto:1,cid:v.cid})});
+ trips().forEach(t=>{if(yrOf(t.d)===y)out.push({...t,auto:0})});
+ return out.sort((a,b)=>a.d<b.d?1:-1)}
+const tripDed=l=>l.reduce((a,t)=>a+t.mi*mRate(t.d),0);
+
+/* materials actually used on a job */
+const usedCost=j=>(j.used||[]).reduce((a,u)=>a+(+u.cost||0),0);
+function matSec(j){const can2=can('stage')||can('edit');if(!can2&&!(j.used||[]).length)return '';const own=can('money'),u=j.used||[];
+ return `<h3>Materials used <span>${u.length?u.length+' item'+(u.length>1?'s':''):'take them out of stock here'}</span></h3>
+ ${u.length?`<ul class="mused">${u.map((x,i)=>`<li><span><span><b>${esc(fmtQty(x.qty))} ${esc(plU(x.u,+x.qty))}</b> · ${esc(x.n)}</span><small>${esc(fN((P(x.who)||{name:''}).name))} · ${ago(x.t)}</small></span>${own?`<b>${money(x.cost)}</b>`:''}${can2?`<button class="x sm" data-act="matdel" data-v="${i}" aria-label="Put ${esc(x.n)} back in stock">×</button>`:''}</li>`).join('')}</ul>`:''}
+ ${can2?`<form id="matform" class="inl"><select id="mat-s" aria-label="Material">${state.stock.map(s=>`<option value="${s.id}">${esc(s.n)} · ${s.qty} ${esc(plU(s.u,s.qty))} left</option>`).join('')}</select><input id="mat-q" type="number" min="0.1" step="any" value="1" aria-label="How many" style="max-width:80px"><button class="pill">Used it</button></form>`:''}
+ ${own&&u.length?`<p class="note-s">Job profit now uses these real costs instead of an estimate.</p>`:''}`}
+
+/* expenses and mileage tab */
+function finExp(y){const occ=expYear(y),tot=occ.reduce((a,o)=>a+o.amt,0),pm=perMonth(),rec=exps().filter(e=>e.every!=='once'),one=exps().filter(e=>e.every==='once'&&yrOf(e.date)===y).sort((a,b)=>a.date<b.date?1:-1);
+ const tl=tripList(y),mi=tl.reduce((a,t)=>a+t.mi,0),ded=tripDed(tl),f=ui.ef||{},cats=ECAT.map(c=>[c,occ.filter(o=>o.e.cat===c).reduce((a,o)=>a+o.amt,0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+ const allT=ui.tall?tl:tl.slice(0,10);
+ return `<div class="kpis">${kpi('Running costs',money(tot),y+' so far','g')}${kpi('Every month',money(pm),'regular costs','n')}${kpi('Receipts saved',exps().filter(e=>e.rc).length,'photos','')}${kpi('Mileage deduction',money(ded),fmtQty(Math.round(mi))+' miles','up')}</div>
+ <div class="dash2 rep"><section class="cardx"><h2 class="sec">Add a cost <span>rent, bills, a receipt</span></h2>
+  <form id="expform" class="expf"><label class="f">What it's for<input id="ex-d" value="${esc(f.d||'')}" placeholder="Shop rent, new squeegees" required></label>
+  <label class="f">Kind<select id="ex-cat">${ECAT.map(c=>`<option${c===(f.cat||'Supplies')?' selected':''}>${c}</option>`).join('')}</select></label>
+  <label class="f">Amount ($)<input id="ex-amt" type="number" min="0" step="0.01" value="${esc(f.amt||'')}" required></label>
+  <label class="f">How often<select id="ex-every">${Object.entries(EVERY).map(([k,n])=>`<option value="${k}"${k===(f.every||'once')?' selected':''}>${n}</option>`).join('')}</select></label>
+  <label class="f">${(f.every||'once')==='once'?'Date':'Starting'}<input id="ex-date" type="date" value="${esc(f.date||iso(today()))}"></label>
+  <label class="f exrc">Receipt photo<span class="filep"><input type="file" id="ex-rc" accept="image/*" capture="environment"></span>${f.rc?`<img src="${esc(f.rc)}" alt="Receipt to save">`:''}</label>
+  <div class="expb"><button class="btn">Add it</button>${f.rc?'<span class="note-s">Receipt photo ready</span>':''}</div></form>
+  <p class="note-s">Regular costs repeat by themselves, so add rent or insurance once. On a phone, the receipt button opens the camera.</p></section>
+ <section class="cardx"><h2 class="sec">Where it went <span>${y}</span></h2>${fHb(cats,money,'#3b93c4')||'<p class="empty">No costs yet.</p>'}</section></div>
+ <div class="dash2 rep"><section class="cardx"><h2 class="sec">Regular costs <span>${money(pm)} a month</span></h2>
+  <ul class="exl">${rec.map(e=>{const on=!e.end||e.end>=iso(today());return `<li${on?'':' class="off"'}><span><b>${esc(e.d)}</b><small>${esc(e.cat)} · ${EVERY[e.every]} · since ${fmtD(e.date)}${on?'':' · stopped '+fmtD(e.end)}</small></span><b>${money2(e.amt)}</b>${on?`<button class="pill sm" data-act="expstop" data-v="${esc(e.id)}">Stop</button>`:`<button class="pill sm" data-act="expgo" data-v="${esc(e.id)}">Start again</button>`}<button class="x sm" data-act="expdel" data-v="${esc(e.id)}" aria-label="Remove ${esc(e.d)}">×</button></li>`}).join('')||'<li class="empty">None yet.</li>'}</ul></section>
+ <section class="cardx"><h2 class="sec">One-time costs <span>${y}</span></h2>
+  <ul class="exl">${one.map(e=>`<li><span class="exd">${fmtD(e.date)}</span><span><b>${esc(e.d)}</b><small>${esc(e.cat)}</small></span><b>${money2(e.amt)}</b>${e.rc?`<button class="exth" data-act="expimg" data-v="${esc(e.id)}" aria-label="See the receipt"><img src="${esc(e.rc)}" alt=""></button>`:'<span class="exno">No receipt</span>'}<button class="x sm" data-act="expdel" data-v="${esc(e.id)}" aria-label="Remove ${esc(e.d)}">×</button></li>${ui.expimg===e.id&&e.rc?`<li class="exbig"><img src="${esc(e.rc)}" alt="Receipt for ${esc(e.d)}"></li>`:''}`).join('')||'<li class="empty">None this year.</li>'}</ul></section></div>
+ <section class="cardx mil"><div class="ch"><h2 class="sec">Mileage <span>${fmtQty(Math.round(mi))} business miles in ${y} · ${money(ded)} deduction</span></h2></div>
+  <p class="note-s" style="margin-top:0">Install trips log themselves: each install counts the round trip to the customer, using the miles on their customer card. Add supply runs and site visits below.</p>
+  <div class="rows mrows"><div class="rh"><span>Date</span><span>Trip</span><span>Who</span><span>Miles</span><span>Deduction</span><span></span></div>
+  ${allT.map(t=>`<div class="rw"><span>${fmtD(t.d)}</span><span class="jn"><span><b>${esc(t.why)}</b>${t.cid?`<small>${esc(cName(t.cid))}</small>`:''}</span></span><span>${esc(t.who||'')}</span><span>${fmtQty(t.mi)}</span><span>${money2(t.mi*mRate(t.d))}</span><span>${t.auto?'<span class="chip g">By itself</span>':`<button class="x sm" data-act="tripdel" data-v="${esc(t.id)}" aria-label="Remove trip">×</button>`}</span></div>`).join('')||'<p class="empty">No trips yet. Add miles to your customers to log installs by themselves.</p>'}</div>
+  ${tl.length>10?`<button class="pill" data-act="tall" style="margin-top:10px">${ui.tall?'Show fewer':`Show all ${tl.length} trips`}</button>`:''}
+  <form id="tripform" class="tripf"><input id="tr-d" type="date" value="${iso(today())}" aria-label="Date"><input id="tr-why" placeholder="Supply run, site visit" aria-label="Where and why" required><input id="tr-mi" type="number" min="0" step="0.1" placeholder="Miles, round trip" aria-label="Miles, round trip" required><button class="pill">Add trip</button></form>
+  <p class="note-s">The IRS rate is 72.5¢ a mile for Jan to Jun 2026. Reports say it rose to 76¢ from July 1; check with your accountant. Use the mileage rate or your real gas and repair costs for a vehicle, not both.</p></section>`}
+
+/* cash for the next 60 days */
+function cashItems(){const t0=iso(today()),end=iso(new Date(today().getTime()+62*864e5)),cl=d=>!d||d<t0?t0:d,out=[];
+ state.invoices.filter(v=>v.sent&&balOf(v)>0.005).forEach(v=>out.push({d:cl(v.due),amt:balOf(v),k:'in',t:`${v.id} · ${cName(v.cid)}`,late:v.due<t0}));
+ subs().filter(s=>!s.paid).forEach(s=>{const j=s.jobId&&job(s.jobId);out.push({d:cl(s.done?t0:(j&&j.install)||s.date),amt:+s.amt||0,k:'out',t:`${kName(KN(s.con))} · ${s.svc}`})});
+ (state.pos||[]).filter(p=>p.st==='ordered').forEach(p=>out.push({d:cl(p.eta),amt:p.items.reduce((a,i)=>a+(+i.qty||0)*(+i.cost||0),0),k:'out',t:`${p.id} · ${p.vendor}`}));
+ expOcc(t0,end).filter(o=>o.e.every!=='once'||o.d>t0).forEach(o=>out.push({d:o.d,amt:o.amt,k:'out',t:o.e.d}));
+ const y=yrOf(t0),pct0=+S().itax>=0&&S().itax!==''&&S().itax!=null?+S().itax:25;
+ [[`${y}-04-15`,y,0,3],[`${y}-06-15`,y,3,5],[`${y}-09-15`,y,5,8],[`${+y+1}-01-15`,y,8,12],[`${y}-01-15`,String(+y-1),8,12]].forEach(([due,yy,a,b])=>{if(due<t0||due>end)return;const M=finYear(yy).M,pr=M.slice(a,b).reduce((x,m)=>x+m.s-m.c,0);if(pr>0)out.push({d:due,amt:pr*pct0/100,k:'out',t:'Estimated income tax payment'})});
+ [[`${y}-01-20`,String(+y-1),9],[`${y}-04-20`,y,0],[`${y}-07-20`,y,3],[`${y}-10-20`,y,6],[`${+y+1}-01-20`,y,9]].forEach(([due,yy,m0])=>{if(due<t0||due>end)return;const M=finYear(yy).M,tx=M.slice(m0,m0+3).reduce((x,m)=>x+m.txin,0);if(tx>0)out.push({d:due,amt:tx,k:'out',t:'Sales tax to the state (about)'})});
+ return out.filter(x=>x.amt>0.005&&x.d<=end).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.k==='in'?-1:1)}
+function finCash(){const it=cashItems(),cash=+S().cash||0,t0=today(),W=[...Array(9)].map((_,i)=>{const a=new Date(t0.getTime()+i*7*864e5),b=new Date(a.getTime()+6*864e5);return {a:iso(a),b:iso(b),in:0,out:0,l:[]}});
+ it.forEach(x=>{const w=W.find(w=>x.d>=w.a&&x.d<=w.b);if(w){w[x.k]+=x.amt;w.l.push(x)}});let bal=cash;W.forEach(w=>{bal+=w.in-w.out;w.bal=bal});
+ const tin=W.reduce((a,w)=>a+w.in,0),tout=W.reduce((a,w)=>a+w.out,0),low=W.reduce((m,w)=>w.bal<m.bal?w:m,W[0]),mx=Math.max(1,...W.map(w=>Math.max(w.in,w.out))),cush=+S().cushion||0;
+ const late=it.filter(x=>x.late),open=ui.cw;
+ return `<div class="kpis"><div class="kpi"><span class="t">Cash in the bank now</span><label class="fcash"><span>$</span><input id="fin-cash" type="number" step="100" value="${cash||''}" placeholder="0" aria-label="Cash in the bank now"></label></div>${kpi('Coming in',money(tin),'next 60 days','up')}${kpi('Going out',money(tout),'next 60 days','o')}${kpi('In 60 days',money(W[8].bal),low.bal<cush?`lowest ${money(low.bal)}`:'lowest '+money(low.bal),low.bal<cush?'dn':'up')}</div>
+ ${low.bal<cush?`<p class="cwarn"><b>Tight week ahead:</b> the week of ${fmtD(low.a)} drops to ${money(low.bal)}${cush?`, under your ${money(cush)} cushion`:''}. ${late.length?`Chasing the ${late.length} late invoice${late.length>1?'s':''} (${money(late.reduce((a,x)=>a+x.amt,0))}) would help.`:''}</p>`:''}
+ <section class="cardx"><div class="ch"><h2 class="sec">Week by week <span>click a week to see what's in it</span></h2><label class="fcush">Warn me under $<input id="fin-cush" type="number" step="500" min="0" value="${cush||''}" placeholder="0" aria-label="Warn me when cash drops under"></label></div>
+ <div class="cweeks">${W.map((w,i)=>`<button class="cwk${w===low&&w.bal<cush?' low':''}${open===i?' on':''}" data-act="cwk" data-v="${i}" aria-expanded="${open===i}"><span class="cbars"><i class="in" style="height:${w.in/mx*100}%"></i><i class="out" style="height:${w.out/mx*100}%"></i></span><small>${i===0?'This week':parse(w.a).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</small><b class="${w.bal<0?'late':''}">${kM(w.bal)}</b></button>`).join('')}</div>
+ <div class="legend"><span><i style="background:var(--ok)"></i>Coming in</span><span><i style="background:var(--org)"></i>Going out</span><span>Bottom number: cash at the end of the week</span></div>
+ ${open!=null&&W[open]?`<div class="cwl"><h3>${fmtD(W[open].a)} to ${fmtD(W[open].b)} <span>${money(W[open].in)} in · ${money(W[open].out)} out</span></h3><ul>${W[open].l.map(x=>`<li><span>${fmtD(x.d)}</span><span>${esc(x.t)}${x.late?' <span class="chip dn">late</span>':''}</span><b class="${x.k==='in'?'cin':'cout'}">${x.k==='in'?'+':'−'}${money2(x.amt)}</b></li>`).join('')||'<li class="empty">Nothing this week.</li>'}</ul></div>`:''}</section>
+ <p class="note-s">Money in is what customers owe, on each invoice's due date (late ones count this week, though they may slip). Money out is unpaid contractors, supply orders on the way, your regular costs, estimated income tax and sales tax (many states want it by the 20th of the next month; yours may differ).</p>`}
+
+/* the contractor's own page */
+const subUrl=k=>location.href.split('#')[0]+'#sub/'+k.tok;
+function vSubPage(){const k=cons().find(x=>x.tok&&x.tok===ui.subp),s=S();
+ const back=`<div class="pbar"><span><b>Contractor page preview.</b> ${k?`<span class="pbx">This is what ${esc(kName(k))} sees. Only their own jobs, nothing about your other costs or prices.</span>`:''}</span><a class="pill" href="#reports">← Back to Shop Command</a></div>`;
+ if(!k)return back+`<div class="portal"><section class="phero"><h1>This link no longer works</h1><p>Ask the shop to send you a new one.</p></section></div>`;
+ const mine=subs().filter(x=>x.con===k.id),open=mine.filter(x=>!x.done&&!x.paid).sort((a,b)=>((job(a.jobId)||{}).install||a.date)<((job(b.jobId)||{}).install||b.date)?-1:1),past=mine.filter(x=>x.done||x.paid).sort((a,b)=>((b.done&&b.done.t)||0)-((a.done&&a.done.t)||0)||(b.date>a.date?1:-1)).slice(0,8);
+ const first=(k.name||k.co||'').split(' ')[0];
+ const card=x=>{const j=x.jobId&&job(x.jobId),c=j&&C(j.cid),p=j&&lastProof(j),f=ui.sbf===x.id,ph=(ui.sbph||{})[x.id]||[];
+  return `<article class="pcd sbc"><div class="pcd-body wide"><div class="ch"><div><span class="chip n">${j&&j.install?`${esc(fmtD(j.install))}${j.time?' · '+esc(j.time):''}`:'Date to be set'}</span><h3>${esc(x.svc||'Work')}${j?`: ${esc(j.title)}`:''}</h3></div><b class="pbig">${money2(x.amt)}</b></div>
+  <dl class="pspec">${j?`<dt>Customer</dt><dd>${esc(j.cust)}${c&&c.contact?`, ${esc(c.contact)}`:''}${c&&c.phone?` · <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>`:''}</dd>`:''}${c&&c.addr?`<dt>Where</dt><dd>${esc(c.addr)} · <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.addr)}" target="_blank" rel="noopener">Directions</a></dd>`:''}${j&&j.spec.Vehicle?`<dt>Vehicle</dt><dd>${esc(j.spec.Vehicle)}</dd>`:''}${j&&j.spec.Film?`<dt>Film</dt><dd>${esc(j.spec.Film)}</dd>`:''}${j&&j.spec.Coverage?`<dt>Coverage</dt><dd>${esc(j.spec.Coverage)}</dd>`:''}${s.phone?`<dt>Shop</dt><dd><a href="tel:${esc(s.phone)}">${esc(s.phone)}</a></dd>`:''}</dl>
+  ${p?`<div class="sbproof">${proofArt(j,p)}<small>Approved design, proof v${p.v}</small></div>`:''}
+  ${f?`<form class="sbform" data-s="${esc(x.id)}"><label class="f">Anything we should know?<textarea id="sb-note" rows="3" placeholder="Done, customer signed off. Left the extra film in the van.">${esc(ui.sbn||'')}</textarea></label>
+   <label class="f">Photos of the finished work<span class="filep"><input type="file" data-sbph="${esc(x.id)}" accept="image/*" multiple></span></label>${ph.length?`<div class="phs">${ph.map((u,i)=>`<figure class="phf"><img src="${esc(u)}" alt="Photo ${i+1}"></figure>`).join('')}</div>`:''}
+   <div class="pacts"><button class="btn">Mark it done</button><button type="button" class="pill" data-act="sbf" data-v="">Cancel</button></div></form>`
+  :`<div class="pacts"><button class="btn" data-act="sbf" data-v="${esc(x.id)}">I finished this job</button>${s.phone?`<a class="pill" href="tel:${esc(s.phone)}">Call the shop</a>`:''}</div>`}</div></article>`};
+ return back+`<div class="portal"><section class="phero"><h1>Hi ${esc(first||'there')}</h1><p>Your jobs with ${esc(s.shop||'us')}. Tap "I finished this job" when it's done and add a few photos. We'll get you paid.</p></section>
+ <h2 class="psec">Coming up <span>${open.length}</span></h2>${open.map(card).join('')||'<p class="empty">Nothing waiting for you right now.</p>'}
+ ${past.length?`<h2 class="psec">Finished</h2><ul class="sbpast">${past.map(x=>{const j=x.jobId&&job(x.jobId);return `<li><span><b>${esc(x.svc||'Work')}${j?`: ${esc(j.title)}`:''}</b><small>${x.done?`Done ${esc(fmtD(iso(new Date(x.done.t))))}`:`${esc(fmtD(x.date))}`}</small></span><b>${money2(x.amt)}</b><span class="chip ${x.paid?'up':'o'}">${x.paid?`Paid ${esc(fmtD(x.paidOn||x.date))}`:'Payment on the way'}</span></li>`}).join('')}</ul>`:''}</div>`}
+const subLinkBox=k=>{if(!k.tok)k.tok=newTok();return `<div class="plink sbl"><input readonly value="${esc(subUrl(k))}" aria-label="Contractor page link"><button class="pill" data-act="sbcopy" data-v="${esc(k.id)}">Copy link</button><a class="pill" href="#sub/${esc(k.tok)}">Open it</a>${k.email?`<a class="pill" href="mailto:${esc(k.email)}?subject=${encodeURIComponent('Your jobs with '+(S().shop||'us'))}&body=${encodeURIComponent('Hi '+((k.name||k.co||'').split(' ')[0]||'there')+',\n\nHere is your page with the jobs we have for you, the address, the date and what we pay. Mark each one done there with a few photos:\n'+subUrl(k)+'\n\nThanks!')}">Email it</a>`:''}</div>`};
+
+function fin2Act(a,v,el){switch(a){
+ case 'expstop':{const e=exps().find(x=>x.id===v);if(!e||!can('money'))return false;e.end=iso(today());save();return true}
+ case 'expgo':{const e=exps().find(x=>x.id===v);if(!e||!can('money'))return false;e.end=null;save();return true}
+ case 'expdel':{if(!can('money'))return false;state.exp=exps().filter(x=>x.id!==v);save();return true}
+ case 'expimg':ui.expimg=ui.expimg===v?null:v;return true;
+ case 'tall':ui.tall=!ui.tall;return true;
+ case 'tripdel':{if(!can('money'))return false;state.trips=trips().filter(x=>x.id!==v);save();return true}
+ case 'cwk':ui.cw=ui.cw===+v?null:+v;return true;
+ case 'matdel':{const j=ui.open&&job(ui.open);if(!j||!(can('stage')||can('edit')))return false;const u=(j.used||[]).splice(+v,1)[0];if(!u)return false;const s=state.stock.find(x=>x.id===u.sid);if(s)s.qty=r2(s.qty+(+u.qty||0));log(j,`Put back ${fmtQty(u.qty)} ${plU(u.u,+u.qty)} of ${u.n}`);save();return true}
+ case 'sbf':ui.sbf=v||null;ui.sbn='';return true;
+ case 'sbcopy':{const k=KN(v);if(!k)return false;const t=subUrl(k);if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{},()=>{});ui.toast=`Copied ${kName(k)}'s link. Text it or email it to them.`;return true}
+ }}
+function fin2Input(t){const id=t.id||'';
+ if(id==='fin-cash'||id==='fin-cush'){if(can('money')){S()[id==='fin-cash'?'cash':'cushion']=Math.max(id==='fin-cash'?-1e9:0,+t.value||0);save();if(t.dataset.r!=='1'){t.dataset.r='1';setTimeout(()=>{keepFocus(t,render)},450)}}return true}
+ if(id.startsWith('ex-')&&t.type!=='file'){ui.ef=ui.ef||{};ui.ef[id.slice(3)]=t.value;if(id==='ex-every')render();return true}
+ if(id==='sb-note'){ui.sbn=t.value;return true}
+ if(id==='mat-q'||id==='mat-s'||id.startsWith('tr-'))return true;
+ return false}
+function fin2File(t){
+ if(t.id==='ex-rc'&&t.files&&t.files[0]){shrink(t.files[0]).then(u=>{if(!u)return;ui.ef=ui.ef||{};ui.ef.rc=u;render()});return true}
+ if(t.dataset&&t.dataset.sbph&&t.files&&t.files.length){const id=t.dataset.sbph;Promise.all([...t.files].slice(0,6).map(shrink)).then(l=>{ui.sbph=ui.sbph||{};ui.sbph[id]=[...(ui.sbph[id]||[]),...l.filter(Boolean)].slice(0,8);render()});return true}
+ return false}
+function fin2Submit(t){
+ if(t.id==='expform'&&can('money')){const d=$('#ex-d').value.trim(),amt=+$('#ex-amt').value;if(!d||!(amt>0))return true;const f=ui.ef||{};
+  exps().push({id:'e'+Date.now().toString(36),d,cat:$('#ex-cat').value,amt,every:$('#ex-every').value,date:$('#ex-date').value||iso(today()),end:null,rc:f.rc||null,by:state.me,t:Date.now()});ui.ef=null;ui.toast=`Added ${d}, ${money2(amt)}.`;save();render();return true}
+ if(t.id==='tripform'&&can('money')){const why=$('#tr-why').value.trim(),mi=+$('#tr-mi').value;if(!why||!(mi>0))return true;trips().push({id:'t'+Date.now().toString(36),d:$('#tr-d').value||iso(today()),why,mi,who:fN(P(state.me).name)});save();render();return true}
+ if(t.id==='matform'){const j=ui.open&&job(ui.open);if(!j||!(can('stage')||can('edit')))return true;const s=state.stock.find(x=>x.id===$('#mat-s').value),q=+$('#mat-q').value;if(!s||!(q>0))return true;
+  j.used=j.used||[];j.used.push({sid:s.id,n:s.n,u:s.u,qty:q,cost:r2((+s.cost||0)*q),who:state.me,t:Date.now()});s.qty=Math.max(0,r2(s.qty-q));
+  state.slog.unshift({who:state.me,text:`Used ${fmtQty(q)} ${plU(s.u,q)} of ${s.n} on #${j.id}, ${s.qty} left`,k:'use',t:Date.now()});log(j,`Used ${fmtQty(q)} ${plU(s.u,q)} of ${s.n}`);save();render();return true}
+ if(t.classList&&t.classList.contains('sbform')&&ui.subp){const x=subs().find(s=>s.id===t.dataset.s),k=x&&KN(x.con);if(!x||!k||k.tok!==ui.subp)return true;
+  x.done={t:Date.now(),note:(ui.sbn||'').trim(),photos:((ui.sbph||{})[x.id]||[]).slice(0,8)};const j=x.jobId&&job(x.jobId);if(j)log(j,`${kName(k)} marked "${x.svc}" done on their page${x.done.photos.length?` with ${x.done.photos.length} photo${x.done.photos.length>1?'s':''}`:''}`);
+  ui.sbf=null;ui.sbn='';if(ui.sbph)delete ui.sbph[x.id];save();autoRun();render();window.scrollTo(0,0);return true}
+ return false}
+function initFin2(st){if(st.fin2)return;st.fin2=1;const t0=today(),y=t0.getFullYear(),d=(m,dd)=>iso(new Date(y,m,dd));
+ (st.cons||[]).forEach(k=>{if(!k.tok)k.tok=newTok()});
+ st.customers.forEach((c,i)=>{if(c.miles==null)c.miles=[6,12,4,18,9,24,7,15,11,28,5,13,20,8,16,10,22,14,3][i%19]});
+ if(!st.exp)st.exp=[{id:'e1',d:'Shop rent',cat:'Rent',amt:2400,every:'month',date:d(0,1)},{id:'e2',d:'Electric and water',cat:'Utilities',amt:450,every:'month',date:d(0,5)},{id:'e3',d:'Business insurance',cat:'Insurance',amt:380,every:'month',date:d(0,10)},
+  {id:'e4',d:'Design and accounting software',cat:'Software',amt:160,every:'month',date:d(0,3)},{id:'e5',d:'Van payment and fuel',cat:'Vehicles and fuel',amt:600,every:'month',date:d(0,15)},{id:'e6',d:'Accountant, last year\'s taxes',cat:'Fees and services',amt:900,every:'once',date:d(1,12)},
+  {id:'e7',d:'Laminator rollers',cat:'Equipment',amt:340,every:'once',date:d(2,20)},{id:'e8',d:'Home and garden show booth',cat:'Marketing',amt:650,every:'once',date:d(3,8)},{id:'e9',d:'Plotter blades and cutting strip',cat:'Supplies',amt:95,every:'once',date:d(8,9)},{id:'e10',d:'Website hosting',cat:'Software',amt:240,every:'year',date:d(4,1)}].map(e=>({end:null,rc:null,by:'mike',...e}));
+ if(!st.trips)st.trips=[...Array(11)].map((_,m)=>({id:'t'+(m+1),d:d(m,12),why:'Pick up film and laminate at the supplier',mi:18,who:'Mike'})).filter(t=>t.d<=iso(t0));
+ const J=id=>st.jobs.find(j=>j.id===id),S2=id=>st.stock.find(s=>s.id===id),U=(j,sid,q,who)=>{const s=S2(sid);if(!j||!s)return;j.used=j.used||[];j.used.push({sid,n:s.n,u:s.u,qty:q,cost:r2((+s.cost||0)*q),who,t:Date.now()-864e5*3})};
+ U(J(1046),'s5',1,'luis');U(J(1042),'s1',2,'jay');U(J(1042),'s2',1,'jay');
+ if(st.settings.rate===65)st.settings.rate=35;if(st.settings.cash==null)st.settings.cash=18500;if(st.settings.cushion==null)st.settings.cushion=5000;
+ const dz=(st.subs||[]).find(s=>s.con==='k1'&&!s.paid&&s.jobId);if(dz&&!dz.done)dz.done={t:Date.now()-20*36e5,note:'Old graphics are off and the surface is cleaned. Ready for the new wrap.',photos:[]};
+ const nj=st.jobs.filter(j=>j.type==='wrap'&&j.install&&j.install>=iso(t0)&&j.stage!=='done').sort((a,b)=>a.install<b.install?-1:1)[0];
+ if(nj&&!(st.subs||[]).some(s=>s.jobId===nj.id&&s.con==='k1'))st.subs.push({id:'s'+(st.subs.length+1)+'n',con:'k1',svc:'Wrap install, second installer',amt:360,jobId:nj.id,date:nj.install,paid:false,paidOn:null});
 }
 
 /* settings */
@@ -2046,13 +2534,13 @@ function vSettings(){
  <div class="grid2 sets"><div>
   <h2 class="sec">Shop details <span>shown on quotes, invoices and work orders</span></h2>
   <div class="stack">${f('shop','Shop name','Your shop name')}<div class="two">${f('phone','Phone','','tel')}${f('email','Email','','email')}</div>${f('addr','Address','Street, city, state')}${f('web','Website','')}</div>
-  <h2 class="sec" style="margin-top:24px">Money</h2><div class="two">${f('tax','Default sales tax (%)','0','number')}${f('rate','Labor cost per hour ($)','65','number')}</div>
-  <p class="note-s">The labor cost is what an hour of shop time costs you, wages plus overhead. Reports use it to show labor cost on each job.</p>
+  <h2 class="sec" style="margin-top:24px">Money</h2><div class="two">${f('tax','Default sales tax (%)','0','number')}${f('rate','Labor cost per hour ($)','35','number')}</div>
+  <p class="note-s">The labor cost is what an hour of shop time costs you in wages and payroll taxes. Rent, bills and other running costs go in Finances, under Expenses and mileage.</p>
   ${goalSet()}
   <h2 class="sec" style="margin-top:24px">Standard wording</h2>
   <div class="stack"><label class="f">Quote terms<textarea id="set-qterms" rows="3">${esc(s.qterms)}</textarea></label><label class="f">Invoice note<textarea id="set-inotes" rows="3">${esc(s.inotes)}</textarea></label></div>
  </div><div>
-  <h2 class="sec">Price list <span>${cat().length} items</span></h2><p class="note-s" style="margin:0 0 12px">Simple one-price items, like labor and fees. They show up under Add from price list on quotes and invoices. For products priced by size, with quantity breaks or options, use <a class="linkb" href="#pricing">Price templates</a>.</p>
+  <h2 class="sec">Price list <span>${cat().length} items</span></h2><p class="note-s" style="margin:0 0 12px">Simple one-price items, like labor and fees. They show up under Add from price list on quotes and invoices. For products priced by size, with quantity breaks or options, use the <a class="linkb" href="#pricing">Price calculator</a>.</p>
   <div class="plrow plh"><span>Item</span><span>Unit</span><span>Price ($)</span><span></span></div>
   ${cat().map((x,i)=>`<div class="plrow"><input data-pl="${i}" data-k="n" value="${esc(x.n)}" aria-label="Item name"><input data-pl="${i}" data-k="u" value="${esc(x.u)}" aria-label="Unit"><input data-pl="${i}" data-k="p" type="number" min="0" step="any" value="${+x.p}" aria-label="Price"><button class="x sm" data-act="pldel" data-v="${i}" aria-label="Remove ${esc(x.n)}">×</button></div>`).join('')}
   <button class="pill" data-act="pladd" style="margin-top:8px">+ Add item</button>
@@ -2290,15 +2778,15 @@ const ptInput=t=>{const id=t.id||'';
 /* ---------- automations: things Shop Command does by itself ---------- */
 const AUTOP={id:'auto',name:'Shop Command',role:'Automation',acct:'system',c:'#0749a6',active:false};
 const AUR=[
- ['qfu','money','Quote not answered'],['qok','money','Quote approved'],['late','money','Late invoices'],['done','money','Install finished'],
+ ['qfu','money','Quote not answered'],['qok','money','Quote approved'],['late','money','Late invoices'],['done','money','Install finished'],['over','money','Job over budget'],
  ['proof','prod','Proof approved'],['stuck','prod','Job stuck'],['pickup','prod','Ready for pickup'],['store','prod','Online store order'],
- ['tmrw','crew','Day before an install'],['stock','crew','Low material'],['clock','crew','Forgot to clock out'],
+ ['tmrw','crew','Day before an install'],['stock','crew','Low material'],['clock','crew','Forgot to clock out'],['sub','crew','Contractor finished'],
  ['week','you','Monday summary']];
 const AUG=[['money','Money'],['prod','Production'],['crew','Crew and materials'],['you','For you']];
-const AUIC={qfu:'doc',qok:'check',late:'money',done:'cam',proof:'check',stuck:'bell',pickup:'box',store:'inbox',tmrw:'clip',stock:'box',clock:'bell',week:'chart'};
+const AUIC={qfu:'doc',qok:'check',late:'money',done:'cam',proof:'check',stuck:'bell',pickup:'box',store:'inbox',tmrw:'clip',stock:'box',clock:'bell',week:'chart',over:'money',sub:'check'};
 const roleP=(re,acct)=>(people.find(p=>p.active&&re.test(p.role||''))||people.find(p=>p.active&&p.acct===(acct||'manager'))||people.find(p=>p.active&&p.acct==='owner')||people[0]).id;
 const AUOPT=()=>({qfu:{d1:3,d2:7,exp:30},qok:{dep:50,who:roleP(/design/i)},late:{d1:7,d2:14,d3:30},done:{rv:3,link:''},proof:{who:roleP(/print/i)},stuck:{d:3},pickup:{},
- store:{who:roleP(/office|sales/i,'manager')},tmrw:{},stock:{day:5},clock:{at:'18:00'},week:{}});
+ store:{who:roleP(/office|sales/i,'manager')},tmrw:{},stock:{day:5},clock:{at:'18:00'},week:{},over:{mg:20},sub:{}});
 let AB=0;
 const AU=()=>{if(!state.auto)initAuto();return state.auto};
 const aOn=k=>AU().on[k]!==false;
@@ -2327,6 +2815,11 @@ function woQuote(w){const cid=w.kind==='store'?stCustFor(w):w.cid,id='Q-'+state.
  w.st='quoted';w.qid=id;return id}
 
 const AUF={
+ sub(){subs().filter(s=>s.done&&!s.paid).forEach(s=>{const k='sub:'+s.id;if(aSeen(k))return;aMark(k);if(AB)return;const c=KN(s.con),j=s.jobId&&job(s.jobId),nm=c?kName(c):'A contractor';
+  aTodo(owners()[0],`Pay ${nm} ${money2(s.amt)} for ${s.svc||'their work'}${j?` on #${j.id}`:''}`,j?j.id:null);
+  aLog('sub',`${nm} marked "${s.svc||'their work'}" done${j?` on #${j.id} ${j.title}`:''}${(s.done.photos||[]).length?' with photos':''}. Gave the owner a to-do to pay them ${money2(s.amt)}`,j?'j:'+j.id:'r:reports',mgrs())})},
+ over(){const mg=+aOpt('over').mg||0;state.jobs.filter(j=>j.stage!=='intake'&&j.stage!=='done'&&+j.price>0).forEach(j=>{const r=profitOf(j);if(r.mg>=mg)return;const k='over:'+j.id;if(aSeen(k))return;aMark(k);if(AB)return;
+  aLog('over',`#${j.id} ${j.title} is over budget: profit is down to ${Math.round(r.mg)}% (${money(r.pr)}). Check the hours, materials and contractor costs.`,'j:'+j.id,owners())})},
  qfu(){const o=aOpt('qfu'),now=Date.now();
   state.quotes.filter(q=>q.status==='sent').forEach(q=>{const d=Math.floor((now-qSent(q))/864e5),lv=d>=o.exp?3:d>=o.d2?2:d>=o.d1?1:0;if(!lv)return;
    const k=`qfu:${q.id}:${lv}`;if(aSeen(k))return;for(let i=1;i<=lv;i++)aMark(`qfu:${q.id}:${i}`);if(AB)return;
@@ -2480,6 +2973,8 @@ function vAuto(){const A=AU(),ed=can('settings'),now=Date.now(),on=AUR.filter(([
   tmrw:`Write the customer a reminder, and give the installers a to-do with the address, the time and a pointer to the route.`,
   stock:`Put anything low or out on the order list. Every <select id="au-stock-day" class="aus" aria-label="Order day"${ed?'':' disabled'}>${days.map((d,i)=>`<option value="${i}"${+aOpt('stock').day===i?' selected':''}>${d}</option>`).join('')}</select>, make the orders and write the email to each supplier.`,
   clock:`At <input id="au-clock-at" class="aut" type="time" value="${esc(aOpt('clock').at)}" aria-label="Closing time"${ed?'':' disabled'}> closing time, clock out anyone still on the clock and flag it for a manager.`,
+  over:`Tell the owner when an open job's profit drops under ${num('over','mg','Lowest profit percent')} % as hours, materials and contractor costs add up.`,
+  sub:`When a contractor marks a job done on their page, tell the owners and managers and give the owner a to-do to pay them.`,
   week:`Every Monday morning, write a one-page summary of last week for the owners: sales, money in, unpaid invoices and this week's installs.`};
  const card=([k,,n])=>{const ru=A.log.filter(x=>x.r===k&&!/ (turned|chose|sent ")/.test(x.text)),last=ru[0],o=aOn(k);
   return `<article class="au${o?' on':''}"><div class="auh"><span class="auic">${AUSV[AUIC[k]]}</span><h3>${esc(n)}</h3><button class="sosw${o?' on':''}" role="switch" aria-checked="${o}" data-act="autog" data-v="${k}" aria-label="${esc(n)}"${ed?'':' disabled'}><i></i></button></div>
@@ -2607,7 +3102,7 @@ function vWelcome(){
    <div class="wsm">${wI('bell','o')}<span><b>Follow-ups</b><small>Quotes, proofs and late invoices to chase</small></span></div>
    <div class="wsm">${wI('clip')}<span><b>Vehicle check-in</b><small>Damage marks, photos and signature</small></span></div>
    <div class="wsm">${wI('photo','o')}<span><b>Gallery</b><small>Finished work, ready to show</small></span></div>
-   <div class="wsm">${wI('chart')}<span><b>Reports</b><small>Sales, money in and profit per job</small></span></div>
+   <div class="wsm">${wI('chart')}<span><b>Finances</b><small>Sales, profit, taxes and contractors</small></span></div>
    <div class="wsm">${wI('pct','o')}<span><b>Commissions</b><small>Paid on money actually collected</small></span></div>
    <div class="wsm">${wI('tv')}<span><b>Shop floor screen</b><small>Big buttons for the crew</small></span></div>
    <div class="wsm">${wI('sliders','o')}<span><b>Make it yours</b><small>Job types, steps, materials, wording</small></span></div>
@@ -3972,8 +4467,8 @@ function vComm(){
 /* ---------- 11. job profit ---------- */
 function profitOf(j){
  const price=+j.price||0,q=state.quotes.find(x=>x.jobId===j.id),v=state.invoices.find(x=>x.jobId===j.id),items=(q||v||{}).items||[];
- let mat,src;if(j.plan){mat=j.plan.cost;src='from the wrap plan'}else if(items.some(i=>matRate[i.d])){mat=items.reduce((a,i)=>a+(matRate[i.d]||0)*(+i.qty||0),0);src='from the quote lines'}else{mat=price*.2;src='estimate, 20% of price'}
- const h=jobHrs(j.id),lab=h*S().rate,out=(j.costs||[]).reduce((a,c)=>a+(+c.amt||0),0),pr=price-mat-lab-out;
+ let mat,src;if((j.used||[]).length){mat=usedCost(j);src='from materials used'}else if(j.plan){mat=j.plan.cost;src='from the wrap plan'}else if(items.some(i=>matRate[i.d])){mat=items.reduce((a,i)=>a+(matRate[i.d]||0)*(+i.qty||0),0);src='from the quote lines'}else{mat=price*.2;src='estimate, 20% of price'}
+ const h=jobHrs(j.id),lab=h*S().rate,out=(j.costs||[]).reduce((a,c)=>a+(+c.amt||0),0)+subAmt(subsJob(j)),pr=price-mat-lab-out;
  return {price,mat,src,h,lab,out,pr,mg:price?pr/price*100:0}}
 function profitSec(j){if(!can('money'))return '';const r=profitOf(j),w=x=>r.price?Math.max(0,x/r.price*100):0;
  return `<h3>Job profit <span>owner only</span></h3><div class="prof">
@@ -3981,10 +4476,11 @@ function profitSec(j){if(!can('money'))return '';const r=profitOf(j),w=x=>r.pric
  <div class="pfr"><span>Price</span><b>${money(r.price)}</b></div>
  <div class="pfr"><span><i style="background:var(--org)"></i>Materials <small>${r.src}</small></span><b>−${money(r.mat)}</b></div>
  <div class="pfr"><span><i style="background:var(--pur)"></i>Labor <small>${fmtH(r.h)} × ${money(S().rate)}</small></span><b>−${money(r.lab)}</b></div>
- <div class="pfr"><span><i style="background:#7a49d6"></i>Outside costs</span><b>−${money(r.out)}</b></div>
+ <div class="pfr"><span><i style="background:#7a49d6"></i>Contractors and outside costs</span><b>−${money(r.out)}</b></div>
+ ${subsJob(j).map(x=>`<div class="pfr pfs"><span>${esc(kName(KN(x.con)))}: ${esc(x.svc)}${x.inv?` <small>${esc(x.inv)}</small>`:''}</span><span>${money(x.amt)} <button class="chip ${x.paid?'up':'o'} pfpay" data-act="subpay" data-v="${esc(x.id)}" title="${x.paid?'Click to mark as not paid':'Click to mark as paid'}">${x.paid?'Paid':'Not paid'}</button> <button class="phx in" data-act="subdel" data-v="${esc(x.id)}" aria-label="Remove ${esc(x.svc)}">×</button></span></div>`).join('')}
  ${(j.costs||[]).map((c,i)=>`<div class="pfr pfs"><span>${esc(c.d)}</span><span>${money(c.amt)} <button class="phx in" data-act="costdel" data-v="${i}" aria-label="Remove ${esc(c.d)}">×</button></span></div>`).join('')}
  <div class="pfr tot"><span><i style="background:var(--ok)"></i>Profit</span><b class="${r.pr<0?'late':''}">${money(r.pr)} <small>${Math.round(r.mg)}%</small></b></div>
- <form id="costform" class="inl"><input id="cost-d" placeholder="Outside cost: subcontractor, permit, rental" aria-label="Outside cost"><input id="cost-a" type="number" min="0" step="1" placeholder="$" aria-label="Amount" style="max-width:100px"><button class="pill">Add</button></form>
+ <form id="costform" class="inl"><select id="cost-k" aria-label="Who is it for"><option value="">Other cost</option>${cons().filter(k=>k.active!==false).map(k=>`<option value="${esc(k.id)}">${esc(kName(k))}</option>`).join('')}</select><input id="cost-d" placeholder="Contractor work, permit, rental" aria-label="What it's for"><input id="cost-a" type="number" min="0" step="1" placeholder="$" aria-label="Amount" style="max-width:100px"><button class="pill">Add</button></form>
  <p class="note-s">Labor counts the hours logged so far, so profit updates as the crew clocks time.</p></div>`}
 function profitReport(){if(!can('money'))return '';
  const js=state.jobs.filter(j=>+j.price>0).map(j=>({j,...profitOf(j)})),byT=Object.keys(typeN).map(t=>{const l=js.filter(x=>x.j.type===t),p=l.reduce((a,x)=>a+x.price,0),pr=l.reduce((a,x)=>a+x.pr,0);return [typeP[t],p?pr/p*100:0,l.length+' jobs']}).filter(x=>x[2]!=='0 jobs');
@@ -4024,6 +4520,8 @@ function featMove(j,st){
  else j.doneAt=null;
 }
 function featAct(a,v,el){
+ {const r=finAct(a,v,el);if(r!==undefined)return r}
+ {const r=fin2Act(a,v,el);if(r!==undefined)return r}
  {const r=aoAct(a,v,el);if(r!==undefined)return r}
  {const r=wAct(a,v,el);if(r!==undefined)return r}
  {const r=etAct(a,v,el);if(r!==undefined)return r}
@@ -4103,6 +4601,7 @@ const featChange=t=>{
  if(czChange(t))return true;
  if(grantChange(t))return true;
  if(t.id&&(t.id.startsWith('pl-')||t.id.startsWith('wp-')))return true;
+ if(fin2File(t))return true;
  if(t.dataset&&t.dataset.ph!=null&&t.files&&t.files.length){photoIn(t.dataset.ph,[...t.files]);return true}
  if(t.dataset&&t.dataset.ic!=null){const s=job(ui.istop);if(s){const ins=instOf(s);ins.chk[+t.dataset.ic]=t.checked?1:0;if(!ins.start){ins.start=Date.now();ins.by=state.me}}render();return true}
  if(t.id==='i-nosig'){const s=job(ui.istop);if(s)instOf(s).nosig=t.checked;ui.ierr=null;render();return true}
@@ -4117,6 +4616,8 @@ const featChange=t=>{
  return false};
 const featInput=t=>{
  if(aoInput(t))return true;
+ if(finInput(t))return true;
+ if(fin2Input(t))return true;
  if(stInput(t))return true;
  if(etInput(t))return true;
  if(bkInput(t))return true;
@@ -4146,6 +4647,8 @@ const featInput=t=>{
  if(t.classList&&t.classList.contains('fum'))return true;
  return false};
 const featSubmit=t=>{
+ if(finSubmit(t))return true;
+ if(fin2Submit(t))return true;
  if(t.id==='scform'){stPlace();window.scrollTo(0,0);return true}
  if(cpSubmit(t))return true;
  if(teSubmit(t))return true;
@@ -4155,7 +4658,7 @@ const featSubmit=t=>{
  if(t.id==='dmgform'){const s=job(ui.istop),v=$('#dmg-new').value.trim();if(s&&v){instOf(s).dmg.push({who:state.me,text:v,t:Date.now()});log(s,'Noted damage: '+v)}return true}
  if(t.classList.contains('lnote')){const l=state.leads.find(x=>x.id===t.dataset.l),v=t.querySelector('input').value.trim();if(l&&v)l.notes.push({who:state.me,text:v,t:Date.now()});return true}
  if(t.id==='offform'){const f=ui.of;if(!f||!f.from||!f.to)return true;state.off.unshift({id:'o'+Date.now(),who:state.me,from:f.from<f.to?f.from:f.to,to:f.to>f.from?f.to:f.from,kind:f.kind||'Vacation',note:(f.note||'').trim(),st:P(state.me).acct==='owner'?'approved':'pending',t:Date.now()});ui.of=null;return true}
- if(t.id==='costform'&&can('money')){const s=ui.open&&job(ui.open),d=$('#cost-d').value.trim(),a=+$('#cost-a').value;if(s&&d&&a>0){s.costs.push({d,amt:a});log(s,`Outside cost added: ${d}, ${money(a)}`,1)}return true}
+ if(t.id==='costform'&&can('money')){const s=ui.open&&job(ui.open),d=$('#cost-d').value.trim(),a=+$('#cost-a').value,kk=($('#cost-k')||{}).value;if(s&&kk&&a>0){newSub({con:kk,svc:d||'Work on this job',amt:a,jobId:s.id});log(s,`Contractor cost added: ${kName(KN(kk))}, ${money(a)}`,1);return true}if(s&&d&&a>0){s.costs.push({d,amt:a});log(s,`Outside cost added: ${d}, ${money(a)}`,1)}return true}
  return false};
 /* photos: shrink before keeping them */
 const shrink=f=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)});
@@ -4572,7 +5075,7 @@ const MI={"command": "<svg viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"3.5\" width
 const SALES=['quotes','invoices','customers','leads','follow'];
 const MORE=[['In the shop',[['huddle','Shop today','To-dos, opening and closing checklists, shop board'],['today','My day','Your jobs, mentions and installs this week'],['floor','Shop floor','What each printer and laminator is working on'],['installs','Installs','Today’s install route and install checklists'],['checkin','Vehicle check-in','Photos and damage notes when a vehicle drops off'],['plan','Price calculator','Price wraps and lettering, with panels and film'],['proofs','Proofs','Send proofs and see what customers said'],['gallery','Gallery','Photos of finished work']]],
  ['People and time',[['time','Time clock','Clock in, timesheets and time off'],['team','Team','People and account levels']]],
- ['Business',[['command','Dashboard','Numbers and alerts for the whole shop'],['reports','Reports','Sales, money in and job profit by month'],['commission','Commissions','What each salesperson earned'],['books','Accounting','Send invoices, customers and payments to QuickBooks or Xero'],['auto','Automations','Things Shop Command does by itself']]],
+ ['Business',[['command','Dashboard','Numbers and alerts for the whole shop'],['reports','Finances','Sales, costs, profit, taxes and contractors'],['commission','Commissions','What each salesperson earned'],['books','Accounting','Send invoices, customers and payments to QuickBooks or Xero'],['auto','Automations','Things Shop Command does by itself']]],
  ['Setup',[['settings','Settings','Shop name, tax, price list and wording'],['custom','Customize','Job types, stages, machines, lists, colors']]]];
 const MOREOF=Object.fromEntries(MORE.flatMap(g=>g[1].map(x=>[x[0],1])));
 const navOf=r=>SALES.includes(r)?'quotes':MOREOF[r]||r==='more'?'more':r;
@@ -4754,6 +5257,7 @@ function drawer(){
  <h3>Crew</h3><div class="crew">${can('edit')?people.filter(p=>p.active||j.who.includes(p.id)).map(p=>`<button class="who${j.who.includes(p.id)?' on':''}" data-act="crew" data-v="${p.id}" aria-pressed="${j.who.includes(p.id)}">${av(p.id)}${esc(p.name)}</button>`).join(''):j.who.map(id=>`<span class="who on">${av(id)}${esc(P(id).name)}</span>`).join('')}</div>
  ${offWarn(j)}${ciLine(j)}${planLine(j)}
  ${timeSec(j)}
+ ${matSec(j)}
  ${can('price')?(()=>{const invs=state.invoices.filter(v=>v.jobId===j.id),q=state.quotes.find(x=>x.jobId===j.id),pd=jobPaid(j);return `<h3>Price and billing <span>owner and manager only</span></h3><div class="meta"><label class="f">Job total ($)<input type="number" id="j-price" min="0" step="10" value="${+j.price||0}"></label>${invs.length?`<label class="f">Paid on invoices<input id="j-paid" value="${money(pd)}" disabled></label>`:`<label class="f">Deposit received ($)<input type="number" id="j-dep" min="0" step="10" value="${+j.dep||0}"></label>`}</div><p class="bal">Balance due: <b>${money((+j.price||0)-pd)}</b></p>${can('sales')?`<div class="docs">${q?docChip('q',q):''}${invs.map(v=>docChip('i',v)).join('')}<button class="dlink" data-act="jinv">+ Create invoice</button></div>`:''}`})():''}
  ${profitSec(j)}
  ${Object.keys(j.spec).length?`<h3>Specs</h3><dl class="spec">${Object.entries(j.spec).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}
@@ -4794,8 +5298,8 @@ function modal(){
 function render(){
  applyCust();
  if(state&&state.jobs){try{autoRun()}catch(e){console.warn(e)}}
- document.body.classList.toggle('pmode',!!(ui.portal||ui.req||ui.store||ui.welcome));
- if(ui.portal||ui.req||ui.store||ui.welcome){$('#view').innerHTML=ui.welcome?vWelcome():ui.req?vRequest():ui.store?vStore():vPortal();const dr=$('#drawer');dr.hidden=true;dr.innerHTML='';const mo=$('#modal');mo.hidden=true;mo.innerHTML='';ui.mail=null;mailBox();document.body.style.overflow='';save();return}
+ document.body.classList.toggle('pmode',!!(ui.portal||ui.req||ui.store||ui.welcome||ui.subp));
+ if(ui.portal||ui.req||ui.store||ui.welcome||ui.subp){$('#view').innerHTML=ui.subp?vSubPage():ui.welcome?vWelcome():ui.req?vRequest():ui.store?vStore():vPortal();const dr=$('#drawer');dr.hidden=true;dr.innerHTML='';const mo=$('#modal');mo.hidden=true;mo.innerHTML='';ui.mail=null;mailBox();document.body.style.overflow='';save();return}
  const r=ui.route;
  {let tt=$('#toast');if(!tt){tt=document.createElement('div');tt.id='toast';tt.setAttribute('role','status');tt.setAttribute('aria-live','polite');document.body.appendChild(tt)}
   if(ui.toast){tt.hidden=false;tt.innerHTML=`<span>${esc(ui.toast)}</span>${ui.undo?'<button class="linkb" data-act="undo">Undo</button>':''}<button class="tx" data-act="toastx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;const m=ui.toast;clearTimeout(window.__tt);window.__tt=setTimeout(()=>{if(ui.toast===m){ui.toast=null;ui.undo=null;const x=$('#toast');if(x)x.hidden=true}},9000)}else tt.hidden=true}
@@ -4872,7 +5376,7 @@ function act(a,v,el){
  case 'newinv':{const id=newInv({cid:v||''});ui.doc=['i',id];ui.cust=null;ui.open=null;ui.prev=false;break}
  case 'newc':{const id='c'+Date.now();state.customers.push({id,name:'New customer',contact:'',phone:'',email:'',addr:'',notes:''});ui.cust=id;ui.doc=null;ui.open=null;break}
  case 'addline':doc().items.push(L('',1,0));break;
- case 'rmline':doc().items.splice(+v,1);break;
+ case 'rmline':{const d0=doc();d0.items.splice(+v,1);if(d0.id){state.subs=subs().filter(x=>!(x.inv===d0.id&&x.li===+v));subs().forEach(x=>{if(x.inv===d0.id&&x.li>+v)x.li--})}ui.lisub=null;break}
  case 'prev':ui.prev=!ui.prev;break;
  case 'qsend':{const d=doc();d.status='sent';d.sentAt=Date.now();break}
  case 'qok':doc().status='approved';break;
@@ -4998,7 +5502,7 @@ document.addEventListener('drop',e=>{const col=e.target.closest?.('.col');if(!co
 addEventListener('claude:export',e=>e.detail.setRows('#view',vis().map(j=>({Job:'#'+j.id,Title:j.title,Customer:j.cust,Type:typeN[j.type],Stage:sN(j.stage),Due:j.due,Install:j.install||'',Crew:j.who.map(w=>P(w).name).join(', '),Rush:j.rush?'Yes':'',...(can('price')?{Price:money(j.price||0)}:{})}))));
 
 setInterval(()=>{document.querySelectorAll('[data-since]').forEach(e=>{e.textContent=hm(Date.now()-+e.dataset.since)});document.querySelectorAll('[data-now]').forEach(e=>{e.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})})},20000);
-const route=()=>{const r=location.hash.slice(1);if(ui.route&&ui.route!==r){ui.toast=null;ui.undo=null}ui.req=r==='request';ui.store=r==='store';ui.welcome=r===''||r==='welcome';if(ui.welcome){ui.req=ui.store=false;ui.portal=null;render();window.scrollTo(0,0);return}if(ui.store&&ui.sstep==='done'){ui.sstep='shop';ui.sdone=null}if(ui.req||ui.store){ui.portal=null;render();window.scrollTo(0,0);return}if(r.startsWith('portal/')){ui.portal=decodeURIComponent(r.slice(7));ui.pmode=null;if(!ui.keepTab){ui.ptab='home';ui.wodone=null}ui.keepTab=false;render();window.scrollTo(0,0);return}ui.portal=null;if(!views[r]||!allowed(r)){location.replace('#'+home());return}if(r!==ui.route&&!ui.keep){ui.open=null;ui.doc=null;ui.cust=null;ui.ticket=null;ui.prev=false;ui.sheet=null;ui.istop=null;if(r!=='checkin')ui.ci=null}ui.keep=0;ui.route=r;render();window.scrollTo(0,0)};
+const route=()=>{const r=location.hash.slice(1);if(ui.route&&ui.route!==r){ui.toast=null;ui.undo=null}ui.req=r==='request';ui.store=r==='store';ui.welcome=r===''||r==='welcome';ui.subp=r.startsWith('sub/')?decodeURIComponent(r.slice(4)):null;if(ui.subp){ui.portal=null;ui.req=ui.store=false;ui.route=r;render();window.scrollTo(0,0);return}if(ui.welcome){ui.req=ui.store=false;ui.portal=null;render();window.scrollTo(0,0);return}if(ui.store&&ui.sstep==='done'){ui.sstep='shop';ui.sdone=null}if(ui.req||ui.store){ui.portal=null;render();window.scrollTo(0,0);return}if(r.startsWith('portal/')){ui.portal=decodeURIComponent(r.slice(7));ui.pmode=null;if(!ui.keepTab){ui.ptab='home';ui.wodone=null}ui.keepTab=false;render();window.scrollTo(0,0);return}ui.portal=null;if(!views[r]||!allowed(r)){location.replace('#'+home());return}if(r!==ui.route&&!ui.keep){ui.open=null;ui.doc=null;ui.cust=null;ui.ticket=null;ui.prev=false;ui.sheet=null;ui.istop=null;if(r!=='checkin')ui.ci=null}ui.keep=0;ui.route=r;render();window.scrollTo(0,0)};
 addEventListener('hashchange',route);
 
 const start=d=>{
@@ -5010,7 +5514,7 @@ const start=d=>{
  initFeat(state);
  if(!state.people)state.people=seedPeople.map(p=>({...p}));
  seedCelina(state);
- initTeam(state);initReq(state);initGrant(state);initPortal2(state);initBooks(state);initStore(state);applyCust();
+ initTeam(state);initReq(state);initGrant(state);initPortal2(state);initBooks(state);initStore(state);initFin(state);initFin2(state);applyCust();
  state.jobs.forEach(j=>{if(j.price==null){const x=prices[j.id]||[0,0];j.price=x[0];j.dep=x[1]}});
  people=state.people;
  if(!people.some(p=>p.id===state.me&&p.active))state.me=(people.find(p=>p.acct==='owner')||people[0]).id;
