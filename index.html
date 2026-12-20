@@ -577,6 +577,18 @@ a.pill{text-decoration:none;display:inline-flex;align-items:center}
 
 
 
+/* price templates */
+.ptw{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+.ptl{display:grid;gap:4px;padding:16px}.ptg{font-size:12.5px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:12px 6px 4px}.ptg:first-child{margin-top:0}
+.ptb{display:grid;text-align:left;gap:1px;background:none;border:0;border-radius:12px;padding:9px 12px;cursor:pointer;color:inherit;font:inherit}.ptb:hover{background:var(--panel)}.ptb.on{background:var(--pur2)}.ptb.on b{color:var(--pur)}.ptb small{color:var(--mute);font-size:13px}
+.ptm{display:grid;gap:14px}.ptm>.ch{margin:0}.ptin{display:grid;gap:12px}.ptopts{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));column-gap:16px}.ptopts small{font-weight:500}
+.wpbig.one{grid-template-columns:1fr}.ptnext{margin:-4px 0 0}.ptqa{align-items:end;margin:0}.ptqa .f{min-width:260px;flex:1;max-width:420px}
+.pted{background:var(--panel);border-radius:16px;padding:16px;display:grid;gap:12px}.pted .acts{margin:4px 0 0}.pted>.pill{justify-self:start}@media(max-width:600px){.ptm>.ch .sec span{display:none}}.pth{margin:6px 0 0;font-size:15px}.pth small{color:var(--mute);font-weight:500;margin-left:6px}
+.ptrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ptrow input{width:96px}.ptrow span{color:var(--mute);font-size:14px}
+.ptoh,.ptorow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) 90px 90px 70px 34px;gap:8px;align-items:center}.ptoh span{font-size:12.5px;color:var(--mute);font-weight:600}
+.ptcb{display:flex;justify-content:center}.ptcb input{width:20px;height:20px;min-height:0;accent-color:var(--pur)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tqb .ch{margin:0}.tql{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}.tql li{display:flex;justify-content:space-between;gap:12px}.tql li span:last-child{white-space:nowrap;color:var(--mute)}
+@media(max-width:900px){.ptw{grid-template-columns:1fr}.ptl{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.ptg{grid-column:1/-1}.ptoh{display:none}.ptorow{grid-template-columns:1fr 1fr;padding:10px 0;border-bottom:1px solid var(--line)}.ptorow input:first-child{grid-column:1/-1}}
 /* wrap planner pricing */
 .plan-in{position:static}.plan-in .sec{margin:10px 0 0;font-size:16px}.plan-in .sec:first-child{margin-top:0}
 .plcust{background:var(--panel);border-radius:14px;padding:12px;display:grid;gap:10px}.plcust input{background:var(--card)}
@@ -771,6 +783,7 @@ select{color-scheme:only light}select option,select optgroup{background:#fff;col
  <nav>
   <a href="#leads"><svg viewBox="0 0 24 24"><path d="M3.5 13.5 6 5.5h12l2.5 8V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="M3.5 13.5H8l1.5 2.5h5l1.5-2.5h4.5"/></svg><span>Leads</span></a>
   <a href="#quotes"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M14 3.5V8h4M9.5 12h5M9.5 15.5h5"/></svg><span>Quotes</span></a>
+  <a href="#pricing"><svg viewBox="0 0 24 24"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1 1 0 0 1 0 1.4l-7.7 7.7a1 1 0 0 1-1.4 0z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg><span>Price templates</span></a>
   <a href="#invoices"><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2.5-1.5-2 1.5-1.5-1.5-1.5 1.5-2-1.5L6 20.5z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg><span>Invoices</span></a>
   <a href="#customers"><svg viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17"/></svg><span>Customers</span></a>
   <a href="#follow"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5h4"/></svg><span>Follow-ups</span></a>
@@ -838,7 +851,7 @@ const bays=['Bay 1','Bay 2','Bay 3'];
 const P=id=>people.find(p=>p.id===id)||people[0];
 const can=k=>{const p=P(state.me);if(k==='grant')return p.acct!=='employee';return perms[p.acct].includes(k)||(p.acct==='employee'&&!!(p.extra&&p.extra[k])&&!['team','settings'].includes(k))};
 const vis=()=>can('viewAll')?state.jobs:state.jobs.filter(j=>j.who.includes(state.me));
-const routes={access:'grant',custom:'settings',follow:'sales',leads:'sales',commission:'money',command:'viewAll',team:'team',quotes:'sales',invoices:'sales',customers:'sales',reports:'reports',settings:'settings'};
+const routes={pricing:'price',access:'grant',custom:'settings',follow:'sales',leads:'sales',commission:'money',command:'viewAll',team:'team',quotes:'sales',invoices:'sales',customers:'sales',reports:'reports',settings:'settings'};
 const allowed=r=>!routes[r]||can(routes[r]);
 const home=()=>'home';
 const money=n=>'$'+Math.round(n).toLocaleString();
@@ -1182,7 +1195,7 @@ function docPanel(){
  const acts=isQ?({draft:[['qsend','Mark as sent','btn']],sent:[['qok','Customer approved','btn'],['qno','Declined','pill']],expired:[['qok','Customer approved','btn'],['qno','Declined','pill']],approved:[['qjob','Create job','btn'],['qinv','Create invoice','pill']],converted:[['qinv','Create invoice','pill']],declined:[['qdraft','Reopen as draft','pill']]}[st]||[]):(d.sent?[]:[['isend','Mark as sent','btn']]);
  const items=`<div class="items"><div class="ihead"><span>Description</span><span>Qty</span><span>Unit</span><span>Price</span><span>Total</span><span></span></div>
  ${d.items.map((it,i)=>`<div class="irow"><input data-li="${i}" data-k="d" value="${esc(it.d)}" placeholder="Description" aria-label="Description"><input data-li="${i}" data-k="qty" type="number" step="any" min="0" value="${+it.qty||0}" aria-label="Quantity"><input data-li="${i}" data-k="u" value="${esc(it.u||'')}" aria-label="Unit"><input data-li="${i}" data-k="price" type="number" step="any" min="0" value="${+it.price||0}" aria-label="Unit price"><span class="rt" data-rt="${i}">${money2((+it.qty||0)*(+it.price||0))}</span><button class="x sm" data-act="rmline" data-v="${i}" aria-label="Remove line">×</button></div>`).join('')||'<p class="empty">No line items yet. Add one from the price list or type your own.</p>'}
- <div class="iadd"><select id="d-cat" aria-label="Add from price list"><option value="">+ Add from price list</option>${cat().map((x,i)=>`<option value="${i}">${esc(x.n)} · ${money2(x.p)} / ${esc(x.u)}</option>`).join('')}</select><button class="pill" data-act="addline">+ Custom line</button><button class="pill" data-act="ctog">${ui.calcOpen?'Hide calculator':'Square footage calculator'}</button></div>${ui.calcOpen?calcBox(isQ):''}</div>
+ <div class="iadd"><select id="d-cat" aria-label="Add from price list"><option value="">+ Add from price list</option>${ptpls().length?`<optgroup label="Price templates: size, quantity and options">${ptpls().map(t=>`<option value="t:${esc(t.id)}">${esc(t.n)} · ${esc(ptFrom(t))}</option>`).join('')}</optgroup>`:''}<optgroup label="Simple items">${cat().map((x,i)=>`<option value="${i}">${esc(x.n)} · ${money2(x.p)} / ${esc(x.u)}</option>`).join('')}</optgroup></select><button class="pill" data-act="addline">+ Custom line</button><button class="pill" data-act="ctog">${ui.calcOpen?'Hide calculator':'Square footage calculator'}</button></div>${ui.calcOpen?calcBox(isQ):''}${ui.tqt?tqBox(isQ):''}</div>
  <div class="tots"><div><span>Subtotal</span><b id="t-sub">${money2(t.sub)}</b></div><div><label for="d-disc">Discount ($)</label><input id="d-disc" type="number" min="0" step="any" value="${+d.disc||0}"></div><div><label for="d-tax">Sales tax (%)</label><input id="d-tax" type="number" min="0" step="any" value="${+d.tax||0}"></div><div class="grand"><span>Total</span><b id="t-tot">${money2(t.total)}</b></div>${isQ?'':`<div><span>Paid</span><b>-${money2(paid)}</b></div><div class="grand"><span>Balance due</span><b id="t-bal">${money2(t.total-paid)}</b></div>`}</div>`;
  const pays=isQ?'':`<h3>Payments <span>${money2(paid)} of ${money2(t.total)}</span></h3>
  <ul class="pays">${d.pay.map((p,i)=>`<li><span><b>${money2(p.amt)}</b> · ${esc(p.method)} · ${fmtD(p.date)}</span><button class="x sm" data-act="delpay" data-v="${i}" aria-label="Remove payment">×</button></li>`).join('')||'<li class="empty">No payments yet.</li>'}</ul>
@@ -1418,12 +1431,132 @@ function vSettings(){
   <h2 class="sec" style="margin-top:24px">Standard wording</h2>
   <div class="stack"><label class="f">Quote terms<textarea id="set-qterms" rows="3">${esc(s.qterms)}</textarea></label><label class="f">Invoice note<textarea id="set-inotes" rows="3">${esc(s.inotes)}</textarea></label></div>
  </div><div>
-  <h2 class="sec">Price list <span>${cat().length} items</span></h2><p class="note-s" style="margin:0 0 12px">These show up under Add from price list on quotes and invoices.</p>
+  <h2 class="sec">Price list <span>${cat().length} items</span></h2><p class="note-s" style="margin:0 0 12px">Simple one-price items, like labor and fees. They show up under Add from price list on quotes and invoices. For products priced by size, with quantity breaks or options, use <a class="linkb" href="#pricing">Price templates</a>.</p>
   <div class="plrow plh"><span>Item</span><span>Unit</span><span>Price ($)</span><span></span></div>
   ${cat().map((x,i)=>`<div class="plrow"><input data-pl="${i}" data-k="n" value="${esc(x.n)}" aria-label="Item name"><input data-pl="${i}" data-k="u" value="${esc(x.u)}" aria-label="Unit"><input data-pl="${i}" data-k="p" type="number" min="0" step="any" value="${+x.p}" aria-label="Price"><button class="x sm" data-act="pldel" data-v="${i}" aria-label="Remove ${esc(x.n)}">×</button></div>`).join('')}
   <button class="pill" data-act="pladd" style="margin-top:8px">+ Add item</button>
  </div></div>`;
 }
+
+/* ---------- price templates: how each product is priced, used on the Price templates page and in quotes ---------- */
+const PTK={area:['By size (sq ft)','sq ft','per sq ft','sq ft','hours per sq ft'],unit:['Each piece','pieces','each','pieces','hours per piece'],length:['By length (ft)','ft','per ft','ft','hours per ft'],letter:['Letters, by height','letter inches','per inch of letter height','inches of letters','hours per letter']};
+const POK={each:'Per piece',area:'Per sq ft',pct:'% of the price',flat:'Once per order'};
+const ptSeed=()=>[
+ {id:'t1',n:'Banner, 13 oz vinyl',g:'Banners',ty:'graphics',k:'area',p:6,c:1.6,min:45,setup:0,hr:0.02,shr:0.25,w:36,h:72,tiers:[{min:50,p:5.25},{min:150,p:4.5}],opts:[{n:'Hem and grommets',k:'area',p:0.75,c:0.15,on:1},{n:'Pole pockets',k:'each',p:12,c:2},{n:'Wind slits',k:'each',p:5,c:0},{n:'Printed both sides',k:'pct',p:70,c:60}]},
+ {id:'t2',n:'Yard sign, 4 mm coroplast',g:'Signs',ty:'sign',k:'unit',p:18,c:2.4,min:0,setup:0,hr:0.05,shr:0.25,w:24,h:18,tiers:[{min:10,p:12},{min:25,p:9},{min:50,p:7},{min:100,p:5.5}],opts:[{n:'Wire H-stake',k:'each',p:2.5,c:0.9,on:1},{n:'Printed both sides',k:'each',p:3,c:0.6}]},
+ {id:'t3',n:'ACM panel, direct print',g:'Signs',ty:'sign',k:'area',p:18,c:5.5,min:60,setup:0,hr:0.05,shr:0.25,w:48,h:24,tiers:[{min:32,p:16},{min:96,p:14}],opts:[{n:'Gloss laminate',k:'area',p:2,c:0.6},{n:'Rounded corners',k:'each',p:5,c:0},{n:'Drill holes and hardware',k:'each',p:15,c:3},{n:'Printed both sides',k:'pct',p:60,c:50}]},
+ {id:'t4',n:'Aluminum sign, .040',g:'Signs',ty:'sign',k:'unit',p:38,c:9,min:0,setup:0,hr:0.15,shr:0.25,w:18,h:12,tiers:[{min:10,p:31},{min:25,p:26}],opts:[{n:'Reflective film',k:'area',p:6,c:2.5},{n:'Drill holes and hardware',k:'each',p:6,c:1.5,on:1}]},
+ {id:'t5',n:'Cut vinyl lettering',g:'Decals and lettering',ty:'graphics',k:'area',p:9,c:1.2,min:35,setup:0,hr:0.08,shr:0.25,w:48,h:12,tiers:[{min:25,p:8}],opts:[{n:'Small or detailed letters (extra weeding)',k:'pct',p:25,c:0},{n:'Install',k:'area',p:4,c:0}]},
+ {id:'t6',n:'Window perf, 50/50',g:'Decals and lettering',ty:'graphics',k:'area',p:11,c:2.8,min:50,setup:0,hr:0.03,shr:0.25,w:60,h:40,tiers:[{min:50,p:10}],opts:[{n:'Optically clear laminate',k:'area',p:2,c:0.7,on:1},{n:'Install',k:'area',p:4,c:0}]},
+ {id:'t7',n:'Wall mural',g:'Wall graphics',ty:'graphics',k:'area',p:14,c:3.2,min:150,setup:0,hr:0.04,shr:0.5,w:144,h:96,tiers:[{min:100,p:12.5}],opts:[{n:'Matte laminate',k:'area',p:2,c:0.6,on:1},{n:'Install',k:'area',p:3,c:0,on:1},{n:'Wall prep and patching',k:'flat',p:150,c:0}]},
+ {id:'t8',n:'Channel letters, front lit',g:'Channel letters',ty:'sign',k:'letter',p:14,c:5.5,min:1500,setup:0,hr:1.5,shr:2,lh:18,ln:10,tiers:[{min:200,p:12.5}],opts:[{n:'Raceway mount',k:'flat',p:450,c:180,on:1},{n:'Permit and drawings',k:'flat',p:250,c:75,on:1},{n:'Install',k:'each',p:35,c:0,on:1}]},
+ {id:'t9',n:'Magnetic sign, 30 mil',g:'Vehicle',ty:'graphics',k:'unit',p:55,c:11,min:0,setup:0,hr:0.15,shr:0.25,w:24,h:12,tiers:[{min:2,p:45},{min:10,p:38}],opts:[{n:'Rounded corners',k:'each',p:0,c:0,on:1}]}];
+const ptpls=()=>{const s=state.settings;if(!Array.isArray(s.ptpl))s.ptpl=ptSeed();return s.ptpl};
+const PT=id=>ptpls().find(t=>t.id===id);
+const ptEdit=()=>P(state.me).acct!=='employee'&&can('price');
+const r2=n=>Math.round(n*100)/100;
+const nF=n=>(+n||0).toLocaleString(undefined,{maximumFractionDigits:2});
+const ptLow=t=>Math.min(+t.p||0,...(t.tiers||[]).map(x=>+x.p||0));
+const ptFrom=t=>`${(t.tiers||[]).length?'from ':''}${money2(ptLow(t))} ${PTK[t.k][2]}`;
+function ptIn(t){const all=ui.pti||(ui.pti={});
+ return all[t.id]||(all[t.id]={w:t.w||24,h:t.h||18,len:t.len||10,lh:t.lh||12,qty:t.k==='letter'?(t.ln||8):1,opt:Object.fromEntries((t.opts||[]).map((o,j)=>[j,o.on?1:0]))})}
+function ptCalc(t,i){
+ const q=Math.max(1,Math.min(100000,Math.round(+i.qty||1))),W=Math.max(0,+i.w||0),H=Math.max(0,+i.h||0);
+ const per=t.k==='area'?W*H/144:t.k==='length'?Math.max(0,+i.len||0):t.k==='letter'?Math.max(0,+i.lh||0):1,meas=per*q;
+ const basis=t.k==='unit'?q:meas,tiers=(t.tiers||[]).filter(x=>+x.min>0).sort((a,b)=>a.min-b.min);
+ const tr=tiers.filter(x=>basis>=+x.min).pop(),next=tiers.find(x=>basis<+x.min),rate=Math.max(0,tr?+tr.p:+t.p||0);
+ const base=rate*meas,bcost=Math.max(0,+t.c||0)*meas,sqft=t.k==='area'?meas:t.k==='unit'?W*H/144*q:0;
+ const opts=(t.opts||[]).map((o,j)=>({o,j})).filter(x=>+(i.opt||{})[x.j]);
+ const oa=(o,v)=>o.k==='each'?v*q:o.k==='area'?v*sqft:o.k==='pct'?base*v/100:v;
+ let piece=base,mat=bcost;const flats=[];
+ opts.forEach(({o})=>{const a=oa(o,Math.max(0,+o.p||0));mat+=o.k==='pct'?bcost*Math.max(0,+o.c||0)/100:oa(o,Math.max(0,+o.c||0));if(o.k==='flat')flats.push({d:o.n,qty:1,price:r2(a),u:'each'});else piece+=a});
+ if(+t.setup>0)flats.unshift({d:'Setup',qty:1,price:r2(+t.setup),u:'each'});
+ const size=t.k==='area'||(t.k==='unit'&&W&&H)?`${nF(W)} × ${nF(H)} in.`:t.k==='length'?`${nF(per)} ft`:t.k==='letter'?`${nF(per)} in. tall`:'';
+ const on=opts.filter(x=>x.o.k!=='flat').map(x=>x.o.n);
+ const lines=[{d:`${t.n}${size?', '+size:''}${on.length?' · '+on.join(', '):''}`,qty:q,price:r2(piece/q),u:t.k==='letter'?'letters':'each'},...flats];
+ const sub=lines.reduce((s,l)=>s+l.qty*l.price,0),mn=Math.max(0,+t.min||0);
+ if(mn&&sub<mn)lines.push({d:'Minimum order charge',qty:1,price:r2(mn-sub),u:'each'});
+ const total=lines.reduce((s,l)=>s+l.qty*l.price,0),hours=Math.max(0,+t.hr||0)*(t.k==='area'||t.k==='length'?meas:q)+Math.max(0,+t.shr||0);
+ const labor=hours*(+S().rate||0),cost=mat+labor,profit=total-cost,margin=total?profit/total*100:0,tm=+wpR().margin||50;
+ return {q,per,meas,basis,rate,tr,next,lines,total,mat,labor,cost,profit,margin,hours,tm,target:tm<100?cost/(1-tm/100):0,minHit:mn&&sub<mn};
+}
+function ptInputs(pre,t,i){
+ const f=(k,l)=>`<label class="f">${l}<input type="text" inputmode="decimal" id="${pre}-${k}" value="${esc(i[k])}"></label>`;
+ const sz={area:f('w','Width (in.)')+f('h','Height (in.)')+f('qty','How many'),unit:f('qty','How many')+f('w','Width (in.)')+f('h','Height (in.)'),length:f('len','Length (ft)')+f('qty','How many pieces'),letter:f('lh','Letter height (in.)')+f('qty','How many letters')}[t.k];
+ const ot=o=>o.k==='pct'?`+${nF(o.p)}%`:o.k==='flat'?`+${money2(o.p)}`:`+${money2(o.p)} ${o.k==='each'?(t.k==='letter'?'per letter':'each'):'per sq ft'}`;
+ return `<div class="${t.k==='length'||t.k==='letter'?'two':'three'}">${sz}</div>
+ ${(t.opts||[]).length?`<div class="plcks ptopts">${t.opts.map((o,j)=>`<label class="plck"><input type="checkbox" id="${pre}-o${j}"${+(i.opt||{})[j]?' checked':''}><span>${esc(o.n)} <small class="mute">${ot(o)}</small></span></label>`).join('')}</div>`:''}`}
+function ptResult(t,x){const pr=can('price'),ok=x.margin>=x.tm,u=PTK[t.k];
+ return `<div class="wpbig${pr?'':' one'}"><div class="wpm"><span>Customer price</span><b>${money2(x.total)}</b><small>${x.q>1?`${money2(x.total/x.q)} each · `:''}${money2(x.rate)} ${u[2]}${x.tr?', quantity break':''}</small></div>
+ ${pr?`<div><span>Your cost</span><b>${money(x.cost)}</b><small>${money(x.mat)} material + ${money(x.labor)} labor</small></div>
+ <div><span>Profit</span><b class="${x.profit<0?'neg':''}">${money(x.profit)}</b><small><span class="chip ${ok?'up':x.margin>=x.tm*.6?'o':'dn'}">${Math.round(x.margin)}% margin</span></small></div>`:''}</div>
+ ${x.next?`<p class="note-s ptnext">At ${nF(x.next.min)} ${u[3]} the price drops to ${money2(x.next.p)} ${u[2]}.</p>`:''}
+ ${pr&&!ok&&x.target>x.total?`<p class="wptip">Your target margin is ${x.tm}%. To make it, charge about <b>${money(x.target)}</b> for this order.</p>`:''}`}
+function ptLines(x){return `<div class="scroll"><table class="ptab wpt"><thead><tr><th>What goes on the quote</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody>
+ ${x.lines.map(l=>`<tr><td>${esc(l.d)}</td><td>${nF(l.qty)}</td><td>${money2(l.price)}</td><td><b>${money2(l.qty*l.price)}</b></td></tr>`).join('')}</tbody>
+ <tfoot><tr><td colspan="3">Total</td><td><b>${money2(x.total)}</b></td></tr></tfoot></table></div>`}
+function ptEditor(t){const u=PTK[t.k],groups=[...new Set(ptpls().map(x=>x.g).filter(Boolean))];
+ const num=(k,l)=>`<label class="f">${l}<input type="text" inputmode="decimal" id="pte-${k}" value="${esc(t[k]??'')}"></label>`;
+ return `<div class="pted"><p class="note-s" style="margin:0">Changes save as you type and apply to new quotes. Quotes you already made keep their prices.</p>
+ <div class="three"><label class="f">Name<input id="pte-n" value="${esc(t.n)}"></label><label class="f">Group<input id="pte-g" list="ptgl" value="${esc(t.g||'')}"><datalist id="ptgl">${groups.map(g=>`<option value="${esc(g)}">`).join('')}</datalist></label>
+ <label class="f">Priced<select id="pte-k">${Object.entries(PTK).map(([k,v])=>`<option value="${k}"${t.k===k?' selected':''}>${v[0]}</option>`).join('')}</select></label></div>
+ <div class="three">${num('p',`Price ${u[2]} ($)`)}${num('c',`Your material cost ${u[2]} ($)`)}${num('min','Minimum order ($)')}${num('setup','Setup fee ($)')}${num('hr',`Shop time, ${u[4]}`)}${num('shr','Setup time per order (hours)')}</div>
+ <h4 class="pth">Quantity breaks <small>a lower price once the order reaches a size</small></h4>
+ ${(t.tiers||[]).map((x,j)=>`<div class="ptrow"><span>From</span><input type="text" inputmode="decimal" id="ptt-${j}-min" data-ptt="${j}|min" value="${esc(x.min)}" aria-label="From how many ${u[1]}"><span>${u[1]}</span><span>$</span><input type="text" inputmode="decimal" id="ptt-${j}-p" data-ptt="${j}|p" value="${esc(x.p)}" aria-label="Price ${u[2]}"><span>${u[2]}</span><button class="x sm" data-act="pttdel" data-v="${j}" aria-label="Remove this break">×</button></div>`).join('')||'<p class="note-s" style="margin:0">No breaks. Every order uses the price above.</p>'}
+ <button class="pill sm" data-act="pttadd">+ Add a break</button>
+ <h4 class="pth">Options <small>things the customer can add</small></h4>
+ ${(t.opts||[]).length?`<div class="ptoh"><span>Option</span><span>Charged</span><span>Price</span><span>Your cost</span><span>On to start</span><span></span></div>`:''}
+ ${(t.opts||[]).map((o,j)=>`<div class="ptorow"><input id="pto-${j}-n" data-pto="${j}|n" value="${esc(o.n)}" aria-label="Option name"><select id="pto-${j}-k" data-pto="${j}|k" aria-label="How it is charged">${Object.entries(POK).map(([k,l])=>`<option value="${k}"${o.k===k?' selected':''}>${l}</option>`).join('')}</select><input type="text" inputmode="decimal" id="pto-${j}-p" data-pto="${j}|p" value="${esc(o.p)}" aria-label="Price"><input type="text" inputmode="decimal" id="pto-${j}-c" data-pto="${j}|c" value="${esc(o.c??0)}" aria-label="Your cost"><label class="ptcb"><input type="checkbox" id="pto-${j}-on" data-pto="${j}|on"${o.on?' checked':''}><span class="sr">Checked to start</span></label><button class="x sm" data-act="ptodel" data-v="${j}" aria-label="Remove ${esc(o.n)}">×</button></div>`).join('')}
+ <button class="pill sm" data-act="ptoadd">+ Add an option</button>
+ <div class="acts"><button class="pill" data-act="ptdup">Make a copy</button><button class="pill danger" data-act="ptdel">Delete this template</button></div></div>`}
+function vPricing(){const all=ptpls(),ed=ptEdit();
+ const head=`<div class="vh"><h1>Price templates</h1><p class="mute">Set up how you price each product once. Pick one, type the size and how many, and it works out the price${can('price')?', your cost and profit':''}. On a quote, choose it under <b>Add from price list</b>. For vehicle wraps, use the <a class="linkb" href="#plan">Wrap planner</a>.</p></div>`;
+ if(!all.length)return head+`<div class="nxe"><b>No price templates yet.</b>${ed?'<button class="btn" data-act="ptnew">+ New template</button>':''}</div>`;
+ const t=PT(ui.ptsel)||all[0];ui.ptsel=t.id;const i=ptIn(t),x=ptCalc(t,i),groups=[...new Set(all.map(z=>z.g||'Other'))];
+ const qs=state.quotes.filter(q=>['draft','sent'].includes(q.status));if(ui.ptq&&!qs.some(q=>q.id===ui.ptq))ui.ptq='';
+ return head+`<div class="ptw"><aside class="cardx ptl">${groups.map(g=>`<h3 class="ptg">${esc(g)}</h3>${all.filter(z=>(z.g||'Other')===g).map(z=>`<button class="ptb${z.id===t.id?' on':''}" data-act="ptsel" data-v="${esc(z.id)}" aria-pressed="${z.id===t.id}"><b>${esc(z.n)}</b><small>${esc(ptFrom(z))}</small></button>`).join('')}`).join('')}
+ ${ed?'<button class="pill" data-act="ptnew" style="margin-top:12px;width:100%">+ New template</button>':''}</aside>
+ <section class="cardx ptm"><div class="ch"><h2 class="sec">${esc(t.n)} <span>${esc(PTK[t.k][0])}</span></h2>${ed?`<button class="pill sm" data-act="pted" aria-expanded="${!!ui.pted}">${ui.pted?'Done editing':'Edit template'}</button>`:''}</div>
+  ${ui.pted&&ed?ptEditor(t):''}
+  <div class="ptin">${ptInputs('pt',t,i)}</div>
+  ${ptResult(t,x)}${ptLines(x)}
+  ${can('sales')?`<div class="acts ptqa"><label class="f">Add it to<select id="pt-q">${[['','A new quote'],...qs.map(q=>[q.id,`${q.id} · ${cName(q.cid)}${q.title?' · '+q.title:''}`])].map(([v,n])=>`<option value="${esc(v)}"${(ui.ptq||'')===v?' selected':''}>${esc(n)}</option>`).join('')}</select></label><button class="btn" data-act="ptq">Add to quote</button></div>`:''}
+ </section></div>`}
+function tqBox(isQ){const t=PT(ui.tqt);if(!t)return '';const i=ptIn(t),x=ptCalc(t,i);
+ return `<div class="calc tqb"><div class="ch"><b>${esc(t.n)}</b><button class="x sm" data-act="tqx" aria-label="Close template">×</button></div>
+ ${ptInputs('tq',t,i)}
+ <ul class="tql">${x.lines.map(l=>`<li><span>${esc(l.d)}</span><span>${nF(l.qty)} × ${money2(l.price)}</span></li>`).join('')}</ul>
+ <div class="cres"><span><b>${money2(x.total)}</b><small>${x.q>1?money2(x.total/x.q)+' each':''}${can('price')?`${x.q>1?' · ':''}${Math.round(x.margin)}% margin`:''}</small></span><button class="btn" data-act="tqadd">Add to this ${isQ?'quote':'invoice'}</button></div></div>`}
+const ptNewQ=(t)=>{const id='Q-'+state.seq.q++;state.quotes.unshift({id,cid:'',title:t.n,type:typeN[t.ty]?t.ty:'sign',status:'draft',created:iso(today()),expires:off(30),items:[],disc:0,tax:S().tax,notes:S().qterms,jobId:null});return id};
+const ptAct=(a,v)=>{
+ if(!a.startsWith('pt')&&!a.startsWith('tq'))return undefined;
+ if(a==='ptsel'){ui.ptsel=v;return true}
+ if(a==='pted'){ui.pted=!ui.pted;return true}
+ if(a==='tqx'){ui.tqt=null;return true}
+ if(a==='tqadd'){const d0=doc(),t=PT(ui.tqt);if(!d0||!t||!can('sales'))return false;ptCalc(t,ptIn(t)).lines.forEach(l=>d0.items.push(L(l.d,l.qty,l.price,l.u)));ui.tqt=null;return true}
+ if(a==='ptq'){const t=PT(ui.ptsel);if(!t||!can('sales'))return false;let id=ui.ptq&&state.quotes.some(q=>q.id===ui.ptq)?ui.ptq:'';if(!id)id=ptNewQ(t);
+  const d0=getDoc('q',id);ptCalc(t,ptIn(t)).lines.forEach(l=>d0.items.push(L(l.d,l.qty,l.price,l.u)));ui.ptq=id;ui.doc=['q',id];ui.cust=null;ui.open=null;ui.prev=false;return true}
+ if(!ptEdit())return false;
+ const t=PT(ui.ptsel);
+ if(a==='ptnew'){const n={id:'t'+Date.now().toString(36),n:'New product',g:t?t.g:'Other',ty:'sign',k:'area',p:10,c:2,min:0,setup:0,hr:0.03,shr:0.25,w:24,h:18,tiers:[],opts:[]};ptpls().push(n);ui.ptsel=n.id;ui.pted=true;return true}
+ if(!t)return false;
+ if(a==='ptdup'){const n=JSON.parse(JSON.stringify(t));n.id='t'+Date.now().toString(36);n.n=t.n+' (copy)';ptpls().splice(ptpls().indexOf(t)+1,0,n);ui.ptsel=n.id;return true}
+ if(a==='ptdel'){if(!confirm(`Delete the “${t.n}” template? Quotes you already made keep their prices.`))return false;ptpls().splice(ptpls().indexOf(t),1);ui.ptsel=null;ui.pted=false;return true}
+ if(a==='pttadd'){const l=(t.tiers||[]).slice().sort((x,y)=>x.min-y.min).pop(),r=+(l?l.p:t.p)||0;(t.tiers=t.tiers||[]).push({min:l?Math.round((+l.min||1)*2):(t.k==='unit'?10:50),p:r2(r*.9)});return true}
+ if(a==='pttdel'){t.tiers.splice(+v,1);return true}
+ if(a==='ptoadd'){(t.opts=t.opts||[]).push({n:'New option',k:'each',p:0,c:0});return true}
+ if(a==='ptodel'){t.opts.splice(+v,1);const i=ui.pti&&ui.pti[t.id];if(i)delete ui.pti[t.id];return true}
+ return undefined};
+const ptInput=t=>{const id=t.id||'';
+ if(id==='pt-q'){ui.ptq=t.value;return true}
+ const m=id.match(/^(pt|tq)-(.+)$/);
+ if(m){const tp=PT(m[1]==='pt'?ui.ptsel:ui.tqt);if(!tp)return true;const i=ptIn(tp),k=m[2];if(/^o\d+$/.test(k))i.opt[+k.slice(1)]=t.checked?1:0;else i[k]=t.value;keepFocus(t,render);return true}
+ if(!/^pt[eto]-/.test(id))return false;
+ const tp=PT(ui.ptsel);if(!tp||!ptEdit())return true;
+ if(id.startsWith('pte-')){const k=id.slice(4);tp[k]=t.value;if(k==='k'){delete (ui.pti||{})[tp.id]}save();keepFocus(t,render);return true}
+ if(t.dataset.ptt){const [j,k]=t.dataset.ptt.split('|'),x=tp.tiers[+j];if(x)x[k]=t.value;save();keepFocus(t,render);return true}
+ if(t.dataset.pto){const [j,k]=t.dataset.pto.split('|'),o=tp.opts[+j];if(o)o[k]=k==='on'?(t.checked?1:0):t.value;save();keepFocus(t,render);return true}
+ return true};
 
 /* square footage calculator (quotes and invoices) */
 function calcRes(){
@@ -2247,6 +2380,7 @@ function featAct(a,v,el){
  {const r=homeAct(a,v,el);if(r!==undefined)return r}
  {const r=czAct(a,v,el);if(r!==undefined)return r}
  {const r=teamAct(a,v,el);if(r!==undefined)return r}
+ {const r=ptAct(a,v);if(r!==undefined)return r}
  const j=ui.open&&job(ui.open);
  switch(a){
  case 'platt':{const s=job(+plOf().job);if(s)planSave(s);return true}
@@ -2296,6 +2430,7 @@ function featAct(a,v,el){
  }
 }
 const featChange=t=>{
+ if(t.id&&/^(pt|tq|pte|ptt|pto)-/.test(t.id))return true;
  if(czChange(t))return true;
  if(grantChange(t))return true;
  if(t.id&&(t.id.startsWith('pl-')||t.id.startsWith('wp-')))return true;
@@ -2312,6 +2447,7 @@ const featChange=t=>{
  if(t.id==='gl-sales'||t.id==='gl-jobs'){render();return true}
  return false};
 const featInput=t=>{
+ if(ptInput(t))return true;
  if(t.id&&t.id.startsWith('pl-')){plOf()[t.id.slice(3)]=t.type==='checkbox'?(t.checked?1:0):t.value;if(t.id==='pl-job'){const s=job(+t.value);if(s&&s.plan)ui.pl={...plDef(),...s.plan,job:t.value}}keepFocus(t,render);return true}
  if(t.id&&t.id.startsWith('wp-')&&can('price')){wpR()[t.id.slice(3)]=Math.max(0,+t.value||0);save();keepFocus(t,render);return true}
  if(czInput(t))return true;
@@ -2828,7 +2964,7 @@ const teAct=(a,v)=>{if(a==='tedit'){if(!can('edit'))return false;ui.tedit=v||nul
  if(a==='tenow'){if(!can('edit'))return false;const t=state.time.find(x=>x.id===v);if(!t||t.e)return false;const was=`${fmtD(iso(new Date(t.s)))} ${tmS(t.s)} to now`;t.e=Date.now();t.ed={by:state.me,t:Date.now(),was,r:'Clocked out by '+fN(P(state.me).name)};ui.tedit=null;return true}
  return undefined};
 
-const views={access:vAccess,home:vHome,more:vMore,custom:vCustom,huddle:vHuddle,plan:vPlan,installs:vInstalls,checkin:vCheckin,follow:vFollow,leads:vLeads,gallery:vGallery,commission:vComm,command:vCommand,board:vBoard,today:vToday,schedule:vSchedule,floor:vFloor,team:vTeam,quotes:vQuotes,invoices:vInvoices,customers:vCustomers,proofs:vProofs,time:vTime,stock:vStock,reports:vReports,settings:vSettings};
+const views={pricing:vPricing,access:vAccess,home:vHome,more:vMore,custom:vCustom,huddle:vHuddle,plan:vPlan,installs:vInstalls,checkin:vCheckin,follow:vFollow,leads:vLeads,gallery:vGallery,commission:vComm,command:vCommand,board:vBoard,today:vToday,schedule:vSchedule,floor:vFloor,team:vTeam,quotes:vQuotes,invoices:vInvoices,customers:vCustomers,proofs:vProofs,time:vTime,stock:vStock,reports:vReports,settings:vSettings};
 const fmtNote=t=>esc(t).replace(/@(\w+)/g,'<span class="at">@$1</span>');
 const extOf=n=>(n.split('.').pop()||'file').toUpperCase().slice(0,4);
 
@@ -2927,7 +3063,7 @@ function act(a,v,el){
  if(['qf','invf','newq','newinv','newc','addline','rmline','prev','qsend','qok','qno','qdraft','qjob','qinv','jinv','isend','delpay','copy','deldoc','ctog','cmode','cadd'].includes(a)&&!can('sales'))return;
  {const fr=featAct(a,v,el);if(fr!==undefined){if(fr)render();return}}
  switch(a){
- case 'close':ui.open=null;ui.modal=false;ui.doc=null;ui.cust=null;ui.prev=false;ui.ticket=null;ui.fbFor=null;ui.sheet=null;break;
+ case 'close':ui.open=null;ui.modal=false;ui.doc=null;ui.tqt=null;ui.cust=null;ui.prev=false;ui.ticket=null;ui.fbFor=null;ui.sheet=null;break;
  case 'pmode':ui.pmode=v?v.split('|'):null;break;
  case 'plcopy':{const c=C(v);if(!c)return;try{navigator.clipboard.writeText(portalUrl(c)).then(()=>{el.textContent='Copied'},()=>{el.textContent='Copy was blocked'})}catch(x){el.textContent='Copy was blocked'}return}
  case 'cin':clockIn(+v||null,taskFor(job(+v)));break;
@@ -3033,6 +3169,7 @@ document.addEventListener('change',e=>{
  else if(ui.doc&&t.id==='d-type'){doc().type=t.value;save()}
  else if(ui.doc&&t.id==='d-date'&&t.value){const d0=doc();if(ui.doc[0]==='q')d0.expires=t.value;else d0.due=t.value;render()}
  else if(ui.doc&&t.id==='d-issued'&&t.value){doc().issued=t.value;render()}
+ else if(ui.doc&&t.id==='d-cat'&&t.value.startsWith('t:')){ui.tqt=t.value.slice(2);render()}
  else if(ui.doc&&t.id==='d-cat'&&t.value!==''){const x=cat()[+t.value];doc().items.push(L(x.n,1,x.p,x.u));render()}
  else if(ui.cust&&t.id&&t.id.startsWith('c-')&&can('sales')){const cc=C(ui.cust);if(cc){cc[t.id.slice(2)]=t.value;if(t.id==='c-name')state.jobs.forEach(x=>{if(x.cid===cc.id)x.cust=t.value})}render()}
  else if(t.id&&t.id.startsWith('cl-')){calcRes().c[t.id.slice(3)]=t.value;render()}
