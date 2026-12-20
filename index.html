@@ -577,6 +577,20 @@ a.pill{text-decoration:none;display:inline-flex;align-items:center}
 
 
 
+/* customer portal tabs, ordering, history, messages */
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;background:var(--card);box-shadow:var(--sh);border-radius:16px;padding:6px;margin:0 0 20px}
+.ptabb{flex:1;min-width:max-content;border:0;background:none;border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;color:var(--mute);cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.ptabb:hover{background:var(--panel)}.ptabb.on{background:var(--pur);color:#fff}.pbadge{background:var(--org);color:#1c1b29;border-radius:999px;font-size:12px;padding:1px 8px}
+.ppick{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:18px}
+.ppk{display:grid;gap:2px;text-align:left;background:var(--card);box-shadow:var(--sh);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit}
+.ppk small{color:var(--mute)}.ppk:hover{border-color:var(--pur2)}.ppk.on{border-color:var(--pur);background:var(--pur2)}
+.pwo>.pcd{margin:0}.pest{background:var(--pur);color:#fff;border-radius:16px;padding:16px 18px;display:grid;gap:2px}.pest span{font-weight:600;opacity:.85;font-size:14px}.pest b{font-size:30px;line-height:1.1}.pest small{opacity:.85}
+.pok{border-bottom-color:var(--ok)}.pok .pacts .pill{background:#fff}
+.pmsgs{padding:18px;display:grid;gap:10px;grid-template-columns:1fr}.pm{display:grid;gap:4px;max-width:80%;background:var(--panel);border-radius:16px 16px 16px 4px;padding:10px 14px}.pm p{margin:0}.pm small{color:var(--mute);font-size:12.5px}
+.pm.me{justify-self:end;background:var(--pur2);border-radius:16px 16px 4px 16px}.pmsgs.sm{padding:0;margin-bottom:10px}
+.wos{margin-bottom:20px;border-left:5px solid var(--org)}.li.wo{align-items:flex-start;cursor:default}.li.wo .grow{display:grid;gap:3px}.won{font-style:italic}
+.woa{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.wobox{background:#fff3de;color:#5c3a00;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14.5px}.wobox p{margin:6px 0 0}.wobox small{display:block;margin-top:4px}
+@media(max-width:600px){.ptabb{padding:10px 12px;font-size:14px}.pm{max-width:92%}}
 /* price templates */
 .ptw{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
 .ptl{display:grid;gap:4px;padding:16px}.ptg{font-size:12.5px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:12px 6px 4px}.ptg:first-child{margin-top:0}
@@ -927,7 +941,7 @@ function seed(){
  const st={v:2,me:'mike',people:seedPeople.map(p=>({...p})),jobs,...sales,ann:[
   {who:'mike',text:'Shop meeting Friday at 7:30 AM. Walkthrough of the new laminator, coffee is on me.',t:m(200)},
   {who:'luis',text:'We are down to one roll of 8518 gloss laminate. Two more are ordered and arrive Thursday.',t:m(1300)}]};
- Object.assign(st,seedMore(st));initPortal(st);initFeat(st);seedCelina(st);initTeam(st);initReq(st);initGrant(st);return st;
+ Object.assign(st,seedMore(st));initPortal(st);initFeat(st);seedCelina(st);initTeam(st);initReq(st);initGrant(st);initPortal2(st);return st;
 }
 
 let state;
@@ -1153,6 +1167,7 @@ function vQuotes(){
  const out=all.filter(x=>x.status==='sent'),dec=all.filter(x=>['approved','converted','declined'].includes(x.status)),won=dec.filter(x=>x.status!=='declined'),appr=all.filter(x=>x.status==='approved');
  return `<div class="vh ch"><div><h1>Quotes</h1><p class="mute">Price the work, send it, and turn it into a job when the customer says yes.</p></div><button class="btn" data-act="newq">+ New quote</button></div>
  <div class="kpis">${kpi('Waiting on customers',money(out.reduce((t,x)=>t+calc(x).total,0)),out.length+' sent','n')}${kpi('Approved, not started',appr.length,appr.length?'Create the job':'All started',appr.length?'o':'up')}${kpi('Win rate',dec.length?Math.round(won.length/dec.length*100)+'%':'–',dec.length?`${won.length} of ${dec.length} decided`:'','n')}${kpi('Drafts',all.filter(x=>x.status==='draft').length,'','')}</div>
+ ${woSection()}
  <div class="filters">${[['all','All'],['draft','Draft'],['sent','Sent'],['approved','Approved'],['converted','Job created'],['declined','Declined']].map(([k,n])=>`<button class="pill${f===k?' on':''}" data-act="qf" data-v="${k}">${n}</button>`).join('')}</div>
  <section class="cardx"><div class="rows doc-rows"><div class="rh"><span>Quote</span><span>Customer</span><span>Created</span><span>Total</span><span>Status</span></div>
  ${list.map(x=>`<button class="rw" data-doc="q:${esc(x.id)}"><span class="jn"><span><b>${esc(x.title||'Untitled quote')}</b><small>${esc(x.id)}</small></span></span><span>${esc(cName(x.cid))}</span><span>${fmtD(x.created)}</span><span class="amt">${money(calc(x).total)}</span><span>${stChip(qSt(x))}</span></button>`).join('')||'<p class="empty">No quotes match.</p>'}</div></section>`;
@@ -1177,7 +1192,7 @@ function vCustomers(){
  const ini=n=>n.replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
  return `<div class="vh ch"><div><h1>Customers</h1><p class="mute">${state.customers.length} customers. Open one to see their jobs, quotes, invoices and balance.</p></div><button class="btn" data-act="newc">+ New customer</button></div>
  <section class="cardx"><div class="rows cust-rows"><div class="rh"><span>Customer</span><span>Phone</span><span>Open jobs</span><span>Balance due</span></div>
- ${list.map(c=>`<button class="rw" data-cust="${esc(c.id)}"><span class="jn"><span class="cav">${esc(ini(c.name))}</span><span><b>${esc(c.name)}</b><small>${esc(c.contact||'No contact yet')}</small></span></span><span>${esc(c.phone||'–')}</span><span>${state.jobs.filter(j=>j.cid===c.id&&j.stage!=='done').length}</span><span class="amt">${money(custBal(c.id))}</span></button>`).join('')||'<p class="empty">No customers match.</p>'}</div></section>`;
+ ${list.map(c=>`<button class="rw" data-cust="${esc(c.id)}"><span class="jn"><span class="cav">${esc(ini(c.name))}</span><span><b>${esc(c.name)}</b><small>${esc(c.contact||'No contact yet')}${msgUnread(c)?' <span class="chip n">New message</span>':''}</small></span></span><span>${esc(c.phone||'–')}</span><span>${state.jobs.filter(j=>j.cid===c.id&&j.stage!=='done').length}</span><span class="amt">${money(custBal(c.id))}</span></button>`).join('')||'<p class="empty">No customers match.</p>'}</div></section>`;
 }
 
 function docPanel(){
@@ -1202,7 +1217,7 @@ function docPanel(){
  ${t.total-paid>0.005?`<form id="payform" class="payf"><label class="f">Amount ($)<input id="pay-amt" type="number" min="0" step="0.01" value="${(t.total-paid).toFixed(2)}"></label><label class="f">Method<select id="pay-method">${['Card','Check','Cash','ACH','Other'].map(m=>`<option>${m}</option>`).join('')}</select></label><label class="f">Date<input id="pay-date" type="date" value="${iso(today())}"></label><button class="btn">Record payment</button></form>`:''}`;
  return `<div class="p-h"><div class="dhead"><span class="num">${isQ?'Quote':'Invoice'} ${esc(d.id)}</span>${stChip(st)}</div>${close}</div>
  <h2>${esc(d.title||(isQ?'New quote':'New invoice'))}</h2><p class="cust" style="font-size:16px;margin-top:4px">${c?`<button class="linkb" data-cust="${esc(c.id)}">${esc(c.name)} →</button>`:'Choose a customer below'}</p>
- ${isQ&&d.sig?`<p class="sigl${d.status==='declined'?' no':''}">${d.status==='declined'?'Declined':'Approved'} by ${esc(d.sig.name)} on the customer page, ${ago(d.sig.t)}${d.sig.fb?`: “${esc(d.sig.fb)}”`:''}</p>`:''}<div class="acts">${acts.map(([a,n,cl])=>`<button class="${cl}" data-act="${a}">${n}</button>`).join('')}${d.jobId&&job(d.jobId)?`<button class="pill" data-job="${d.jobId}">Open job #${d.jobId}</button>`:''}${c&&(isQ?['sent','expired'].includes(st):d.sent)?`<a class="pill" href="#portal/${esc(tokOf(c))}" data-pfrom="1">Customer page</a>`:''}<button class="pill" data-act="prev">Preview</button><button class="pill" data-act="copy">Copy as text</button>${can('delete')?'<button class="pill danger" data-act="deldoc">Delete</button>':''}</div>
+ ${isQ&&d.worder?woBox(d):''}${isQ&&d.sig?`<p class="sigl${d.status==='declined'?' no':''}">${d.status==='declined'?'Declined':'Approved'} by ${esc(d.sig.name)} on the customer page, ${ago(d.sig.t)}${d.sig.fb?`: “${esc(d.sig.fb)}”`:''}</p>`:''}<div class="acts">${acts.map(([a,n,cl])=>`<button class="${cl}" data-act="${a}">${n}</button>`).join('')}${d.jobId&&job(d.jobId)?`<button class="pill" data-job="${d.jobId}">Open job #${d.jobId}</button>`:''}${c&&(isQ?['sent','expired'].includes(st):d.sent)?`<a class="pill" href="#portal/${esc(tokOf(c))}" data-pfrom="1">Customer page</a>`:''}<button class="pill" data-act="prev">Preview</button><button class="pill" data-act="copy">Copy as text</button>${can('delete')?'<button class="pill danger" data-act="deldoc">Delete</button>':''}</div>
  <div class="meta" style="margin-top:16px">
   <label class="f">Customer<select id="d-cust"><option value="">Choose a customer</option>${state.customers.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<option value="${esc(x.id)}"${x.id===d.cid?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
   <label class="f">Title<input id="d-title" value="${esc(d.title)}" placeholder="${isQ?'Full wrap, 2024 Ford Transit':'What this invoice is for'}"></label>
@@ -1225,6 +1240,7 @@ function custPanel(){
  <h3>Customer page <span>proofs, quotes, invoices and job status</span></h3>${linkBox(c)}
  <p class="note-s">Each customer has their own private link. Text or email it to them; in the full version it goes out with every proof, quote and invoice.</p>
  ${(()=>{const h=state.cact.filter(x=>x.cid===c.id).slice(0,3);return h.length?`<ul class="feed">${h.map(x=>`<li>${custAv(c.contact||c.name)}<div><b>${esc(c.contact||c.name)}</b> ${esc(x.text)}<small>${ago(x.t)}, on the customer page</small></div></li>`).join('')}</ul>`:''})()}
+ ${custMsgs(c)}
  <h3>Details</h3><div class="meta">${f('name','Company or name')}${f('contact','Contact person')}${f('phone','Phone','tel')}${f('email','Email','email')}</div>${f('addr','Address')}
  <label class="f" style="margin-top:12px">Notes<textarea id="c-notes" rows="3">${esc(c.notes||'')}</textarea></label>
  <h3>Jobs <span>${jobs.length}</span></h3><ul class="list">${jobs.map(j=>`<li class="li" data-job="${j.id}" tabindex="0"><span class="grow"><b>${esc(j.title)}</b><small>#${j.id} · ${sN(j.stage)} · ${j.stage==='done'?'delivered':'due '+esc(rel(j.due))}</small></span><span class="amt">${money(+j.price||0)}</span></li>`).join('')||'<li class="empty">No jobs yet.</li>'}</ul>
@@ -1438,6 +1454,110 @@ function vSettings(){
  </div></div>`;
 }
 
+/* ---------- customer portal: order online, reorder, history and messages ---------- */
+const WO_ST={new:['We are preparing your quote','o'],quoted:['Quote ready','n'],closed:['Closed','g']};
+function initPortal2(st){if(st.portal2)return;st.portal2=1;st.worders=st.worders||[];st.pmsg=st.pmsg||[];const now=Date.now(),m=n=>now-n*6e4;
+ const has=id=>st.customers.some(c=>c.id===id),j55=st.jobs.find(j=>j.id===1055);
+ if(has('c14')&&j55)st.worders.push({id:'W-301',cid:'c14',t:m(95),kind:'re',job:1055,title:'Reorder: '+j55.title,qty:150,need:off(9),notes:'Same design, but change “Grand opening” to “Now open”. 150 this time.',files:[],st:'new',by:'Rosa Lin'});
+ if(has('c6'))st.worders.push({id:'W-302',cid:'c6',t:m(60*26),kind:'new',tid:'t2',inp:{w:24,h:18,qty:40,opt:{0:1,1:1}},title:'Yard sign, 4 mm coroplast',qty:40,need:off(12),notes:'Open house signs, same layout as our riders.',files:['summit_openhouse.pdf'],st:'new',by:'Kim Tran'});
+ if(has('c1'))st.pmsg.push({cid:'c1',from:'c',who:'Ana Rivera',text:'Could you also quote two magnets for my pickup? Same logo as the van.',t:m(60*20)},{cid:'c1',from:'s',who:'celina',text:'Sure! Measure the front doors for us, or swing by and we will measure. A pair of 24 × 12 magnets is about $90.',t:m(60*19)});
+ if(has('c9'))st.pmsg.push({cid:'c9',from:'c',who:'Mateo Ortega',text:'Any chance the food truck can be done before the 29th? We have an event that weekend.',t:m(35)});
+ const c1=st.customers.find(c=>c.id==='c1');if(c1){c1.mseen=m(60*19);c1.cseen=m(60*18)}}
+const worders=()=>state.worders||(state.worders=[]);
+const pmsgs=()=>state.pmsg||(state.pmsg=[]);
+const woNew=()=>worders().filter(w=>w.st==='new');
+const msgUnread=c=>pmsgs().filter(x=>x.cid===c.id&&x.from==='c'&&x.t>(c.mseen||0)).length;
+const msgUnreadC=c=>pmsgs().filter(x=>x.cid===c.id&&x.from==='s'&&x.t>(c.cseen||0)).length;
+const woWhat=w=>w.kind==='re'?w.title.replace(/\s*×\s*\d+$/,'')+', '+nF(w.qty):w.tid&&PT(w.tid)?`${w.title}, ${nF(w.qty)}`:w.title;
+const woEst=w=>{if(w.kind==='new'&&w.tid&&PT(w.tid)&&w.inp)return ptCalc(PT(w.tid),w.inp);return null};
+function woLines(w){const t=w.tid&&PT(w.tid);if(w.kind==='new'&&t&&w.inp)return ptCalc(t,w.inp).lines.map(l=>({...l}));
+ if(w.kind==='re'){const j=job(w.job),q=state.quotes.find(x=>x.jobId===w.job);
+  if(q&&q.items.length)return q.items.map(i=>({d:i.d,qty:i.qty,price:i.price,u:i.u||'each'}));
+  if(j)return [{d:j.title.replace(/\s*×\s*\d+$/,'')+` (same as job #${j.id})`,qty:w.qty||1,price:r2((+j.price||0)/((+String(j.title).match(/×\s*(\d+)$/)?.[1])||1)),u:'each'}]}
+ return [{d:w.title+(w.desc?`: ${w.desc}`:''),qty:w.qty||1,price:0,u:'each'}]}
+/* portal tabs */
+function cpTabs(c){const t=ui.ptab||'home',u=msgUnreadC(c),n=worders().filter(w=>w.cid===c.id&&w.st==='new').length;
+ return `<nav class="ptabs" aria-label="Customer page">${[['home','Home'],['order','Place an order'],['hist','Order history'],['msg','Messages',u]].map(([k,l,b])=>`<button class="ptabb${t===k?' on':''}" data-act="cptab" data-v="${k}" aria-pressed="${t===k}">${l}${b?`<span class="pbadge">${b}</span>`:''}</button>`).join('')}</nav>`}
+function cpOrders(c){const l=worders().filter(w=>w.cid===c.id&&w.st!=='closed');if(!l.length)return '';
+ return `<h2 class="psec">Your orders <span>${l.length}</span></h2><div class="pcd lst">${l.map(w=>{const s=WO_ST[w.st]||WO_ST.new,q=w.qid&&state.quotes.find(x=>x.id===w.qid);
+  return `<article class="prow2"><div class="grow"><b>${esc(woWhat(w))}</b><small>${esc(w.id)} · sent ${ago(w.t)}${w.need?` · needed by ${fmtD(w.need)}`:''}</small></div><span class="chip ${s[1]}">${q&&qSt(q)==='sent'?'Quote ready, see Home':s[0]}</span></article>`}).join('')}</div>`}
+function cpOrder(c){
+ if(ui.wodone){const w=worders().find(x=>x.id===ui.wodone);return `<section class="phero pok"><h1>Thanks, we got it</h1><p>Your order ${esc(ui.wodone)}${w?`, ${esc(woWhat(w))},`:''} is in. We will look it over and send you a quote, usually within one business day.</p><div class="pacts"><button class="btn" data-act="cpnew">Place another order</button><button class="pill" data-act="cptab" data-v="home">Back to Home</button></div></section>`}
+ const all=ptpls().filter(t=>t.web!==0),re=ui.wore&&job(+ui.wore),t=!re&&ui.pot&&ui.pot!=='other'?PT(ui.pot):null,other=!re&&ui.pot==='other',d=ui.wo||(ui.wo={});
+ const pick=`<h2 class="psec">What do you need?</h2><div class="ppick">${all.map(x=>`<button class="ppk${t&&t.id===x.id?' on':''}" data-act="cpord" data-v="${esc(x.id)}" aria-pressed="${!!(t&&t.id===x.id)}"><b>${esc(x.n)}</b><small>${esc(ptFrom(x))}</small></button>`).join('')}<button class="ppk${other?' on':''}" data-act="cpord" data-v="other" aria-pressed="${other}"><b>Something else</b><small>Tell us what you need</small></button></div>`;
+ if(!re&&!t&&!other)return pick;
+ const x=t?ptCalc(t,ptIn(t,'poi')):null,lastP=re&&(+re.price||0);
+ const what=re?`<div class="pcd pq"><div class="pcd-body wide"><span class="chip n">Order again</span><h3>${esc(re.title)}</h3><p class="mute" style="margin:0">Last time: ${fmtD(re.due)}${lastP?` · ${money(lastP)}`:''}. Tell us if anything changes.</p>
+   <div class="two"><label class="f">How many<input type="text" inputmode="numeric" id="wo-qty" value="${esc(d.qty??(+String(re.title).match(/×\s*(\d+)$/)?.[1]||1))}"></label><label class="f">Need it by (optional)<input type="date" id="wo-need" value="${esc(d.need||'')}"></label></div></div></div>`
+  :t?`<div class="pcd pq"><div class="pcd-body wide"><h3>${esc(t.n)}</h3>${ptInputs('po',t,ptIn(t,'poi'))}
+   <div class="pest"><span>Estimated price</span><b>${money2(x.total)}</b><small>${x.q>1?money2(x.total/x.q)+' each · ':''}We confirm the final price in a quote before we start.</small></div>
+   ${x.next?`<p class="ptip">Order ${nF(x.next.min)} ${PTK[t.k][3]} or more and the price drops to ${money2(x.next.p)} ${PTK[t.k][2]}.</p>`:''}
+   <label class="f">Need it by (optional)<input type="date" id="wo-need" value="${esc(d.need||'')}"></label></div></div>`
+  :`<div class="pcd pq"><div class="pcd-body wide"><h3>Something else</h3><label class="f">What is it?<input id="wo-title" value="${esc(d.title||'')}" placeholder="For example: a 4 × 8 ft sign for our fence"></label>
+   <label class="f">Details<textarea id="wo-desc" rows="3" placeholder="Size, colors, where it goes, anything that helps">${esc(d.desc||'')}</textarea></label>
+   <div class="two"><label class="f">How many<input type="text" inputmode="numeric" id="wo-qty" value="${esc(d.qty??1)}"></label><label class="f">Need it by (optional)<input type="date" id="wo-need" value="${esc(d.need||'')}"></label></div></div></div>`;
+ return (re?'':pick)+`<form id="woform" class="pform pwo">${what}
+  <label class="f">Notes for us (optional)<textarea id="wo-notes" rows="3" placeholder="Wording, colors, changes from last time">${esc(d.notes||'')}</textarea></label>
+  <label class="f">Your artwork or logo (optional)<input type="file" id="wo-files" multiple></label>${(d.files||[]).length?`<p class="pfile">Attached: ${d.files.map(esc).join(', ')}</p>`:''}
+  <label class="f">Your name<input id="wo-sig" required value="${esc(d.sig??(c.contact||''))}" autocomplete="name"></label>
+  ${ui.woerr?`<p class="teerr" role="alert">${esc(ui.woerr)}</p>`:''}
+  <div class="pacts"><button class="btn">Send my order</button><button type="button" class="pill" data-act="cpclr">Start over</button></div></form>`}
+function cpHist(c){const done=state.jobs.filter(j=>j.cid===c.id&&j.stage==='done').sort((a,b)=>a.due<b.due?1:-1);
+ const qs=state.quotes.filter(q=>q.cid===c.id&&['approved','converted','declined'].includes(q.status)),iv=state.invoices.filter(v=>v.cid===c.id&&v.sent&&balOf(v)<=0.005);
+ return `<h2 class="psec">Finished jobs <span>${done.length}</span></h2>${done.length?`<div class="pcd lst">${done.map(j=>`<article class="prow2"><div class="grow"><b>${esc(j.title)}</b><small>#${j.id} · finished ${fmtD(j.due)}</small></div><button class="btn" data-act="cpre" data-v="${j.id}">Order again</button></article>`).join('')}</div>`:'<p class="empty">No finished jobs yet.</p>'}
+ <h2 class="psec">Paid invoices <span>${iv.length}</span></h2>${iv.length?`<div class="pcd lst">${iv.map(v=>`<article class="prow2"><div class="grow"><b>${esc(v.title||'Invoice')}</b><small>${esc(v.id)} · ${fmtD(v.issued)}</small></div><span class="chip up">Paid ${money2(calc(v).total)}</span></article>`).join('')}</div>`:'<p class="empty">No paid invoices yet.</p>'}
+ <h2 class="psec">Past quotes <span>${qs.length}</span></h2>${qs.length?`<div class="pcd lst">${qs.map(q=>`<article class="prow2"><div class="grow"><b>${esc(q.title||'Quote')}</b><small>${esc(q.id)} · ${fmtD(q.created)}</small></div><span class="chip ${q.status==='declined'?'dn':'up'}">${q.status==='declined'?'Declined':'Approved'} · ${money2(calc(q).total)}</span></article>`).join('')}</div>`:'<p class="empty">No past quotes.</p>'}`}
+function cpMsg(c){c.cseen=Date.now();const l=pmsgs().filter(x=>x.cid===c.id).sort((a,b)=>a.t-b.t),s=S();
+ return `<h2 class="psec">Messages with ${esc(s.shop||'the shop')}</h2><div class="pcd pmsgs">${l.map(x=>`<div class="pm ${x.from==='c'?'me':''}"><p>${esc(x.text)}</p><small>${x.from==='c'?'You':esc(fN(P(x.who).name)+' at '+(s.shop||'the shop'))} · ${ago(x.t)}</small></div>`).join('')||'<p class="empty">No messages yet. Ask us anything.</p>'}</div>
+ <form id="pmsgf" class="pform"><label class="f">Write to us<textarea id="pm-new" rows="3" required placeholder="Questions about a job, a proof or an invoice">${esc(ui.pmtxt||'')}</textarea></label><div class="pacts"><button class="btn">Send</button></div></form>`}
+/* shop side: online orders and messages */
+function woSection(){const l=woNew();if(!l.length||!can('sales'))return '';
+ return `<section class="cardx wos"><div class="ch"><h2 class="sec">Online orders to quote <span>${l.length}</span></h2></div><ul class="list">${l.map(w=>{const e=woEst(w);
+  return `<li class="li wo"><span class="grow"><b>${esc(woWhat(w))}</b><small>${esc(cName(w.cid))} · ${esc(w.id)} · ${ago(w.t)}${w.need?` · needed by ${fmtD(w.need)}`:''}${e?` · estimate ${money(e.total)}`:''}</small>${w.notes?`<small class="won">“${esc(w.notes)}”</small>`:''}${(w.files||[]).length?`<small>Files: ${w.files.map(esc).join(', ')}</small>`:''}</span>
+  <span class="woa"><button class="btn" data-act="wq" data-v="${esc(w.id)}">Make the quote</button><button class="pill" data-cust="${esc(w.cid)}">Customer</button><button class="linkb" data-act="wx" data-v="${esc(w.id)}">Close</button></span></li>`}).join('')}</ul></section>`}
+function woBox(d){const w=worders().find(x=>x.id===d.worder);if(!w)return '';
+ return `<div class="wobox"><b>From online order ${esc(w.id)}</b>${w.need?` · needed by ${fmtD(w.need)}`:''}${w.notes?`<p>“${esc(w.notes)}”</p>`:''}${(w.files||[]).length?`<small>Files: ${w.files.map(esc).join(', ')}</small>`:''}</div>`}
+function custMsgs(c){c.mseen=Date.now();const l=pmsgs().filter(x=>x.cid===c.id).sort((a,b)=>a.t-b.t);
+ return `<h3>Messages <span>on their customer page</span></h3><div class="pmsgs sm">${l.slice(-6).map(x=>`<div class="pm ${x.from==='s'?'me':''}"><p>${esc(x.text)}</p><small>${x.from==='c'?esc(x.who||c.contact||c.name):esc(fN(P(x.who).name))} · ${ago(x.t)}</small></div>`).join('')||'<p class="empty">No messages yet.</p>'}</div>
+ ${can('sales')?`<form id="cmsgf" class="post" data-c="${esc(c.id)}"><textarea id="cm-new" rows="2" placeholder="Reply to ${esc(fN(c.contact||c.name))}. They see it on their customer page.">${esc(ui.cmtxt||'')}</textarea><button class="btn">Send</button></form>`:''}`}
+function portalAlerts(a){if(!can('sales'))return;const n=woNew();
+ if(n.length)a.push(['#quotes','o',`${n.length} online order${n.length>1?'s':''} to quote`,n.slice(0,2).map(w=>cName(w.cid)).join(', '),ICON.box]);
+ const um=state.customers.filter(c=>msgUnread(c));if(um.length)a.push(['#customers','n',`${um.length} customer message${um.length>1?'s':''}`,um.slice(0,2).map(c=>c.name).join(', '),ICON.eye])}
+function portalUpdates(u){if(!can('sales'))return;
+ worders().forEach(w=>{if(w.st==='new')u.push({t:w.t,cust:cName(w.cid),txt:`placed an online order: ${woWhat(w)}`,go:'r:quotes'})});
+ pmsgs().forEach(x=>{if(x.from==='c')u.push({t:x.t,cust:cName(x.cid),txt:`sent a message: “${x.text}”`,go:'r:customers'})})}
+const cpAct=(a,v)=>{
+ const c=ui.portal&&state.customers.find(x=>x.tok===ui.portal);
+ if(a==='cptab'){ui.ptab=v;ui.pmode=null;if(v!=='order'){ui.wodone=null}return true}
+ if(a==='cpord'){ui.pot=v;ui.wore=null;ui.woerr=null;return true}
+ if(a==='cpre'){ui.ptab='order';ui.wore=v;ui.pot=null;ui.wo={};ui.wodone=null;ui.woerr=null;return true}
+ if(a==='cpclr'){ui.pot=null;ui.wore=null;ui.wo={};ui.woerr=null;return true}
+ if(a==='cpnew'){ui.wodone=null;ui.pot=null;ui.wore=null;ui.wo={};return true}
+ if(a==='wq'){if(!can('sales'))return false;const w=worders().find(x=>x.id===v);if(!w)return false;const id='Q-'+state.seq.q++,t=w.tid&&PT(w.tid),j=w.kind==='re'&&job(w.job);
+  state.quotes.unshift({id,cid:w.cid,title:w.kind==='re'?w.title.replace(/^Reorder: /,'').replace(/\s*×\s*\d+$/,'')+`, reorder of ${nF(w.qty)}`:w.title,type:t&&typeN[t.ty]?t.ty:j?j.type:'sign',status:'draft',created:iso(today()),expires:off(30),items:woLines(w).map(l=>L(l.d,l.qty,l.price,l.u)),disc:0,tax:S().tax,notes:S().qterms,jobId:null,worder:w.id});
+  w.st='quoted';w.qid=id;ui.doc=['q',id];ui.cust=null;ui.open=null;ui.prev=false;return true}
+ if(a==='wx'){if(!can('sales'))return false;const w=worders().find(x=>x.id===v);if(w)w.st='closed';return true}
+ return undefined};
+const cpSubmit=f=>{
+ if(f.id==='woform'&&ui.portal){const c=state.customers.find(x=>x.tok===ui.portal);if(!c)return true;const d=ui.wo||{},sig=(d.sig??c.contact??'').trim();
+  if(!sig){ui.woerr='Please type your name.';return true}
+  const re=ui.wore&&job(+ui.wore),t=!re&&ui.pot&&ui.pot!=='other'?PT(ui.pot):null;
+  if(!re&&!t&&!(d.title||'').trim()){ui.woerr='Tell us what you need.';return true}
+  const id='W-'+(301+worders().length),base={id,cid:c.id,t:Date.now(),need:d.need||'',notes:(d.notes||'').trim(),files:d.files||[],st:'new',by:sig};
+  let w;if(re)w={...base,kind:'re',job:re.id,title:'Reorder: '+re.title,qty:Math.max(1,Math.round(+d.qty||1))};
+  else if(t){const i=ptIn(t,'poi'),x=ptCalc(t,i);w={...base,kind:'new',tid:t.id,inp:JSON.parse(JSON.stringify(i)),title:t.n,qty:x.q}}
+  else w={...base,kind:'new',title:d.title.trim(),desc:(d.desc||'').trim(),qty:Math.max(1,Math.round(+d.qty||1))};
+  worders().unshift(w);cAct(c.id,`Placed an online order: ${woWhat(w)}`,'ord','w:'+id);
+  ui.wodone=id;ui.wo={};ui.pot=null;ui.wore=null;ui.woerr=null;window.scrollTo(0,0);return true}
+ if(f.id==='pmsgf'&&ui.portal){const c=state.customers.find(x=>x.tok===ui.portal),v=(ui.pmtxt||'').trim();if(!c||!v)return true;pmsgs().push({cid:c.id,from:'c',who:c.contact||c.name,text:v,t:Date.now()});ui.pmtxt='';c.cseen=Date.now();return true}
+ if(f.id==='cmsgf'){const c=C(f.dataset.c),v=(ui.cmtxt||'').trim();if(!c||!v||!can('sales'))return true;pmsgs().push({cid:c.id,from:'s',who:state.me,text:v,t:Date.now()});ui.cmtxt='';c.mseen=Date.now();return true}
+ return false};
+const cpInput=t=>{const id=t.id||'';
+ if(id.startsWith('wo-')){const d=ui.wo||(ui.wo={}),k=id.slice(3);if(k==='files'){d.files=[...t.files].map(f=>f.name);render();return true}d[k]=t.value;return true}
+ if(id==='pm-new'){ui.pmtxt=t.value;return true}
+ if(id==='cm-new'){ui.cmtxt=t.value;return true}
+ return false};
+
 /* ---------- price templates: how each product is priced, used on the Price templates page and in quotes ---------- */
 const PTK={area:['By size (sq ft)','sq ft','per sq ft','sq ft','hours per sq ft'],unit:['Each piece','pieces','each','pieces','hours per piece'],length:['By length (ft)','ft','per ft','ft','hours per ft'],letter:['Letters, by height','letter inches','per inch of letter height','inches of letters','hours per letter']};
 const POK={each:'Per piece',area:'Per sq ft',pct:'% of the price',flat:'Once per order'};
@@ -1449,7 +1569,7 @@ const ptSeed=()=>[
  {id:'t5',n:'Cut vinyl lettering',g:'Decals and lettering',ty:'graphics',k:'area',p:9,c:1.2,min:35,setup:0,hr:0.08,shr:0.25,w:48,h:12,tiers:[{min:25,p:8}],opts:[{n:'Small or detailed letters (extra weeding)',k:'pct',p:25,c:0},{n:'Install',k:'area',p:4,c:0}]},
  {id:'t6',n:'Window perf, 50/50',g:'Decals and lettering',ty:'graphics',k:'area',p:11,c:2.8,min:50,setup:0,hr:0.03,shr:0.25,w:60,h:40,tiers:[{min:50,p:10}],opts:[{n:'Optically clear laminate',k:'area',p:2,c:0.7,on:1},{n:'Install',k:'area',p:4,c:0}]},
  {id:'t7',n:'Wall mural',g:'Wall graphics',ty:'graphics',k:'area',p:14,c:3.2,min:150,setup:0,hr:0.04,shr:0.5,w:144,h:96,tiers:[{min:100,p:12.5}],opts:[{n:'Matte laminate',k:'area',p:2,c:0.6,on:1},{n:'Install',k:'area',p:3,c:0,on:1},{n:'Wall prep and patching',k:'flat',p:150,c:0}]},
- {id:'t8',n:'Channel letters, front lit',g:'Channel letters',ty:'sign',k:'letter',p:14,c:5.5,min:1500,setup:0,hr:1.5,shr:2,lh:18,ln:10,tiers:[{min:200,p:12.5}],opts:[{n:'Raceway mount',k:'flat',p:450,c:180,on:1},{n:'Permit and drawings',k:'flat',p:250,c:75,on:1},{n:'Install',k:'each',p:35,c:0,on:1}]},
+ {id:'t8',web:0,n:'Channel letters, front lit',g:'Channel letters',ty:'sign',k:'letter',p:14,c:5.5,min:1500,setup:0,hr:1.5,shr:2,lh:18,ln:10,tiers:[{min:200,p:12.5}],opts:[{n:'Raceway mount',k:'flat',p:450,c:180,on:1},{n:'Permit and drawings',k:'flat',p:250,c:75,on:1},{n:'Install',k:'each',p:35,c:0,on:1}]},
  {id:'t9',n:'Magnetic sign, 30 mil',g:'Vehicle',ty:'graphics',k:'unit',p:55,c:11,min:0,setup:0,hr:0.15,shr:0.25,w:24,h:12,tiers:[{min:2,p:45},{min:10,p:38}],opts:[{n:'Rounded corners',k:'each',p:0,c:0,on:1}]}];
 const ptpls=()=>{const s=state.settings;if(!Array.isArray(s.ptpl))s.ptpl=ptSeed();return s.ptpl};
 const PT=id=>ptpls().find(t=>t.id===id);
@@ -1458,7 +1578,7 @@ const r2=n=>Math.round(n*100)/100;
 const nF=n=>(+n||0).toLocaleString(undefined,{maximumFractionDigits:2});
 const ptLow=t=>Math.min(+t.p||0,...(t.tiers||[]).map(x=>+x.p||0));
 const ptFrom=t=>`${(t.tiers||[]).length?'from ':''}${money2(ptLow(t))} ${PTK[t.k][2]}`;
-function ptIn(t){const all=ui.pti||(ui.pti={});
+function ptIn(t,b='pti'){const all=ui[b]||(ui[b]={});
  return all[t.id]||(all[t.id]={w:t.w||24,h:t.h||18,len:t.len||10,lh:t.lh||12,qty:t.k==='letter'?(t.ln||8):1,opt:Object.fromEntries((t.opts||[]).map((o,j)=>[j,o.on?1:0]))})}
 function ptCalc(t,i){
  const q=Math.max(1,Math.min(100000,Math.round(+i.qty||1))),W=Math.max(0,+i.w||0),H=Math.max(0,+i.h||0);
@@ -1501,6 +1621,7 @@ function ptEditor(t){const u=PTK[t.k],groups=[...new Set(ptpls().map(x=>x.g).fil
  <div class="three"><label class="f">Name<input id="pte-n" value="${esc(t.n)}"></label><label class="f">Group<input id="pte-g" list="ptgl" value="${esc(t.g||'')}"><datalist id="ptgl">${groups.map(g=>`<option value="${esc(g)}">`).join('')}</datalist></label>
  <label class="f">Priced<select id="pte-k">${Object.entries(PTK).map(([k,v])=>`<option value="${k}"${t.k===k?' selected':''}>${v[0]}</option>`).join('')}</select></label></div>
  <div class="three">${num('p',`Price ${u[2]} ($)`)}${num('c',`Your material cost ${u[2]} ($)`)}${num('min','Minimum order ($)')}${num('setup','Setup fee ($)')}${num('hr',`Shop time, ${u[4]}`)}${num('shr','Setup time per order (hours)')}</div>
+ <label class="plck"><input type="checkbox" id="pte-web"${t.web!==0?' checked':''}><span>Customers can order this on their customer page <small class="mute">they see an estimated price</small></span></label>
  <h4 class="pth">Quantity breaks <small>a lower price once the order reaches a size</small></h4>
  ${(t.tiers||[]).map((x,j)=>`<div class="ptrow"><span>From</span><input type="text" inputmode="decimal" id="ptt-${j}-min" data-ptt="${j}|min" value="${esc(x.min)}" aria-label="From how many ${u[1]}"><span>${u[1]}</span><span>$</span><input type="text" inputmode="decimal" id="ptt-${j}-p" data-ptt="${j}|p" value="${esc(x.p)}" aria-label="Price ${u[2]}"><span>${u[2]}</span><button class="x sm" data-act="pttdel" data-v="${j}" aria-label="Remove this break">×</button></div>`).join('')||'<p class="note-s" style="margin:0">No breaks. Every order uses the price above.</p>'}
  <button class="pill sm" data-act="pttadd">+ Add a break</button>
@@ -1549,11 +1670,11 @@ const ptAct=(a,v)=>{
  return undefined};
 const ptInput=t=>{const id=t.id||'';
  if(id==='pt-q'){ui.ptq=t.value;return true}
- const m=id.match(/^(pt|tq)-(.+)$/);
- if(m){const tp=PT(m[1]==='pt'?ui.ptsel:ui.tqt);if(!tp)return true;const i=ptIn(tp),k=m[2];if(/^o\d+$/.test(k))i.opt[+k.slice(1)]=t.checked?1:0;else i[k]=t.value;keepFocus(t,render);return true}
+ const m=id.match(/^(pt|tq|po)-(.+)$/);
+ if(m){const tp=PT(m[1]==='pt'?ui.ptsel:m[1]==='tq'?ui.tqt:ui.pot);if(!tp)return true;const i=ptIn(tp,m[1]==='po'?'poi':'pti'),k=m[2];if(/^o\d+$/.test(k))i.opt[+k.slice(1)]=t.checked?1:0;else i[k]=t.value;keepFocus(t,render);return true}
  if(!/^pt[eto]-/.test(id))return false;
  const tp=PT(ui.ptsel);if(!tp||!ptEdit())return true;
- if(id.startsWith('pte-')){const k=id.slice(4);tp[k]=t.value;if(k==='k'){delete (ui.pti||{})[tp.id]}save();keepFocus(t,render);return true}
+ if(id.startsWith('pte-')){const k=id.slice(4);tp[k]=k==='web'?(t.checked?1:0):t.value;if(k==='k'){delete (ui.pti||{})[tp.id]}save();keepFocus(t,render);return true}
  if(t.dataset.ptt){const [j,k]=t.dataset.ptt.split('|'),x=tp.tiers[+j];if(x)x[k]=t.value;save();keepFocus(t,render);return true}
  if(t.dataset.pto){const [j,k]=t.dataset.pto.split('|'),o=tp.opts[+j];if(o)o[k]=k==='on'?(t.checked?1:0):t.value;save();keepFocus(t,render);return true}
  return true};
@@ -1606,6 +1727,7 @@ function alertList(){
  const ca=can('sales')?state.cact.filter(x=>Date.now()-x.t<864e5):[];
  if(ca.length)a.push([ca[0].ref&&ca[0].ref[0]==='q'?'#quotes':'#proofs','up',`${ca.length} customer answer${ca.length>1?'s':''} today`,cName(ca[0].cid)+': '+ca[0].text,ICON.eye]);
  featAlerts(a);
+ portalAlerts(a);
  const on=state.time.filter(t=>!t.e);
  if(on.length)a.push(['#time','up',`${on.length} on the clock now`,on.map(t=>P(t.who).name.split(' ')[0]).join(', '),ICON.clock]);
  return a;
@@ -1689,7 +1811,7 @@ function initPortal(st){st.customers.forEach(c=>{if(!c.tok)c.tok=newTok()});if(s
 const linkBox=c=>`<div class="plink"><input readonly value="${esc((tokOf(c),portalUrl(c)))}" aria-label="Customer page link"><button class="pill" data-act="plcopy" data-v="${esc(c.id)}">Copy link</button><a class="btn" href="#portal/${esc(c.tok)}" data-pfrom="1">Open customer page</a></div>`;
 
 function vPortal(){
- const c=state.customers.find(x=>x.tok===ui.portal),s=S();
+ const c=state.customers.find(x=>x.tok===ui.portal),s=S(),tab=ui.ptab||'home';
  const back=`<div class="pbar"><span><b>Customer page preview.</b> ${c?`<span class="pbx">This is what ${esc(c.name)} sees. They only see their own jobs, proofs, quotes and invoices.</span>`:''}</span><a class="pill" href="#${esc(ui.pfrom||'customers')}">← Back to Shop Command</a></div>`;
  if(!c)return back+`<div class="portal"><section class="phero"><h1>This link no longer works</h1><p>Ask the shop to send you a new one.</p></section></div>`;
  const first=(c.contact||c.name).replace(/^Dr\.\s*/,'').split(' ')[0];
@@ -1736,13 +1858,15 @@ function vPortal(){
   <ol class="ptrack">${steps.map((x,n)=>`<li class="${n<i?'past':n===i?'now':''}"><i></i><span>${x}</span></li>`).join('')}</ol></article>`};
  return back+`<div class="portal">
  <header class="phd"><span class="logo"><i></i><i></i><i></i><i></i></span><div><b>${esc(s.shop||'Your shop name')}</b><small>${esc(line||'Phone and email from Settings show here')}</small></div></header>
- <section class="phero"><h1>Hi ${esc(first)}</h1><p>${todo?`${todo} ${todo===1?'thing needs':'things need'} your OK. Answer right here and we see it right away.`:'You are all caught up. Here is where your jobs stand.'}</p></section>
+ ${cpTabs(c)}
+ ${tab==='home'?` <section class="phero"><h1>Hi ${esc(first)}</h1><p>${todo?`${todo} ${todo===1?'thing needs':'things need'} your OK. Answer right here and we see it right away.`:'You are all caught up. Here is where your jobs stand.'}</p></section>
  ${proofs.length?`<h2 class="psec">Proofs to review <span>${proofs.length}</span></h2>${proofs.map(proofCard).join('')}`:''}
  ${quotes.length?`<h2 class="psec">Quotes to approve <span>${quotes.length}</span></h2>${quotes.map(quoteCard).join('')}`:''}
  ${old.length?`<p class="ptip">${old.length===1?'A quote':'Some quotes'} from us expired. Call us and we will update the price.</p>`:''}
  ${invs.length?`<h2 class="psec">Invoices <span>${money2(invs.reduce((a,v)=>a+balOf(v),0))} due</span></h2><div class="pcd lst">${invs.map(invCard).join('')}</div>`:''}
+${cpOrders(c)}
  <h2 class="psec">Your jobs <span>${act.length}</span></h2>${act.map(jobCard).join('')||'<p class="empty">No open jobs right now.</p>'}
- ${hist.length?`<h2 class="psec">Your recent answers</h2><ul class="phist">${hist.map(x=>`<li><span class="chip ${x.kind==='ok'?'up':x.kind==='chg'?'o':'dn'}">${x.kind==='ok'?'Approved':x.kind==='chg'?'Changes':'Declined'}</span><span>${esc(x.text)}<small>${ago(x.t)}</small></span></li>`).join('')}</ul>`:''}
+ ${hist.length?`<h2 class="psec">Your recent answers</h2><ul class="phist">${hist.map(x=>`<li><span class="chip ${x.kind==='ok'?'up':x.kind==='chg'?'o':'dn'}">${x.kind==='ok'?'Approved':x.kind==='chg'?'Changes':'Declined'}</span><span>${esc(x.text)}<small>${ago(x.t)}</small></span></li>`).join('')}</ul>`:''}`:tab==='order'?cpOrder(c):tab==='hist'?cpHist(c):cpMsg(c)}
  <footer class="pft">Questions? ${s.phone?`Call us at ${esc(s.phone)}`:'Call us'}${s.email?` or email ${esc(s.email)}`:''}. This page is private to ${esc(c.name)}.</footer></div>`;
 }
 function portalSubmit(f){
@@ -2381,6 +2505,7 @@ function featAct(a,v,el){
  {const r=czAct(a,v,el);if(r!==undefined)return r}
  {const r=teamAct(a,v,el);if(r!==undefined)return r}
  {const r=ptAct(a,v);if(r!==undefined)return r}
+ {const r=cpAct(a,v);if(r!==undefined)return r}
  const j=ui.open&&job(ui.open);
  switch(a){
  case 'platt':{const s=job(+plOf().job);if(s)planSave(s);return true}
@@ -2430,7 +2555,7 @@ function featAct(a,v,el){
  }
 }
 const featChange=t=>{
- if(t.id&&/^(pt|tq|pte|ptt|pto)-/.test(t.id))return true;
+ if(t.id&&/^(pt|tq|po|pte|ptt|pto|wo|pm|cm)-/.test(t.id)&&t.id!=='wo-files')return true;
  if(czChange(t))return true;
  if(grantChange(t))return true;
  if(t.id&&(t.id.startsWith('pl-')||t.id.startsWith('wp-')))return true;
@@ -2448,6 +2573,7 @@ const featChange=t=>{
  return false};
 const featInput=t=>{
  if(ptInput(t))return true;
+ if(cpInput(t))return true;
  if(t.id&&t.id.startsWith('pl-')){plOf()[t.id.slice(3)]=t.type==='checkbox'?(t.checked?1:0):t.value;if(t.id==='pl-job'){const s=job(+t.value);if(s&&s.plan)ui.pl={...plDef(),...s.plan,job:t.value}}keepFocus(t,render);return true}
  if(t.id&&t.id.startsWith('wp-')&&can('price')){wpR()[t.id.slice(3)]=Math.max(0,+t.value||0);save();keepFocus(t,render);return true}
  if(czInput(t))return true;
@@ -2462,6 +2588,7 @@ const featInput=t=>{
  if(t.classList&&t.classList.contains('fum'))return true;
  return false};
 const featSubmit=t=>{
+ if(cpSubmit(t))return true;
  if(teSubmit(t))return true;
  if(czSubmit(t))return true;
  if(teamSubmit(t))return true;
@@ -2716,6 +2843,7 @@ function updatesFor(me){
  state.time.forEach(t=>{if(t.who===me&&t.ed&&t.ed.by!==me)u.push({t:t.ed.t,who:t.ed.by,txt:`changed your time for ${fmtD(iso(new Date(t.s)))}: ${tmS(t.s)} to ${t.e?tmS(t.e):'now'}${t.ed.r?` (${t.ed.r})`:''}`,go:'r:time'})});
  Object.entries(P(me).extra||{}).forEach(([k,x])=>{if(x.by!==me)u.push({t:x.t,who:x.by,txt:`gave you access: ${(PERML.find(y=>y[0]===k)||[k,k])[1].toLowerCase()}`,go:'r:home'})});
  if(can('sales'))state.leads.forEach(l=>{if(l.st==='new')u.push({t:l.t,cust:l.company||l.name,txt:`sent a quote request: ${l.kind}`,go:'r:leads'})});
+ portalUpdates(u);
  return u.filter(x=>x.t>cut&&x.t<=Date.now()+6e4).sort((a,b)=>b.t-a.t).slice(0,40)}
 const unseen=()=>{const s=(state.seen||{})[state.me]||0;return updatesFor(state.me).filter(x=>x.t>s).length};
 function updSheet(){const u=updatesFor(state.me),s=ui.useen||0;
@@ -3197,7 +3325,7 @@ document.addEventListener('submit',e=>{
  else if(t.id==='addchk'&&j){const v=$('#chk-new').value.trim();if(!v)return;j.check.push({t:v,d:false});log(j,`Added step “${v}”`)}
  else if(t.id==='annform'&&ui.ann.trim()){state.ann.unshift({who:state.me,text:ui.ann.trim(),t:Date.now()});ui.ann=''}
  else if(t.id==='payform'&&ui.doc&&can('sales')){const d0=doc(),a=+$('#pay-amt').value;if(!(a>0))return;d0.pay.push({amt:a,method:$('#pay-method').value,date:$('#pay-date').value||iso(today())});const jj=d0.jobId&&job(d0.jobId);if(jj)log(jj,`Payment of ${money(a)} recorded on ${d0.id}`,1)}
- else if(t.classList.contains('pform')&&ui.portal){portalSubmit(t)}
+ else if(t.classList.contains('pform')&&ui.portal&&t.dataset.k){portalSubmit(t)}
  else if(featSubmit(t)){}
  else if(t.id==='clockform'){const jv=$('#ck-job').value;clockIn(jv?+jv:null,$('#ck-task').value)}
  else if(t.id==='proofform'&&j){proofSend(j,$('#pf-file').value.trim())}
@@ -3225,7 +3353,7 @@ document.addEventListener('drop',e=>{const col=e.target.closest?.('.col');if(!co
 addEventListener('claude:export',e=>e.detail.setRows('#view',vis().map(j=>({Job:'#'+j.id,Title:j.title,Customer:j.cust,Type:typeN[j.type],Stage:sN(j.stage),Due:j.due,Install:j.install||'',Crew:j.who.map(w=>P(w).name).join(', '),Rush:j.rush?'Yes':'',...(can('price')?{Price:money(j.price||0)}:{})}))));
 
 setInterval(()=>document.querySelectorAll('[data-since]').forEach(e=>{e.textContent=hm(Date.now()-+e.dataset.since)}),20000);
-const route=()=>{const r=location.hash.slice(1);ui.req=r==='request';if(ui.req){ui.portal=null;render();window.scrollTo(0,0);return}if(r.startsWith('portal/')){ui.portal=decodeURIComponent(r.slice(7));ui.pmode=null;render();window.scrollTo(0,0);return}ui.portal=null;if(!views[r]||!allowed(r)){location.replace('#'+home());return}if(r!==ui.route&&!ui.keep){ui.open=null;ui.doc=null;ui.cust=null;ui.ticket=null;ui.prev=false;ui.sheet=null;ui.istop=null;if(r!=='checkin')ui.ci=null}ui.keep=0;ui.route=r;render();window.scrollTo(0,0)};
+const route=()=>{const r=location.hash.slice(1);ui.req=r==='request';if(ui.req){ui.portal=null;render();window.scrollTo(0,0);return}if(r.startsWith('portal/')){ui.portal=decodeURIComponent(r.slice(7));ui.pmode=null;if(!ui.keepTab){ui.ptab='home';ui.wodone=null}ui.keepTab=false;render();window.scrollTo(0,0);return}ui.portal=null;if(!views[r]||!allowed(r)){location.replace('#'+home());return}if(r!==ui.route&&!ui.keep){ui.open=null;ui.doc=null;ui.cust=null;ui.ticket=null;ui.prev=false;ui.sheet=null;ui.istop=null;if(r!=='checkin')ui.ci=null}ui.keep=0;ui.route=r;render();window.scrollTo(0,0)};
 addEventListener('hashchange',route);
 
 const start=d=>{
@@ -3237,7 +3365,7 @@ const start=d=>{
  initFeat(state);
  if(!state.people)state.people=seedPeople.map(p=>({...p}));
  seedCelina(state);
- initTeam(state);initReq(state);initGrant(state);applyCust();
+ initTeam(state);initReq(state);initGrant(state);initPortal2(state);applyCust();
  state.jobs.forEach(j=>{if(j.price==null){const x=prices[j.id]||[0,0];j.price=x[0];j.dep=x[1]}});
  people=state.people;
  if(!people.some(p=>p.id===state.me&&p.active))state.me=(people.find(p=>p.acct==='owner')||people[0]).id;
