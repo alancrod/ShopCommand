@@ -591,6 +591,20 @@ a.pill{text-decoration:none;display:inline-flex;align-items:center}
 .wos{margin-bottom:20px;border-left:5px solid var(--org)}.li.wo{align-items:flex-start;cursor:default}.li.wo .grow{display:grid;gap:3px}.won{font-style:italic}
 .woa{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.wobox{background:#fff3de;color:#5c3a00;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14.5px}.wobox p{margin:6px 0 0}.wobox small{display:block;margin-top:4px}
 @media(max-width:600px){.ptabb{padding:10px 12px;font-size:14px}.pm{max-width:92%}}
+/* accounting */
+.bkbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:18px 0 12px}
+.bktabs{margin:16px 0 12px}.bkn{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ffa61a;color:#2b1a00;font-size:12.5px;font-weight:700;margin-left:4px}
+.bkl2{list-style:none;padding:0;margin:8px 0 0;display:grid}.bkr{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}.bkr:last-child{border-bottom:0}
+.bkr input{width:22px;height:22px;flex:none;accent-color:#0749a6}.bkr .grow{display:grid;gap:2px;min-width:0}.bkr small{color:var(--mute)}.bkr .amt{font-weight:700;min-width:96px;text-align:right}.bkr.dn{opacity:.75}
+.bkok{width:22px;text-align:center;color:#1f9d55;font-weight:800;flex:none}.bkp{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.bkgo{border-top:1px solid var(--line);margin-top:8px;padding-top:12px}.bkgo .acts{margin-top:10px}.bkgo .btn[disabled],.bkgo .pill[disabled]{opacity:.45;cursor:not-allowed}
+.bkpv{margin-top:14px}.bkpv table{font-size:13px;white-space:nowrap}.bkpv th,.bkpv td{text-align:left!important}
+.bkdone{margin-top:14px}.bkdone summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:40px;display:flex;align-items:center;gap:8px}.bkdone summary span{color:var(--mute);font-weight:600}
+.bkok2{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;background:#e9f7ef;border:1px solid #bfe5cd;border-radius:16px;padding:12px 16px;margin:0 0 12px}.bkok2 .x{margin-left:auto}
+.bks{margin-bottom:12px}.bkm{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:10px 0}
+.bkerr{background:#fff4e5;border:1px solid #ffd59e;color:#7a4300;border-radius:12px;padding:10px 14px;margin:12px 0 0}
+.bkl{color:#1f7a45}.bkl.chg{color:#b35c00}
+@media(max-width:600px){.bkr{flex-wrap:wrap}.bkr .amt{min-width:0;margin-left:34px}}
 /* email templates */
 #mail[hidden]{display:none}#mail .scrim{z-index:30}#mail .box{z-index:31;width:min(640px,calc(100% - 24px))}
 .mbox .p-h{align-items:flex-start}.mbox h2{margin:0}.mbox textarea{font:inherit;line-height:1.5}.mlw{margin:-6px 0 0;color:#b35c00}
@@ -819,6 +833,7 @@ select{color-scheme:only light}select option,select optgroup{background:#fff;col
  <nav>
   <a href="#reports"><svg viewBox="0 0 24 24"><path d="M3.5 20.5h17M6.5 17v-6M11.5 17V6.5M16.5 17v-9"/></svg><span>Reports</span></a>
   <a href="#commission"><svg viewBox="0 0 24 24"><path d="M18.5 5.5l-13 13"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg><span>Commissions</span></a>
+  <a href="#books"><svg viewBox="0 0 24 24"><path d="M5 4.5h11.5a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2z"/><path d="M5 17.5a2 2 0 0 1 2-2h11.5M9 8.5h6M9 11.5h4"/></svg><span>Accounting</span></a>
   <a href="#team"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.2 6.5-6.2s6.5 2.6 6.5 6.2M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2c1.8.7 3 2.9 3 5.8"/></svg><span>Team</span></a>
   <a href="#access"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Employee access</span></a>
   <a href="#settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Settings</span></a>
@@ -879,7 +894,7 @@ const bays=['Bay 1','Bay 2','Bay 3'];
 const P=id=>people.find(p=>p.id===id)||people[0];
 const can=k=>{const p=P(state.me);if(k==='grant')return p.acct!=='employee';return perms[p.acct].includes(k)||(p.acct==='employee'&&!!(p.extra&&p.extra[k])&&!['team','settings'].includes(k))};
 const vis=()=>can('viewAll')?state.jobs:state.jobs.filter(j=>j.who.includes(state.me));
-const routes={pricing:'price',access:'grant',custom:'settings',follow:'sales',leads:'sales',commission:'money',command:'viewAll',team:'team',quotes:'sales',invoices:'sales',customers:'sales',reports:'reports',settings:'settings'};
+const routes={books:'money',pricing:'price',access:'grant',custom:'settings',follow:'sales',leads:'sales',commission:'money',command:'viewAll',team:'team',quotes:'sales',invoices:'sales',customers:'sales',reports:'reports',settings:'settings'};
 const allowed=r=>!routes[r]||can(routes[r]);
 const home=()=>'home';
 const money=n=>'$'+Math.round(n).toLocaleString();
@@ -955,7 +970,7 @@ function seed(){
  const st={v:2,me:'mike',people:seedPeople.map(p=>({...p})),jobs,...sales,ann:[
   {who:'mike',text:'Shop meeting Friday at 7:30 AM. Walkthrough of the new laminator, coffee is on me.',t:m(200)},
   {who:'luis',text:'We are down to one roll of 8518 gloss laminate. Two more are ordered and arrive Thursday.',t:m(1300)}]};
- Object.assign(st,seedMore(st));initPortal(st);initFeat(st);seedCelina(st);initTeam(st);initReq(st);initGrant(st);initPortal2(st);return st;
+ Object.assign(st,seedMore(st));initPortal(st);initFeat(st);seedCelina(st);initTeam(st);initReq(st);initGrant(st);initPortal2(st);initBooks(st);return st;
 }
 
 let state;
@@ -1232,7 +1247,7 @@ function docPanel(){
  return `<div class="p-h"><div class="dhead"><span class="num">${isQ?'Quote':'Invoice'} ${esc(d.id)}</span>${stChip(st)}</div>${close}</div>
  <h2>${esc(d.title||(isQ?'New quote':'New invoice'))}</h2><p class="cust" style="font-size:16px;margin-top:4px">${c?`<button class="linkb" data-cust="${esc(c.id)}">${esc(c.name)} →</button>`:'Choose a customer below'}</p>
  ${isQ&&d.worder?woBox(d):''}${isQ&&d.sig?`<p class="sigl${d.status==='declined'?' no':''}">${d.status==='declined'?'Declined':'Approved'} by ${esc(d.sig.name)} on the customer page, ${ago(d.sig.t)}${d.sig.fb?`: “${esc(d.sig.fb)}”`:''}</p>`:''}<div class="acts">${acts.map(([a,n,cl])=>`<button class="${cl}" data-act="${a}">${n}</button>`).join('')}${c?`<button class="pill" data-act="mopen" data-v="${isQ?'q':'i'}|${esc(d.id)}">Email it</button>`:''}${d.jobId&&job(d.jobId)?`<button class="pill" data-job="${d.jobId}">Open job #${d.jobId}</button>`:''}${c&&(isQ?['sent','expired'].includes(st):d.sent)?`<a class="pill" href="#portal/${esc(tokOf(c))}" data-pfrom="1">Customer page</a>`:''}<button class="pill" data-act="prev">Preview</button><button class="pill" data-act="copy">Copy as text</button>${can('delete')?'<button class="pill danger" data-act="deldoc">Delete</button>':''}</div>
- ${mailedLine(isQ?'q':'i',d.id)}
+ ${mailedLine(isQ?'q':'i',d.id)}${isQ?'':bkLine(d)}
  <div class="meta" style="margin-top:16px">
   <label class="f">Customer<select id="d-cust"><option value="">Choose a customer</option>${state.customers.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<option value="${esc(x.id)}"${x.id===d.cid?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
   <label class="f">Title<input id="d-title" value="${esc(d.title)}" placeholder="${isQ?'Full wrap, 2024 Ford Transit':'What this invoice is for'}"></label>
@@ -1693,6 +1708,136 @@ const ptInput=t=>{const id=t.id||'';
  if(t.dataset.ptt){const [j,k]=t.dataset.ptt.split('|'),x=tp.tiers[+j];if(x)x[k]=t.value;save();keepFocus(t,render);return true}
  if(t.dataset.pto){const [j,k]=t.dataset.pto.split('|'),o=tp.opts[+j];if(o)o[k]=k==='on'?(t.checked?1:0):t.value;save();keepFocus(t,render);return true}
  return true};
+
+/* ---------- accounting: send invoices, customers and payments to QuickBooks Online or Xero ---------- */
+const BKA={qbo:'QuickBooks Online',xero:'Xero'};
+const BKK={inv:['Invoices','invoice'],cust:['Customers','customer'],pay:['Payments','payment']};
+const bkHash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return (h>>>0).toString(36)};
+const invSig=v=>bkHash(JSON.stringify([v.cid,v.title,v.issued,v.due,+v.disc||0,+v.tax||0,v.items.map(i=>[i.d,+i.qty||0,+i.price||0])]));
+const custSig=c=>bkHash(JSON.stringify([c.name,c.contact,c.email,c.phone,c.addr]));
+const payKey=(v,p,i)=>`p:${v.id}:${p.date}:${+p.amt}:${i}`;
+function initBooks(st){if(st.acct)return;const now=Date.now(),day=864e5;
+ const a=st.acct={app:'qbo',map:{},dep:'Undeposited Funds',xacc:'200',xtax:'Tax on Sales',xnotax:'Tax Exempt',sent:{},batches:[]};
+ const old=st.invoices.filter(v=>v.sent&&v.issued<=iso(new Date(now-14*day)));if(!old.length)return;
+ const t=now-12*day,b='b'+t,keys=[],ck=[],pk=[];
+ old.forEach(v=>{keys.push('i:'+v.id);a.sent['i:'+v.id]={t,sig:invSig(v),b};const c=st.customers.find(x=>x.id===v.cid);if(c&&!a.sent['c:'+c.id]){a.sent['c:'+c.id]={t,sig:custSig(c),b:b+'c'};ck.push('c:'+c.id)}
+  (v.pay||[]).forEach((p,i)=>{if(p.date<=iso(new Date(now-12*day))){const k=payKey(v,p,i);a.sent[k]={t,b:b+'p'};pk.push(k)}})});
+ a.sent[keys[0]].sig='changed';
+ a.batches.push({id:b+'p',t,by:'mike',app:'qbo',kind:'pay',keys:pk,manual:1},{id:b,t,by:'mike',app:'qbo',kind:'inv',keys,manual:1},{id:b+'c',t:t-6e4,by:'mike',app:'qbo',kind:'cust',keys:ck,manual:1})}
+const BK=()=>state.acct||(initBooks(state),state.acct);
+const typeOfInv=v=>{const j=v.jobId&&job(v.jobId);if(j)return j.type;const q=state.quotes.find(x=>x.jobId&&x.jobId===v.jobId||x.id===v.qid);return q?q.type:''};
+const bkItem=t=>{const m=BK().map[t]||{};return m.qbo||(typeN[t]?typeN[t]+' sales':'Sales')};
+const bkAcc=t=>{const m=BK().map[t]||{};return m.xero||BK().xacc||'200'};
+function bkRows(kind){const a=BK(),out=[];
+ const st=(k,sig)=>{const s=a.sent[k];return !s?'new':sig&&s.sig!==sig?'chg':'done'};
+ if(kind==='inv')state.invoices.filter(v=>v.sent).forEach(v=>{const c=C(v.cid),t=calc(v).total,pr=[];if(!c)pr.push(['No customer',1]);if(!v.items.length)pr.push(['No line items',1]);else if(t<=0)pr.push(['Total is $0',1]);
+  if(c&&!a.sent['c:'+c.id])pr.push(['Customer not sent yet',0]);out.push({key:'i:'+v.id,o:v,st:st('i:'+v.id,invSig(v)),pr,amt:t,d:v.issued})});
+ if(kind==='cust'){const has=new Set(state.invoices.filter(v=>v.sent).map(v=>v.cid));state.customers.filter(c=>has.has(c.id)||a.sent['c:'+c.id]).forEach(c=>{const pr=[];if(!c.email)pr.push(['No email',0]);out.push({key:'c:'+c.id,o:c,st:st('c:'+c.id,custSig(c)),pr,amt:custBal(c.id)})})}
+ if(kind==='pay')state.invoices.forEach(v=>(v.pay||[]).forEach((p,i)=>{const k=payKey(v,p,i);out.push({key:k,o:{v,p},st:a.sent[k]?'done':'new',pr:a.sent['i:'+v.id]?[]:[['Invoice not sent yet',0]],amt:+p.amt||0,d:p.date})}));
+ return out.sort((x,y)=>(x.st==='done')-(y.st==='done')||String(y.d||'').localeCompare(String(x.d||'')))}
+const bkTodo=kind=>bkRows(kind).filter(r=>r.st!=='done');
+/* files */
+const csvCell=x=>{if(typeof x==='number')return String(Math.round(x*100)/100);let s=String(x??'');if(/^[=+@\t\r-]/.test(s)&&!/^-?\d/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+const toCSV=rows=>rows.map(r=>r.map(csvCell).join(',')).join('\r\n')+'\r\n';
+const usD=d=>{if(!d)return '';const [y,m,dd]=d.split('-');return `${m}/${dd}/${y}`};
+const nameSplit=n=>{const p=String(n||'').trim().split(/\s+/);return [p[0]||'',p.slice(1).join(' ')]};
+function bkFile(kind,rows,app){const a=BK();
+ if(kind==='inv'){const lines=v=>{const t=typeOfInv(v),ls=v.items.map(i=>({d:i.d||'Item',q:+i.qty||0,p:+i.price||0,t}));if(+v.disc)ls.push({d:'Discount',q:1,p:-(+v.disc),t});return ls};
+  if(app==='xero')return toCSV([['*ContactName','EmailAddress','*InvoiceNumber','Reference','*InvoiceDate','*DueDate','*Description','*Quantity','*UnitAmount','*AccountCode','*TaxType','Currency'],
+   ...rows.flatMap(r=>{const v=r.o,c=C(v.cid)||{};return lines(v).map(l=>[c.name||'',c.email||'',v.id,v.title||'',usD(v.issued),usD(v.due),l.d,l.q,l.p,bkAcc(l.t),+v.tax?a.xtax:a.xnotax,'USD'])})]);
+  return toCSV([['InvoiceNo','Customer','InvoiceDate','DueDate','Terms','Memo','Item(Product/Service)','ItemDescription','ItemQuantity','ItemRate','ItemAmount','Taxable','TaxRate'],
+   ...rows.flatMap(r=>{const v=r.o,c=C(v.cid)||{},terms=diff(v.due)-diff(v.issued);return lines(v).map(l=>[v.id,c.name||'',usD(v.issued),usD(v.due),terms>0?`Net ${terms}`:'Due on receipt',v.title||'',l.d==='Discount'?'Discount':bkItem(l.t),l.d,l.q,l.p,l.q*l.p,+v.tax?'Y':'N',+v.tax?(+v.tax)+'%':''])})])}
+ if(kind==='cust'){if(app==='xero')return toCSV([['*ContactName','EmailAddress','FirstName','LastName','PhoneNumber','POAddressLine1'],...rows.map(r=>{const c=r.o,[f,l]=nameSplit(c.contact);return [c.name,c.email||'',f,l,c.phone||'',c.addr||'']})]);
+  return toCSV([['Name','Company','First Name','Last Name','Email','Phone','Billing Address','Notes'],...rows.map(r=>{const c=r.o,[f,l]=nameSplit(c.contact);return [c.name,c.contact?c.name:'',f,l,c.email||'',c.phone||'',c.addr||'',c.notes||'']})])}
+ return toCSV([['Date','Invoice','Customer','Amount','Method','Deposit to'],...rows.map(r=>{const {v,p}=r.o;return [usD(p.date),v.id,cName(v.cid),+p.amt||0,p.method||'',app==='xero'?'':a.dep]})])}
+const bkName=(kind,app)=>`${app==='xero'?'xero':'quickbooks'}-${{inv:'invoices',cust:'customers',pay:'payments'}[kind]}-${iso(today())}.csv`;
+/* in the claude.ai viewer files go through its downloads feature; in a normal browser, a plain download */
+let bkDLp=null;const bkDLget=()=>bkDLp||(bkDLp=window.claude&&typeof window.claude.use==='function'?Promise.race([window.claude.use('downloads').catch(()=>null),new Promise(r=>setTimeout(()=>r(null),15e3))]):Promise.resolve(undefined));
+setTimeout(bkDLget,0);
+async function bkSave(name,text){const d=await bkDLget();
+ if(d){try{await d.save({filename:name,data:text});return 'saved'}catch(e){return (e&&e.code)||'unavailable'}}
+ if(d===null)return 'unavailable';
+ try{const u=URL.createObjectURL(new Blob([text],{type:'text/csv'})),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4e3);return 'saved'}catch(e){return 'unavailable'}}
+const bkErrT=c=>c==='declined'?'Download cancelled, so nothing was marked as sent.':c==='rate_limited'?'Another download is still waiting for an answer. Try again in a moment.':c==='host_unavailable'?'This app cannot save files. Open Shop Command in a web browser on a computer to download it, or use See the file and copy it.':'Downloads do not work in this view. Use See the file, then Copy the whole file, or mark them by hand after typing them in.';
+const bkPick=kind=>{const x=ui.bkx||{};return bkTodo(kind).filter(r=>!x[r.key]&&!r.pr.some(p=>p[1]))};
+function bkMark(kind,rows,file){const a=BK(),t=Date.now(),id='b'+t;
+ rows.forEach(r=>{a.sent[r.key]={t,b:id,sig:kind==='inv'?invSig(r.o):kind==='cust'?custSig(r.o):undefined}});
+ a.batches.unshift({id,t,by:state.me,app:a.app,kind,keys:rows.map(r=>r.key),file:file||null,name:file?bkName(kind,a.app):null,manual:file?0:1});a.batches=a.batches.slice(0,40);
+ ui.bkdone={id,kind,n:rows.length,manual:!file};ui.bkx={};save()}
+/* invoice drawer line */
+function bkLine(v){if(!can('money')||!state.acct)return '';const s=BK().sent['i:'+v.id];if(!s)return '';const app=BKA[(BK().batches.find(b=>b.id===s.b)||{}).app||BK().app];
+ return s.sig===invSig(v)?`<p class="mld bkl">✓ <span>Sent to ${esc(app)} ${fmtD(iso(new Date(s.t)))}</span></p>`:`<p class="mld bkl chg">! <span>Changed since it went to ${esc(app)} on ${fmtD(iso(new Date(s.t)))}. <a class="linkb" href="#books" data-act="bktab" data-v="inv">Send it again</a></span></p>`}
+function bkAlert(a){if(!can('money')||!state.acct||!BK().batches.length)return;const r=bkTodo('inv');if(r.length){const ch=r.filter(x=>x.st==='chg').length;a.push(['#books','n',`${r.length} invoice${r.length>1?'s':''} to send to ${BKA[BK().app]}`,ch?`${ch} changed since last sent`:'New since last time',ICO.inbox])}}
+/* page */
+function vBooks(){const a=BK(),app=a.app,tab=ui.bktab||'inv',x=ui.bkx||{};
+ const todo={inv:bkTodo('inv'),cust:bkTodo('cust'),pay:bkTodo('pay')},sum=l=>l.reduce((t,r)=>t+r.amt,0),last=a.batches[0];
+ const head=`<div class="vh"><h1>Accounting</h1><p class="mute">Send your invoices, customers and payments to ${esc(BKA[app])} so you never type them twice. Check what is ready, download the file and import it there. If an invoice changes after you send it, it shows up here again.</p></div>
+ <div class="kpis own four">${kpi('Invoices to send',todo.inv.length,todo.inv.length?money(sum(todo.inv)):'All sent',todo.inv.length?'o':'up')}${kpi('Customers to send',todo.cust.length,todo.cust.length?'New or changed':'All sent',todo.cust.length?'o':'up')}${kpi('Payments to record',todo.pay.length,todo.pay.length?money(sum(todo.pay)):'All recorded',todo.pay.length?'o':'up')}${kpi('Last sent',last?fmtD(iso(new Date(last.t))):'Never',last?esc(P(last.by).name):'','')}</div>
+ <div class="bkbar"><div class="filters" style="margin:0" role="group" aria-label="Accounting app">${Object.entries(BKA).map(([k,n])=>`<button class="pill${app===k?' on':''}" data-act="bkapp" data-v="${k}" aria-pressed="${app===k}">${n}</button>`).join('')}</div><button class="pill" data-act="bkset" aria-expanded="${!!ui.bkset}">${ui.bkset?'Close setup':'Setup'}</button></div>
+ ${ui.bkset?bkSetup():''}
+ ${ui.bkdone?bkDone():''}
+ <div class="filters bktabs">${Object.entries(BKK).map(([k,[n]])=>`<button class="pill${tab===k?' on':''}" data-act="bktab" data-v="${k}">${n}${todo[k].length?` <span class="bkn">${todo[k].length}</span>`:''}</button>`).join('')}<button class="pill${tab==='hist'?' on':''}" data-act="bktab" data-v="hist">History</button></div>`;
+ if(tab==='hist')return head+bkHist();
+ const rows=bkRows(tab),open=rows.filter(r=>r.st!=='done'),done=rows.filter(r=>r.st==='done'),pick=bkPick(tab),[N,n]=BKK[tab];
+ const row=r=>{const blk=r.pr.some(p=>p[1]),on=!blk&&!x[r.key]&&r.st!=='done';let t,s;
+  if(tab==='inv'){const v=r.o;t=`${v.id} · ${cName(v.cid)}`;s=`${v.title||''} · ${fmtD(v.issued)}`}
+  else if(tab==='cust'){const c=r.o;t=c.name;s=[c.contact,c.email,c.phone].filter(Boolean).join(' · ')||'No contact details'}
+  else{const {v,p}=r.o;t=`${money2(p.amt)} · ${cName(v.cid)}`;s=`${p.method||'Payment'} on ${fmtD(p.date)} · for ${v.id}`}
+  return `<li class="bkr${r.st==='done'?' dn':''}">${r.st!=='done'?`<input type="checkbox" data-bks="${esc(r.key)}"${on?' checked':''}${blk?' disabled':''} aria-label="Include ${esc(t)}">`:'<span class="bkok" aria-hidden="true">✓</span>'}
+   <span class="grow"><b>${esc(t)}</b><small>${esc(s)}</small>${r.pr.length?`<span class="bkp">${r.pr.map(p=>`<span class="chip ${p[1]?'dn':'o'}">${esc(p[0])}</span>`).join('')}</span>`:''}</span>
+   ${r.st==='chg'?'<span class="chip o">Changed</span>':r.st==='new'?'<span class="chip n">New</span>':`<span class="chip up">Sent ${fmtD(iso(new Date(BK().sent[r.key].t)))}</span>`}${tab!=='cust'?`<span class="amt">${money2(r.amt)}</span>`:''}</li>`};
+ const how=tab==='pay'?`Payments are not part of the import. Record each one in ${esc(BKA[app])} ${app==='xero'?'on its invoice, under <b>Record a payment</b>':'with <b>Receive payment</b>'}, then mark them recorded here. The download is a list to work from.`
+  :app==='xero'?`In Xero, go to <b>${tab==='inv'?'Business, Invoices, Import':'Contacts, All contacts, Import'}</b> and choose the file.${tab==='inv'?' Send new customers first so their email and address come along.':''}`
+  :`In QuickBooks, go to <b>Settings, Import data, ${tab==='inv'?'Invoices':'Customers'}</b> and choose the file.${tab==='inv'?' Send new customers first so their email and address come along.':''}`;
+ return head+`<section class="cardx">
+  ${open.length?`<div class="ch"><h2 class="sec">Ready to send <span>${open.length}</span></h2><button class="pill sm" data-act="bkall">${pick.length===open.filter(r=>!r.pr.some(p=>p[1])).length?'Clear all':'Pick all'}</button></div>
+  <ul class="bkl2">${open.map(row).join('')}</ul>
+  <div class="bkgo"><p class="note-s">${how}</p><div class="acts">${tab==='pay'?`<button class="btn" data-act="bkmark"${pick.length?'':' disabled'}>Mark ${pick.length} as recorded</button><button class="pill" data-act="bkdl"${pick.length?'':' disabled'}>Download the list</button>`
+   :`<button class="btn" data-act="bkdl"${pick.length?'':' disabled'}>Download ${pick.length} ${n}${pick.length===1?'':'s'} for ${esc(BKA[app])}</button><button class="pill" data-act="bkprev" aria-expanded="${!!ui.bkprev}">${ui.bkprev?'Hide the file':'See the file'}</button><button class="pill" data-act="bkmark"${pick.length?'':' disabled'}>I typed these in myself</button>`}</div></div>
+  ${ui.bkerr?`<p class="bkerr" role="alert">${esc(bkErrT(ui.bkerr))}</p>`:''}
+  ${ui.bkprev&&pick.length&&tab!=='pay'?bkPrev(tab,pick,app):''}`:`<div class="nxe" style="box-shadow:none;padding:8px 0"><b>Everything is sent.</b><span>New ${n}s show up here when ${tab==='inv'?'you mark an invoice as sent':tab==='cust'?'a customer gets their first invoice or their details change':'a payment comes in'}.</span></div>`}
+  ${done.length?`<details class="bkdone"><summary>Already ${tab==='pay'?'recorded':'sent'} <span>${done.length}</span></summary><ul class="bkl2">${done.map(row).join('')}</ul></details>`:''}
+ </section>`}
+function bkPrev(kind,rows,app){const lines=bkFile(kind,rows,app).trim().split('\r\n').slice(0,9),cells=l=>{const out=[];let cur='',q=0;for(const ch of l){if(ch==='"'){q=!q;continue}if(ch===','&&!q){out.push(cur);cur='';continue}cur+=ch}out.push(cur);return out};
+ return `<div class="bkpv"><div class="scroll"><table class="ptab"><thead><tr>${cells(lines[0]).map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${lines.slice(1).map(l=>`<tr>${cells(l).map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note-s">${esc(bkName(kind,app))}${lines.length>=9?', first rows only':''}. <button class="linkb" data-act="bkcopy">Copy the whole file</button></p></div>`}
+function bkDone(){const d=ui.bkdone,b=BK().batches.find(x=>x.id===d.id);if(!b){ui.bkdone=null;return ''}const [N,n]=BKK[d.kind];
+ return `<div class="bkok2" role="status"><b>${d.n} ${n}${d.n===1?'':'s'} marked as ${d.kind==='pay'?'recorded':'sent to '+esc(BKA[b.app])}.</b><span>${d.manual?'':'The file is in your downloads. '}Change your mind? <button class="linkb" data-act="bkundo" data-v="${esc(d.id)}">Undo</button></span><button class="x sm" data-act="bkdx" aria-label="Close">×</button></div>`}
+function bkHist(){const bs=BK().batches;
+ return `<section class="cardx">${ui.bkerr?`<p class="bkerr" role="alert">${esc(bkErrT(ui.bkerr))}</p>`:''}${bs.length?`<ul class="list">${bs.map(b=>{const [N,n]=BKK[b.kind];return `<li class="li"><span class="grow"><b>${b.keys.length} ${n}${b.keys.length===1?'':'s'} ${b.kind==='pay'?'recorded':'sent'} to ${esc(BKA[b.app])}</b><small>${fmtD(iso(new Date(b.t)))} · ${esc(P(b.by).name)} · ${b.manual?'marked by hand':'downloaded file'}</small></span>${b.file?`<button class="pill sm" data-act="bkagain" data-v="${esc(b.id)}">Download again</button>`:''}<button class="pill sm" data-act="bkundo" data-v="${esc(b.id)}">${ui.bkun===b.id?'Tap again to undo':'Undo'}</button></li>`}).join('')}</ul>`:'<p class="empty">Nothing sent yet.</p>'}
+ <p class="note-s">Undo puts those items back on the ready list. It does not remove anything from ${esc(BKA[BK().app])}.</p></section>`}
+function bkSetup(){const a=BK(),ty=cz().types;
+ return `<section class="cardx bks"><h2 class="sec">Setup <span>${esc(BKA[a.app])}</span></h2>
+ ${a.app==='qbo'?`<p class="note-s">Each line on an invoice goes to a product or service in QuickBooks. Use the names you already have there, so each sale lands in the right place.</p>
+  <div class="bkm">${ty.map(t=>`<label class="f">${esc(t.n)}<input data-bkm="${esc(t.id)}|qbo" value="${esc((a.map[t.id]||{}).qbo||'')}" placeholder="${esc(bkItem(t.id))}"></label>`).join('')}</div>
+  <label class="f" style="max-width:360px">Payments go to<input id="bk-dep" value="${esc(a.dep)}"></label>`
+ :`<p class="note-s">Each line on an invoice goes to a sales account in Xero. Use the account codes from your chart of accounts.</p>
+  <div class="bkm">${ty.map(t=>`<label class="f">${esc(t.n)}<input data-bkm="${esc(t.id)}|xero" value="${esc((a.map[t.id]||{}).xero||'')}" placeholder="${esc(a.xacc)}"></label>`).join('')}</div>
+  <div class="bkm"><label class="f">Account code for everything else<input id="bk-xacc" value="${esc(a.xacc)}"></label><label class="f">Tax type with sales tax<input id="bk-xtax" value="${esc(a.xtax)}"></label><label class="f">Tax type without sales tax<input id="bk-xnotax" value="${esc(a.xnotax)}"></label></div>`}
+ <p class="note-s">In the full version the portal connects to ${esc(BKA[a.app])} and sends these by itself. The setup here carries over.</p></section>`}
+function bkAct(a,v,el){
+ if(!a.startsWith('bk'))return undefined;if(!can('money'))return false;const A=BK();
+ if(a!=='bkundo')ui.bkun=null;
+ if(a!=='bkdl'&&a!=='bkagain')ui.bkerr=null;
+ if(a==='bkapp'){A.app=v;ui.bkprev=false;save();return true}
+ if(a==='bktab'){ui.bktab=v;ui.bkx={};ui.bkprev=false;ui.doc=null;return true}
+ if(a==='bkset'){ui.bkset=!ui.bkset;return true}
+ if(a==='bkprev'){ui.bkprev=!ui.bkprev;return true}
+ if(a==='bkdx'){ui.bkdone=null;return true}
+ if(a==='bkall'){const t=ui.bktab||'inv',open=bkTodo(t).filter(r=>!r.pr.some(p=>p[1])),all=bkPick(t).length===open.length;ui.bkx={};if(all)open.forEach(r=>ui.bkx[r.key]=1);return true}
+ const t=ui.bktab||'inv';
+ if(a==='bkdl'){const rows=bkPick(t);if(!rows.length||ui.bkbusy)return false;const f=bkFile(t,rows,A.app),app=A.app;ui.bkbusy=1;ui.bkerr=null;el.textContent='Saving the file…';
+  bkSave(bkName(t,app),f).then(r=>{ui.bkbusy=0;if(r==='saved'){if(t!=='pay'){bkMark(t,rows,f);ui.bkprev=false}}else ui.bkerr=r;render()});return false}
+ if(a==='bkmark'){const rows=bkPick(t);if(!rows.length)return false;bkMark(t,rows,null);return true}
+ if(a==='bkcopy'){const rows=bkPick(t);try{navigator.clipboard.writeText(bkFile(t,rows,A.app)).then(()=>{el.textContent='Copied'},()=>{el.textContent='Could not copy'})}catch(e){}return false}
+ if(a==='bkagain'){const b=A.batches.find(x=>x.id===v);if(b&&b.file){ui.bkerr=null;bkSave(b.name||bkName(b.kind,b.app),b.file).then(r=>{ui.bkerr=r==='saved'?null:r;render()})}return false}
+ if(a==='bkundo'){if(ui.bkdone&&ui.bkdone.id===v||ui.bkun===v){const b=A.batches.find(x=>x.id===v);if(b){b.keys.forEach(k=>{if(A.sent[k]&&A.sent[k].b===v)delete A.sent[k]});A.batches=A.batches.filter(x=>x!==b)}ui.bkdone=null;ui.bkun=null;save()}else ui.bkun=v;return true}
+ return false}
+function bkInput(t){
+ if(t.dataset&&t.dataset.bks!=null){const x=ui.bkx=ui.bkx||{};if(t.checked)delete x[t.dataset.bks];else x[t.dataset.bks]=1;render();return true}
+ if(!can('money'))return false;
+ if(t.dataset&&t.dataset.bkm){const [ty,k]=t.dataset.bkm.split('|'),A=BK();(A.map[ty]=A.map[ty]||{})[k]=t.value.trim();save();return true}
+ if(t.id&&/^bk-(dep|xacc|xtax|xnotax)$/.test(t.id)){BK()[t.id.slice(3)]=t.value;save();return true}
+ return false}
 
 /* ---------- email templates ---------- */
 const ETU={q:'Quotes',i:'Invoices',j:'Jobs and proofs',a:'Any customer email'};
@@ -2623,6 +2768,7 @@ function sheetPanel(){const [k,id]=ui.sheet;
  return ''}
 function featAlerts(a){
  teamAlerts(a);
+ bkAlert(a);
  if(can('sales')){const nl=state.leads.filter(l=>l.st==='new');if(nl.length)a.push(['#leads','up',`${nl.length} new lead${nl.length>1?'s':''}`,nl.slice(0,2).map(l=>l.company||l.name).join(', '),ICO.inbox]);
   const fu=fuItems().filter(x=>!(state.fu[x.key]&&Date.now()-state.fu[x.key].t<RULES.snooze*864e5)).length+careDue().length;if(fu)a.push(['#follow','o',`${fu} follow-up${fu>1?'s':''} to send`,'Quotes, proofs, invoices and wrap care',ICO.bell])}
  if(can('edit')){const p=state.off.filter(o=>o.st==='pending');if(p.length){const cl=p.filter(o=>offClash(o).length).length;a.push(['#time','o',`${p.length} time-off request${p.length>1?'s':''}`,cl?`${cl} clash${cl>1?'':'es'} with an install`:p.map(o=>fN(P(o.who).name)).join(', '),ICO.cal])}}
@@ -2634,6 +2780,7 @@ function featMove(j,st){
 }
 function featAct(a,v,el){
  {const r=etAct(a,v,el);if(r!==undefined)return r}
+ {const r=bkAct(a,v,el);if(r!==undefined)return r}
  {const r=teAct(a,v);if(r!==undefined)return r}
  if(a==='accp'){ui.accp=v;return true}
  {const r=homeAct(a,v,el);if(r!==undefined)return r}
@@ -2690,6 +2837,7 @@ function featAct(a,v,el){
  }
 }
 const featChange=t=>{
+ if(t.dataset&&(t.dataset.bks!=null||t.dataset.bkm)||/^bk-/.test(t.id||''))return true;
  if(t.id&&/^(pt|tq|po|pte|ptt|pto|wo|pm|cm|et|ml)-/.test(t.id)&&t.id!=='wo-files')return true;
  if(czChange(t))return true;
  if(grantChange(t))return true;
@@ -2708,6 +2856,7 @@ const featChange=t=>{
  return false};
 const featInput=t=>{
  if(etInput(t))return true;
+ if(bkInput(t))return true;
  if(ptInput(t))return true;
  if(cpInput(t))return true;
  if(t.id&&t.id.startsWith('pl-')){plOf()[t.id.slice(3)]=t.type==='checkbox'?(t.checked?1:0):t.value;if(t.id==='pl-job'){const s=job(+t.value);if(s&&s.plan)ui.pl={...plDef(),...s.plan,job:t.value}}keepFocus(t,render);return true}
@@ -3143,7 +3292,7 @@ const MI={"command": "<svg viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"3.5\" width
 const SALES=['quotes','invoices','customers','leads','follow'];
 const MORE=[['In the shop',[['huddle','Shop today','To-dos, opening and closing checklists, shop board'],['today','My day','Your jobs, mentions and installs this week'],['floor','Shop floor','What each printer and laminator is working on'],['installs','Installs','Today’s install route and install checklists'],['checkin','Vehicle check-in','Photos and damage notes when a vehicle drops off'],['plan','Wrap planner','Panels, film and rolls for a wrap'],['proofs','Proofs','Send proofs and see what customers said'],['gallery','Gallery','Photos of finished work']]],
  ['People and time',[['time','Time clock','Clock in, timesheets and time off'],['team','Team','People and account levels']]],
- ['Business',[['command','Dashboard','Numbers and alerts for the whole shop'],['reports','Reports','Sales, money in and job profit by month'],['commission','Commissions','What each salesperson earned']]],
+ ['Business',[['command','Dashboard','Numbers and alerts for the whole shop'],['reports','Reports','Sales, money in and job profit by month'],['commission','Commissions','What each salesperson earned'],['books','Accounting','Send invoices, customers and payments to QuickBooks or Xero']]],
  ['Setup',[['settings','Settings','Shop name, tax, price list and wording'],['custom','Customize','Job types, stages, machines, lists, colors']]]];
 const MOREOF=Object.fromEntries(MORE.flatMap(g=>g[1].map(x=>[x[0],1])));
 const navOf=r=>SALES.includes(r)?'quotes':MOREOF[r]||r==='more'?'more':r;
@@ -3229,7 +3378,7 @@ const teAct=(a,v)=>{if(a==='tedit'){if(!can('edit'))return false;ui.tedit=v||nul
  if(a==='tenow'){if(!can('edit'))return false;const t=state.time.find(x=>x.id===v);if(!t||t.e)return false;const was=`${fmtD(iso(new Date(t.s)))} ${tmS(t.s)} to now`;t.e=Date.now();t.ed={by:state.me,t:Date.now(),was,r:'Clocked out by '+fN(P(state.me).name)};ui.tedit=null;return true}
  return undefined};
 
-const views={pricing:vPricing,access:vAccess,home:vHome,more:vMore,custom:vCustom,huddle:vHuddle,plan:vPlan,installs:vInstalls,checkin:vCheckin,follow:vFollow,leads:vLeads,gallery:vGallery,commission:vComm,command:vCommand,board:vBoard,today:vToday,schedule:vSchedule,floor:vFloor,team:vTeam,quotes:vQuotes,invoices:vInvoices,customers:vCustomers,proofs:vProofs,time:vTime,stock:vStock,reports:vReports,settings:vSettings};
+const views={books:vBooks,pricing:vPricing,access:vAccess,home:vHome,more:vMore,custom:vCustom,huddle:vHuddle,plan:vPlan,installs:vInstalls,checkin:vCheckin,follow:vFollow,leads:vLeads,gallery:vGallery,commission:vComm,command:vCommand,board:vBoard,today:vToday,schedule:vSchedule,floor:vFloor,team:vTeam,quotes:vQuotes,invoices:vInvoices,customers:vCustomers,proofs:vProofs,time:vTime,stock:vStock,reports:vReports,settings:vSettings};
 const fmtNote=t=>esc(t).replace(/@(\w+)/g,'<span class="at">@$1</span>');
 const extOf=n=>(n.split('.').pop()||'file').toUpperCase().slice(0,4);
 
@@ -3503,7 +3652,7 @@ const start=d=>{
  initFeat(state);
  if(!state.people)state.people=seedPeople.map(p=>({...p}));
  seedCelina(state);
- initTeam(state);initReq(state);initGrant(state);initPortal2(state);applyCust();
+ initTeam(state);initReq(state);initGrant(state);initPortal2(state);initBooks(state);applyCust();
  state.jobs.forEach(j=>{if(j.price==null){const x=prices[j.id]||[0,0];j.price=x[0];j.dep=x[1]}});
  people=state.people;
  if(!people.some(p=>p.id===state.me&&p.active))state.me=(people.find(p=>p.acct==='owner')||people[0]).id;

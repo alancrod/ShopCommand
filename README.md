@@ -44,6 +44,7 @@ Use the account picker at the top right to switch between the three levels:
 - Price templates: set how each product is priced once (by size, each, by length or by letter height), with quantity breaks, options, minimum order, setup fee, your cost and profit, and use them right inside a quote
 - Customer page (a private link for each customer): approve proofs and quotes, see invoices and where each job stands, place an order with an estimated price from your price templates, order again from past jobs, see order history, and message the shop
 - Email templates: send quotes, invoices, proofs, install reminders and pickup notices from the right template with the customer's details filled in, open it in your email app or copy it, mark the quote or invoice as sent, and keep a record of every email. Edit the wording in Customize, Emails; follow-ups use the same templates.
+- Accounting: send invoices and customers to QuickBooks Online or Xero as import files, see what is new or changed since you last sent, untick anything to hold back, keep a history with undo, and work through payments to record. Owner only.
 - Online orders land on the Quotes page, where one click turns an order into a draft quote
 - Leads, and a "Get a quote" form for your website
 - Follow-ups for quotes, proofs, overdue invoices and new leads, with messages already written
@@ -75,6 +76,7 @@ Use the account picker at the top right to switch between the three levels:
 | ![Wrap planner](docs/screenshots/wrap-planner.jpg) | ![Shop floor](docs/screenshots/shop-floor.jpg) |
 | ![Price templates](docs/screenshots/price-templates.jpg) | ![Customer page: place an order](docs/screenshots/customer-order.jpg) |
 | ![Email a customer](docs/screenshots/email-compose.jpg) | ![Email templates](docs/screenshots/email-templates.jpg) |
+| ![Accounting](docs/screenshots/accounting.jpg) | ![Accounting file preview](docs/screenshots/accounting-file.jpg) |
 | ![Vehicle check-in](docs/screenshots/vehicle-check-in.jpg) | ![Follow-ups](docs/screenshots/follow-ups.jpg) |
 | ![Leads](docs/screenshots/leads.jpg) | ![Gallery](docs/screenshots/gallery.jpg) |
 | ![Time off](docs/screenshots/time-off.jpg) | ![Job profit](docs/screenshots/job-profit.jpg) |
