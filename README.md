@@ -66,7 +66,7 @@ The sample shop is a complete template: every person has jobs, hours, to-dos and
 - Your books are built in: invoices, payments, costs, profit and taxes all live in Shop Command, so you don't need QuickBooks or another bookkeeping app
 - Online store: a public page where customers pick products from your product prices, type a size and quantity, see the price, add to a cart and check out with pickup, delivery or install, artwork files and a needed-by date. Nothing is charged online; orders land on Quotes and one click makes the quote and the customer. Choose what is for sale, the wording and the delivery fee on the Online store page.
 - Online orders land on the Quotes page, where one click turns an order into a draft quote
-- Leads, and a "Get a quote" form for your website
+- Leads, and a "Get a quote" form for your website. On the server each shop gets its own link for the form and the store: requests land on Leads and store orders on Quotes right away, and a store order from a known email is matched to that customer
 - Follow-ups for quotes, proofs, overdue invoices and new leads, with messages already written
 
 **Works by itself**
@@ -78,7 +78,7 @@ The sample shop is a complete template: every person has jobs, hours, to-dos and
 - Inventory with low-stock alerts and purchase orders; anyone can mark a material to order and managers see the request
 - Finances: sales, money in, costs and profit by month for any year; where the money goes and where it comes from; top customers and best sellers
 - Contractors: mark an invoice line or a job cost as done by a contractor, track what each one was paid, see who needs a 1099, and download the year's totals
-- Contractor page: a private link for each contractor with their jobs, addresses, dates and pay, where they mark work done with photos
+- Contractor page: a private link for each contractor with their jobs, addresses, dates and pay, where they mark work done with photos. On the server it shows the shop's real jobs, only that contractor's own, never job prices or other contractors; done work and photos show up on the job right away
 - Expenses and mileage: regular costs that repeat by themselves, one-time costs with receipt photos, and install trips that log their own mileage
 - Cash ahead: money coming in and going out week by week for the next 60 days, with a warning before a tight week
 - Taxes: sales tax by quarter, income tax to put aside by IRS due date, and a year-end file for your accountant
@@ -103,7 +103,6 @@ The sample shop is a complete template: every person has jobs, hours, to-dos and
 
 - The sample shop is saved only in the browser where it was used (`localStorage`). **Reset sample data** in the sidebar starts over. A signed-in shop is saved on the server.
 - Photos, receipts and signatures are stored inside the shop's data, so a shop with many photos gets slow. Moving files to file storage is a later step.
-- The online store, "Get a quote" form and contractor page links don't show a real shop's data yet; they need their own public pages on the server, like the customer page has.
 - Automations run in each signed-in browser, so they only run while someone in the shop has Shop Command open (a proof a customer approves at night moves to production when the shop opens it the next morning), and with several people signed in an automation can now and then do its job twice.
 - Every signed-in person's browser receives the whole shop's data, money included, even when their account level hides it on screen.
 - Text and email buttons open the phone's own messaging and email apps. Nothing is sent from the portal.

@@ -1859,7 +1859,7 @@ let state;
 const blankNJ=()=>({price:'',title:'',cust:'',type:Object.keys(typeN)[0]||'wrap',who:'sara',due:off(7),install:'',spec:'',notes:''});
 const ui={route:'command',f:{type:'all',who:'all',rush:false},q:'',week:0,station:'latex',open:null,modal:false,nj:blankNJ(),note:'',ann:''};
 const K='shopcmd.v1';
-const save=()=>{if(CL.user){cloudSave();return}if(CL.pub){if(!CL.pub.dead){clearTimeout(CL.timer);CL.timer=setTimeout(pubPush,400)}return}if(CL.out)return;try{localStorage.setItem(K,JSON.stringify(state))}catch(e){}};
+const save=()=>{if(CL.user){cloudSave();return}if(CL.pub){if(!CL.pub.dead&&CL.pub.kind==='portal'){clearTimeout(CL.timer);CL.timer=setTimeout(pubPush,400)}return}if(CL.out)return;try{localStorage.setItem(K,JSON.stringify(state))}catch(e){}};
 const job=id=>state.jobs.find(j=>j.id===id);
 const log=(j,text,pv)=>j.log.unshift({who:state.me,text,t:Date.now(),...(pv?{p:1}:{})});
 const match=j=>{const q=ui.q.trim().toLowerCase();return !q||[j.id,j.title,j.cust,...Object.values(j.spec)].join(' ').toLowerCase().includes(q.replace(/^#/,''))};
@@ -2729,7 +2729,7 @@ function finCash(){const it=cashItems(),bc=bankCash(),cash=bc!=null?bc:+S().cash
 /* the contractor's own page */
 const subUrl=k=>location.href.split('#')[0]+'#sub/'+k.tok;
 function vSubPage(){const k=cons().find(x=>x.tok&&x.tok===ui.subp),s=S();
- const back=`<div class="pbar"><span><b>Contractor page preview.</b> ${k?`<span class="pbx">This is what ${esc(kName(k))} sees. Only their own jobs, nothing about your other costs or prices.</span>`:''}</span><a class="pill" href="#reports">← Back to Shop Command</a></div>`;
+ const back=CL.pub?'':`<div class="pbar"><span><b>Contractor page preview.</b> ${k?`<span class="pbx">This is what ${esc(kName(k))} sees. Only their own jobs, nothing about your other costs or prices.</span>`:''}</span><a class="pill" href="#reports">← Back to Shop Command</a></div>`;
  if(!k)return back+`<div class="portal"><section class="phero"><h1>This link no longer works</h1><p>Ask the shop to send you a new one.</p></section></div>`;
  const mine=subs().filter(x=>x.con===k.id),open=mine.filter(x=>!x.done&&!x.paid).sort((a,b)=>((job(a.jobId)||{}).install||a.date)<((job(b.jobId)||{}).install||b.date)?-1:1),past=mine.filter(x=>x.done||x.paid).sort((a,b)=>((b.done&&b.done.t)||0)-((a.done&&a.done.t)||0)||(b.date>a.date?1:-1)).slice(0,8);
  const first=(k.name||k.co||'').split(' ')[0];
@@ -2739,9 +2739,9 @@ function vSubPage(){const k=cons().find(x=>x.tok&&x.tok===ui.subp),s=S();
   ${p?`<div class="sbproof">${proofArt(j,p)}<small>Approved design, proof v${p.v}</small></div>`:''}
   ${f?`<form class="sbform" data-s="${esc(x.id)}"><label class="f">Anything we should know?<textarea id="sb-note" rows="3" placeholder="Done, customer signed off. Left the extra film in the van.">${esc(ui.sbn||'')}</textarea></label>
    <label class="f">Photos of the finished work<span class="filep"><input type="file" data-sbph="${esc(x.id)}" accept="image/*" multiple></span></label>${ph.length?`<div class="phs">${ph.map((u,i)=>`<figure class="phf"><img src="${esc(u)}" alt="Photo ${i+1}"></figure>`).join('')}</div>`:''}
-   <div class="pacts"><button class="btn">Mark it done</button><button type="button" class="pill" data-act="sbf" data-v="">Cancel</button></div></form>`
+   ${ui.perr?`<p class="teerr" role="alert">${esc(ui.perr)}</p>`:''}<div class="pacts"><button class="btn"${ui.pbusy?' disabled':''}>${ui.pbusy?'Sending…':'Mark it done'}</button><button type="button" class="pill" data-act="sbf" data-v="">Cancel</button></div></form>`
   :`<div class="pacts"><button class="btn" data-act="sbf" data-v="${esc(x.id)}">I finished this job</button>${s.phone?`<a class="pill" href="tel:${esc(s.phone)}">Call the shop</a>`:''}</div>`}</div></article>`};
- return back+`<div class="portal"><section class="phero"><h1>Hi ${esc(first||'there')}</h1><p>Your jobs with ${esc(s.shop||'us')}. Tap "I finished this job" when it's done and add a few photos. We'll get you paid.</p></section>
+ return back+`<div class="portal"><section class="phero"><h1>Hi ${esc(first||'there')}</h1><p>Your jobs with ${esc((s.shop||'us').replace(/\.$/,''))}. Tap "I finished this job" when it's done and add a few photos. We'll get you paid.</p></section>
  <h2 class="psec">Coming up <span>${open.length}</span></h2>${open.map(card).join('')||'<p class="empty">Nothing waiting for you right now.</p>'}
  ${past.length?`<h2 class="psec">Finished</h2><ul class="sbpast">${past.map(x=>{const j=x.jobId&&job(x.jobId);return `<li><span><b>${esc(x.svc||'Work')}${j?`: ${esc(j.title)}`:''}</b><small>${x.done?`Done ${esc(fmtD(iso(new Date(x.done.t))))}`:`${esc(fmtD(x.date))}`}</small></span><b>${money2(x.amt)}</b><span class="chip ${x.paid?'up':'o'}">${x.paid?`Paid ${esc(fmtD(x.paidOn||x.date))}`:'Payment on the way'}</span></li>`}).join('')}</ul>`:''}</div>`}
 const subLinkBox=k=>{if(!k.tok)k.tok=newTok();return `<div class="plink sbl"><input readonly value="${esc(subUrl(k))}" aria-label="Contractor page link"><button class="pill" data-act="sbcopy" data-v="${esc(k.id)}">Copy link</button><a class="pill" href="#sub/${esc(k.tok)}">Open it</a>${k.email?`<a class="pill" href="mailto:${esc(k.email)}?subject=${encodeURIComponent('Your jobs with '+(S().shop||'us'))}&body=${encodeURIComponent('Hi '+((k.name||k.co||'').split(' ')[0]||'there')+',\n\nHere is your page with the jobs we have for you, the address, the date and what we pay. Mark each one done there with a few photos:\n'+subUrl(k)+'\n\nThanks!')}">Email it</a>`:''}</div>`};
@@ -2776,6 +2776,7 @@ function fin2Submit(t){
   j.used=j.used||[];j.used.push({sid:s.id,n:s.n,u:s.u,qty:q,cost:r2((+s.cost||0)*q),who:state.me,t:Date.now()});s.qty=Math.max(0,r2(s.qty-q));
   state.slog.unshift({who:state.me,text:`Used ${fmtQty(q)} ${plU(s.u,q)} of ${s.n} on #${j.id}, ${s.qty} left`,k:'use',t:Date.now()});log(j,`Used ${fmtQty(q)} ${plU(s.u,q)} of ${s.n}`);save();render();return true}
  if(t.classList&&t.classList.contains('sbform')&&ui.subp){const x=subs().find(s=>s.id===t.dataset.s),k=x&&KN(x.con);if(!x||!k||k.tok!==ui.subp)return true;
+  if(CL.pub){ui.perr=null;pubSend('sub',{sid:x.id,note:(ui.sbn||'').trim(),photos:((ui.sbph||{})[x.id]||[]).slice(0,8)},o=>{state=o.state;state.me=null;people=state.people;applyCust();ui.sbf=null;ui.sbn='';if(ui.sbph)delete ui.sbph[x.id];ui.toast='Thanks! The shop can see it now.'});return true}
   x.done={t:Date.now(),note:(ui.sbn||'').trim(),photos:((ui.sbph||{})[x.id]||[]).slice(0,8)};const j=x.jobId&&job(x.jobId);if(j)log(j,`${kName(k)} marked "${x.svc}" done on their page${x.done.photos.length?` with ${x.done.photos.length} photo${x.done.photos.length>1?'s':''}`:''}`);
   ui.sbf=null;ui.sbn='';if(ui.sbph)delete ui.sbph[x.id];save();autoRun();render();window.scrollTo(0,0);return true}
  return false}
@@ -3083,16 +3084,25 @@ function blankShop(shop,name){const keep=state,kp=people;let s;
  return JSON.parse(JSON.stringify(s))}
 
 /* the customer page from a private link, with the shop's real data and no login */
-const pubTok=()=>{const m=location.hash.match(/^#portal\/([A-Za-z0-9_-]{6,64})$/);return m?m[1]:null};
-function pubEnter(tok,d){CL.pub={tok};CL.ver=d.version;CL.base=JSON.parse(JSON.stringify(d.state));delete CL.base.me;
+/* the online store and quote form (the shop's own link) and each contractor's page work the same way */
+const pubTok=()=>{const m=location.hash.match(/^#(portal|store|request|sub)\/([A-Za-z0-9_-]{6,64})$/);if(!m)return null;return {kind:m[1]==='portal'?'portal':m[1]==='sub'?'sub':'shop',tok:m[2]}};
+const pubApi=p=>(p.kind==='portal'?'/api/portal/':p.kind==='sub'?'/api/pub/sub/':'/api/pub/shop/')+p.tok;
+const pubHashOk=h=>{const p=CL.pub;return p.kind==='portal'?h==='#portal/'+p.tok:p.kind==='sub'?h==='#sub/'+p.tok:(h==='#store/'+p.tok||h==='#request/'+p.tok)};
+const pubHref=k=>'#'+k+(CL.pub&&CL.pub.kind==='shop'?'/'+CL.pub.tok:'');
+const pubGone=()=>`<div class="portal"><section class="phero"><h1>This link no longer works</h1><p>Ask the shop to send you a new one.</p></section></div>`;
+function pubEnter(p,d){CL.pub={kind:p.kind,tok:p.tok};CL.ver=d.version;CL.base=JSON.parse(JSON.stringify(d.state));delete CL.base.me;
  state=JSON.parse(JSON.stringify(d.state));state.me=null;people=state.people;applyCust();ui.boot=false;ui.locked=false;
- if(!CL.poll)CL.poll=setInterval(pubPoll,10000);route()}
-function pubDead(tok){CL.pub={tok,dead:1};state=JSON.parse(JSON.stringify(state));state.customers=[];ui.boot=false;route()}
+ if(p.kind==='portal'&&!CL.poll)CL.poll=setInterval(pubPoll,10000);route()}
+function pubDead(p){CL.pub={kind:p.kind,tok:p.tok,dead:1};state=JSON.parse(JSON.stringify(state));state.customers=[];state.cons=[];ui.boot=false;route()}
+/* a page that only sends one form: it gets back the answer, never the whole shop */
+function pubSend(kind,body,ok){if(!CL.pub||CL.pub.dead||ui.pbusy)return;ui.pbusy=1;
+ capi('/api/pub/'+kind+'/'+CL.pub.tok,body).then(ok).catch(e=>{ui.perr=e.status?e.message:"We can't reach the shop right now. Check your internet and try again."})
+  .finally(()=>{ui.pbusy=0;render();window.scrollTo(0,0)});render()}
 function pubTake(ns,ver,pend){CL.base=JSON.parse(JSON.stringify(ns));delete CL.base.me;CL.ver=ver;state=SYNC.apply(ns,pend||[]);state.me=null;people=state.people;applyCust();cloudRender()}
 /* only what a customer can change, and "read my messages" only when there is something new to read */
 function pubOps(base,cur){const c=(base.customers||[])[0]||{},last=Math.max(0,...(base.pmsg||[]).filter(x=>x.from==='s').map(x=>x.t||0));
  return SYNC.diff(base,cur).filter(o=>{const k=(o.p||[])[0];if(k==='customers')return (c.cseen||0)<last;return ['jobs','quotes','cact','worders','pmsg'].includes(k)})}
-function pubPush(){if(!CL.pub||CL.pub.dead)return Promise.resolve();if(CL.busy)return CL.busy.then(()=>pubPush());clearTimeout(CL.timer);
+function pubPush(){if(!CL.pub||CL.pub.dead||CL.pub.kind!=='portal')return Promise.resolve();if(CL.busy)return CL.busy.then(()=>pubPush());clearTimeout(CL.timer);
  const cur=snap(),ops=pubOps(CL.base,cur),key=JSON.stringify(ops);if(!ops.length||key===CL.ign)return Promise.resolve();
  CL.busy=(async()=>{try{const v0=CL.ver,r=await capi('/api/portal/'+CL.pub.tok,{ops});
    if(r.ren&&ui.wodone&&r.ren[ui.wodone])ui.wodone=r.ren[ui.wodone];
@@ -3102,14 +3112,14 @@ function pubPush(){if(!CL.pub||CL.pub.dead)return Promise.resolve();if(CL.busy)r
   catch(e){if(e.status===404){alert(e.message);location.reload();return}CL.err=e.message;ui.toast=e.status?e.message:"Can't reach the shop right now. We'll send your answer when you're back online.";CL.timer=setTimeout(pubPush,e.status?20000:5000);render()}
   finally{CL.busy=null}})();
  return CL.busy}
-async function pubPoll(){if(!CL.pub||CL.pub.dead||CL.busy||document.hidden)return;let r=null;
+async function pubPoll(){if(!CL.pub||CL.pub.dead||CL.pub.kind!=='portal'||CL.busy||document.hidden)return;let r=null;
  CL.busy=(async()=>{try{r=await capi('/api/portal/'+CL.pub.tok+'?v='+CL.ver)}catch(e){r=null}})();
  try{await CL.busy}finally{CL.busy=null}
  if(r&&r.state){const pend=pubOps(CL.base,snap());pubTake(r.state,r.version,pend);if(pend.length)save()}}
 async function cloudBoot(){let me=null;try{me=await capi('/api/me')}catch(e){}
  CL.on=!!(me&&me.server);
  if(me&&me.user){try{cloudEnter(await capi('/api/shop'));return}catch(e){ui.lgerr=e.message}}
- {const tok=CL.on&&pubTok();if(tok){try{pubEnter(tok,await capi('/api/portal/'+tok))}catch(e){pubDead(tok)}return}}
+ {const p=CL.on&&pubTok();if(p){try{pubEnter(p,await capi(pubApi(p)))}catch(e){pubDead(p)}return}}
  ui.boot=false;route()}
 function cloudEnter(d){CL.user={email:d.email,person:d.me};CL.ver=d.version;CL.base=JSON.parse(JSON.stringify(d.state));delete CL.base.me;
  prep(d.state);state.me=d.me;ui.boot=false;ui.locked=false;
@@ -3139,7 +3149,7 @@ function cloudRender(){const a=document.activeElement;
  render()}
 document.addEventListener('focusout',()=>{if(!CL.later)return;setTimeout(()=>{const a=document.activeElement;if(a&&a!==document.body&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;CL.later=false;render()},0)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CL.user)cloudPoll();if(!document.hidden&&CL.pub)pubPoll()});
-window.addEventListener('beforeunload',e=>{if(CL.pub&&!CL.pub.dead&&CL.base&&pubOps(CL.base,snap()).length&&JSON.stringify(pubOps(CL.base,snap()))!==CL.ign){pubPush();e.preventDefault();e.returnValue='';return}if(CL.user&&(CL.busy||CL.timer&&SYNC.diff(CL.base,snap()).length)){cloudPush();e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(CL.pub&&!CL.pub.dead&&CL.pub.kind==='portal'&&CL.base&&pubOps(CL.base,snap()).length&&JSON.stringify(pubOps(CL.base,snap()))!==CL.ign){pubPush();e.preventDefault();e.returnValue='';return}if(CL.user&&(CL.busy||CL.timer&&SYNC.diff(CL.base,snap()).length)){cloudPush();e.preventDefault();e.returnValue=''}});
 function cloudGone(msg){CL.user=null;CL.out=true;clearInterval(CL.poll);CL.poll=null;alert(msg||'You were signed out. Sign in again to keep working.');location.hash='#login';location.reload()}
 function cloudBadge(t){const b=$('#cls');if(!b)return;b.textContent=t||(CL.err?(CL.err==='offline'?'Offline. Changes save when you are back online.':'Not saved: '+CL.err):'All changes saved');b.classList.toggle('err',!!CL.err)}
 async function cloudOut(){clearInterval(CL.poll);try{await cloudPush()}catch(e){}try{await capi('/api/logout',{})}catch(e){}CL.user=null;CL.out=true;location.hash='#welcome';location.reload()}
@@ -3861,7 +3871,7 @@ function wAct(a,v){
 }
 addEventListener('scroll',()=>{const n=document.querySelector('.wnav');if(n)n.classList.toggle('sc',scrollY>8)},{passive:true});
 /* ---------- online store: a public page where anyone can order your price-template products ---------- */
-const storeUrl=()=>location.href.split('#')[0]+'#store';
+const storeUrl=()=>location.href.split('#')[0]+'#store'+(CL.user&&S().ptok?'/'+S().ptok:'');
 const SDEF={open:1,title:'Order online',intro:'Pick a product, choose the size and how many, and see your price right away. We check every order and email you to confirm before we print.',pick:1,deliv:1,dfee:35,inst:1,lead:3};
 const sto=()=>{const s=S();if(!s.store)s.store={...SDEF};return s.store};
 const stProds=()=>ptpls().filter(t=>t.web!==0);
@@ -3877,9 +3887,10 @@ function stTotals(how){const st=sto(),items=scart().map(stLine).filter(Boolean),
 const woWho=w=>w.cid?cName(w.cid):w.guest?(w.guest.company||w.guest.name):'';
 /* public page */
 function vStore(){const s=S(),st=sto(),cart=scart(),step=ui.sstep||'shop';
- const back=`<div class="pbar"><span><b>Online store preview.</b> <span class="pbx">Anyone with the link can order here. Orders show up on Quotes.</span></span><a class="pill" href="#${esc(ui.sfrom||'estore')}">← Back to Shop Command</a></div>`;
+ if(CL.pub&&CL.pub.dead)return pubGone();
+ const back=CL.pub?'':`<div class="pbar"><span><b>Online store preview.</b> <span class="pbx">Anyone with the link can order here. Orders show up on Quotes.</span></span><a class="pill" href="#${esc(ui.sfrom||'estore')}">← Back to Shop Command</a></div>`;
  const head=`<header class="phd"><span class="logo"><i></i><i></i><i></i><i></i></span><div><b>${esc(s.shop||'Your shop name')}</b><small>${esc([s.phone,s.email].filter(Boolean).join(' · ')||'Phone and email from Settings show here')}</small></div>${st.open&&cart.length&&step!=='done'?`<button class="pill scbtn" data-act="ssc">Cart <span class="pbadge">${cart.length}</span></button>`:''}</header>`;
- if(!st.open)return back+`<div class="portal">${head}<section class="phero"><h1>Our online store is closed right now</h1><p>We can still help. <a class="linkb" href="#request">Ask for a quote</a>${s.phone?` or call ${esc(s.phone)}`:''}.</p></section></div>`;
+ if(!st.open)return back+`<div class="portal">${head}<section class="phero"><h1>Our online store is closed right now</h1><p>We can still help. <a class="linkb" href="${pubHref('request')}">Ask for a quote</a>${s.phone?` or call ${esc(s.phone)}`:''}.</p></section></div>`;
  if(step==='done'){const w=worders().find(x=>x.id===ui.sdone);return back+`<div class="portal">${head}<section class="phero pok"><h1>Thanks${w&&w.guest?', '+esc(fN(w.guest.name)):''}, your order is in</h1><p>Order ${esc(ui.sdone||'')} is with us. We check the details and email you to confirm the price and the date, usually within one business day. Nothing was charged.</p><div class="pacts"><button class="btn" data-act="snew">Back to the store</button></div></section></div>`}
  if(step==='co')return back+`<div class="portal store">${head}${stCheckout()}</div>`;
  const t=ui.sot&&PT(ui.sot);
@@ -3908,16 +3919,18 @@ function stCheckout(){const st=sto(),d=ui.sco||(ui.sco={how:st.pick?'pickup':'de
  ${d.how!=='pickup'?f('addr',d.how==='install'?'Where it goes':'Delivery address',{req:1,ac:'street-address'}):''}
  <div class="two">${f('need','Needed by',{type:'date',min})}<label class="f">Artwork or logo files<span class="filep"><input type="file" id="sc-files" multiple accept="image/*,.pdf,.ai,.eps,.svg"></span></label></div>${(d.files||[]).length?`<p class="note-s">${d.files.map(esc).join(', ')}</p>`:''}
  <label class="f">Anything we should know?<textarea id="sc-notes" rows="3" placeholder="Wording, colors, where it goes">${esc(d.notes||'')}</textarea></label>
- <div class="pacts"><button class="btn">Place order</button></div><p class="note-s">Nothing is charged online. We email you to confirm the price and the date before we start.</p></form></section></div>
+ ${ui.perr?`<p class="teerr" role="alert">${esc(ui.perr)}</p>`:''}<div class="pacts"><button class="btn"${ui.pbusy?' disabled':''}>${ui.pbusy?'Sending…':'Place order'}</button></div><p class="note-s">Nothing is charged online. We email you to confirm the price and the date before we start.</p></form></section></div>
  <aside class="pcd scart"><h2 class="psec" style="margin-top:0">Your order</h2><ul class="scl">${T.items.map(l=>`<li><span class="grow"><b>${esc(l.t.n)}</b><small>${nF(l.x.q)} ${l.t.k==='letter'?'letters':l.x.q===1?'piece':'pieces'}</small></span><b>${money2(l.x.total)}</b></li>`).join('')}${T.fee?`<li><span class="grow"><b>Delivery</b></span><b>${money2(T.fee)}</b></li>`:''}${d.how==='install'?'<li><span class="grow"><b>Install</b><small>we quote it after we see the site</small></span><b>—</b></li>':''}</ul>
  <div class="stot"><span>Total</span><b>${money2(T.total)}</b></div></aside></div>`}
-function stPlace(){const d=ui.sco||{},st=sto(),T=stTotals(d.how);ui.serr=null;
+function stPlace(){const d=ui.sco||{},st=sto(),T=stTotals(d.how);ui.serr=null;ui.perr=null;
  if(!T.items.length){ui.serr='Your cart is empty.';return}
  if(!(d.name||'').trim()){ui.serr='Please add your name.';return}
  if(!/^\S+@\S+\.\S+$/.test((d.email||'').trim())){ui.serr='Please add an email so we can confirm your order.';return}
  if(d.how!=='pickup'&&!(d.addr||'').trim()){ui.serr=d.how==='install'?'Please add where it goes.':'Please add the delivery address.';return}
  const em=d.email.trim().toLowerCase(),c=state.customers.find(x=>(x.email||'').toLowerCase()===em);
  const lines=scart().filter(it=>PT(it.tid)).map(it=>{const t=PT(it.tid);return {tid:it.tid,inp:JSON.parse(JSON.stringify(it.inp)),title:t.n,sum:stSum(t,it.inp),total:r2(ptCalc(t,it.inp).total)}});
+ if(CL.pub){pubSend('store',{lines,guest:{name:d.name.trim(),company:(d.company||'').trim(),email:d.email.trim(),phone:(d.phone||'').trim()},how:d.how||'pickup',addr:(d.addr||'').trim(),need:d.need||'',notes:(d.notes||'').trim(),files:d.files||[]},
+  o=>{worders().unshift({id:o.order.id,guest:o.order.guest,kind:'store',lines:[],st:'new',t:Date.now()});state.scart=[];ui.sco=null;ui.sstep='done';ui.sdone=o.order.id;ui.sot=null});return}
  const id='W-'+(301+worders().length);
  worders().unshift({id,cid:c?c.id:null,guest:{name:d.name.trim(),company:(d.company||'').trim(),email:d.email.trim(),phone:(d.phone||'').trim()},kind:'store',t:Date.now(),lines,title:lines.length===1?lines[0].title:`${lines[0].title} and ${lines.length-1} more`,qty:lines.length,how:d.how||'pickup',addr:(d.addr||'').trim(),fee:T.fee,need:d.need||'',notes:(d.notes||'').trim(),files:d.files||[],st:'new',by:'store'});
  state.scart=[];ui.sco=null;ui.sstep='done';ui.sdone=id;ui.sot=null}
@@ -5409,10 +5422,11 @@ function vFollow(){
 /* ---------- 6. website quote request form and leads ---------- */
 const lKinds=['Vehicle wrap','Fleet graphics','Sign','Window graphics','Wall mural','Boat','Something else'];
 const lSt={new:['New','up'],contacted:['Contacted','n'],quoted:['Quoted','o'],won:['Won','up'],lost:['Lost','dn']};
-const reqUrl=()=>location.href.split('#')[0]+'#request';
+const reqUrl=()=>location.href.split('#')[0]+'#request'+(CL.user&&S().ptok?'/'+S().ptok:'');
 function vRequest(){
+ if(CL.pub&&CL.pub.dead)return pubGone();
  const s=S(),r=ui.rq||(ui.rq={kind:'Vehicle wrap'}),vk=/wrap|fleet|boat/i.test(r.kind);
- const back=`<div class="pbar"><span><b>Website form preview.</b> <span class="pbx">Customers fill this out on your website. Each request shows up under Leads.</span></span><a class="pill" href="#${esc(ui.pfrom||'leads')}">← Back to Shop Command</a></div>`;
+ const back=CL.pub?'':`<div class="pbar"><span><b>Website form preview.</b> <span class="pbx">Customers fill this out on your website. Each request shows up under Leads.</span></span><a class="pill" href="#${esc(ui.pfrom||'leads')}">← Back to Shop Command</a></div>`;
  const head=`<header class="phd"><span class="logo"><i></i><i></i><i></i><i></i></span><div><b>${esc(s.shop||'Your shop name')}</b><small>${esc([s.phone,s.email].filter(Boolean).join(' · ')||'Phone and email from Settings show here')}</small></div></header>`;
  if(ui.rqdone){const l=state.leads.find(x=>x.id===ui.rqdone);return back+`<div class="portal">${head}<section class="phero"><h1>Thanks${l?', '+esc(fN(l.name)):''}!</h1><p>We got your request and will get back to you within one business day${s.phone?`. In a hurry? Call ${esc(s.phone)}`:''}.</p></section><p style="margin-top:20px"><button class="pill" data-act="rqnew">Send another request</button></p></div>`}
  const f=(k,l,o)=>`<label class="f"><span>${l}${o&&o.req?' <span class="rq">required</span>':''}</span><input id="rq-${k}" value="${esc(r[k]||'')}"${o&&o.req?' required':''}${o&&o.type?` type="${o.type}"`:''}${o&&o.ac?` autocomplete="${o.ac}"`:''} placeholder="${esc(o&&o.ph||'')}"></label>`;
@@ -5429,10 +5443,13 @@ function vRequest(){
   <div class="two">${f('name','Your name',{req:1,ac:'name'})}${f('company','Business name (optional)',{ac:'organization'})}</div>
   <div class="two">${f('phone','Phone',{req:1,type:'tel',ac:'tel'})}${f('email','Email',{type:'email',ac:'email'})}</div>
   ${f('heard','How did you hear about us? (optional)',{})}
-  <button class="btn bigb">Send my request</button><p class="ptip">We only use your details to reply about this request.</p>
+  ${ui.perr?`<p class="teerr" role="alert">${esc(ui.perr)}</p>`:''}<button class="btn bigb"${ui.pbusy?' disabled':''}>${ui.pbusy?'Sending…':'Send my request'}</button><p class="ptip">We only use your details to reply about this request.</p>
  </form><footer class="pft">${esc(s.shop||'Your shop name')}</footer></div>`;
 }
 function reqSubmit(){const r=ui.rq||{};if(!(r.name||'').trim()||!(r.phone||'').trim())return;
+ if(CL.pub){ui.perr=null;const vk=/wrap|fleet|boat/i.test(r.kind);
+  pubSend('request',{name:r.name,company:r.company||'',phone:r.phone,email:r.email||'',kind:r.kind||'Something else',veh:vk?r.veh||'':'',size:vk?'':r.size||'',details:r.details||'',when:r.when||'ASAP',budget:r.budget||'Not sure yet',files:r.files||[],heard:r.heard||''},
+   o=>{(state.leads=state.leads||[]).unshift({id:o.lead.id,name:o.lead.name});ui.rq={kind:'Vehicle wrap'};ui.rqdone=o.lead.id});return}
  const id='L-'+state.seq.lead++;state.leads.unshift({id,t:Date.now(),name:r.name.trim(),company:(r.company||'').trim(),phone:r.phone.trim(),email:(r.email||'').trim(),kind:r.kind||'Something else',veh:/wrap|fleet|boat/i.test(r.kind)?(r.veh||'').trim():'',size:/wrap|fleet|boat/i.test(r.kind)?'':(r.size||'').trim(),details:(r.details||'').trim(),when:r.when||'ASAP',budget:r.budget||'Not sure yet',files:r.files||[],heard:(r.heard||'').trim(),src:'Website form',st:'new',notes:[]});
  ui.rq={kind:'Vehicle wrap'};ui.rqdone=id}
 function vLeads(){
@@ -6615,7 +6632,7 @@ document.addEventListener('drop',e=>{const col=e.target.closest?.('.col');if(!co
 addEventListener('claude:export',e=>e.detail.setRows('#view',vis().map(j=>({Job:'#'+j.id,Title:j.title,Customer:j.cust,Type:typeN[j.type],Stage:sN(j.stage),Due:j.due,Install:j.install||'',Crew:j.who.map(w=>P(w).name).join(', '),Rush:j.rush?'Yes':'',...(can('price')?{Price:money(j.price||0)}:{})}))));
 
 setInterval(()=>{document.querySelectorAll('[data-since]').forEach(e=>{e.textContent=hm(Date.now()-+e.dataset.since)});document.querySelectorAll('[data-now]').forEach(e=>{e.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})})},20000);
-const route=()=>{if(CL.pub&&location.hash!=='#portal/'+CL.pub.tok){location.reload();return}if(location.hash==='#books'){location.replace('#reports');return}{const m0=location.hash.match(/^#reports\/(\w+)$/);if(m0){ui.fint=m0[1];location.replace('#reports');return}}const r=location.hash.slice(1);if(ui.route&&ui.route!==r){ui.toast=null;ui.undo=null}ui.req=r==='request';ui.store=r==='store';ui.welcome=r===''||r==='welcome';ui.login=r==='login'?'in':r==='signup'?'up':null;if(ui.login&&CL.user){ui.login=null;location.replace('#'+home());return}if(ui.login){ui.welcome=ui.req=ui.store=false;ui.portal=null;ui.subp=null;if(ui.route!==r)ui.lgerr=null;ui.route=r;render();window.scrollTo(0,0);setTimeout(()=>{const f=$(ui.login==='up'?'#lg-shop':'#lg-email');if(f&&!ui.boot&&CL.on)f.focus()},0);return}ui.subp=r.startsWith('sub/')?decodeURIComponent(r.slice(4)):null;if(ui.subp){ui.portal=null;ui.req=ui.store=false;ui.route=r;render();window.scrollTo(0,0);return}if(ui.welcome){ui.req=ui.store=false;ui.portal=null;render();window.scrollTo(0,0);return}if(ui.store&&ui.sstep==='done'){ui.sstep='shop';ui.sdone=null}if(ui.req||ui.store){ui.portal=null;render();window.scrollTo(0,0);return}if(r.startsWith('portal/')){ui.portal=decodeURIComponent(r.slice(7));ui.pmode=null;if(!ui.keepTab){ui.ptab='home';ui.wodone=null}ui.keepTab=false;render();window.scrollTo(0,0);return}ui.portal=null;if(!views[r]||!allowed(r)){location.replace('#'+home());return}if(r!==ui.route&&!ui.keep){ui.open=null;ui.doc=null;ui.cust=null;ui.ticket=null;ui.prev=false;ui.sheet=null;ui.istop=null;if(r!=='checkin')ui.ci=null}ui.keep=0;ui.route=r;render();window.scrollTo(0,0)};
+const route=()=>{if(CL.pub&&!pubHashOk(location.hash)){location.reload();return}if(location.hash==='#books'){location.replace('#reports');return}{const m0=location.hash.match(/^#reports\/(\w+)$/);if(m0){ui.fint=m0[1];location.replace('#reports');return}}const r=location.hash.slice(1);if(ui.route&&ui.route!==r){ui.toast=null;ui.undo=null}ui.req=r==='request'||r.startsWith('request/');ui.store=r==='store'||r.startsWith('store/');ui.welcome=r===''||r==='welcome';ui.login=r==='login'?'in':r==='signup'?'up':null;if(ui.login&&CL.user){ui.login=null;location.replace('#'+home());return}if(ui.login){ui.welcome=ui.req=ui.store=false;ui.portal=null;ui.subp=null;if(ui.route!==r)ui.lgerr=null;ui.route=r;render();window.scrollTo(0,0);setTimeout(()=>{const f=$(ui.login==='up'?'#lg-shop':'#lg-email');if(f&&!ui.boot&&CL.on)f.focus()},0);return}ui.subp=r.startsWith('sub/')?decodeURIComponent(r.slice(4)):null;if(ui.subp){ui.portal=null;ui.req=ui.store=false;ui.route=r;render();window.scrollTo(0,0);return}if(ui.welcome){ui.req=ui.store=false;ui.portal=null;render();window.scrollTo(0,0);return}if(ui.store&&ui.sstep==='done'){ui.sstep='shop';ui.sdone=null}if(ui.req||ui.store){ui.portal=null;render();window.scrollTo(0,0);return}if(r.startsWith('portal/')){ui.portal=decodeURIComponent(r.slice(7));ui.pmode=null;if(!ui.keepTab){ui.ptab='home';ui.wodone=null}ui.keepTab=false;render();window.scrollTo(0,0);return}ui.portal=null;if(!views[r]||!allowed(r)){location.replace('#'+home());return}if(r!==ui.route&&!ui.keep){ui.open=null;ui.doc=null;ui.cust=null;ui.ticket=null;ui.prev=false;ui.sheet=null;ui.istop=null;if(r!=='checkin')ui.ci=null}ui.keep=0;ui.route=r;render();window.scrollTo(0,0)};
 addEventListener('hashchange',route);
 
 function team2(s){if(!s||s.v!==2||!Array.isArray(s.people)||s.team2)return s;

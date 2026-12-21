@@ -5,6 +5,7 @@ const http=require('http'),fs=require('fs'),path=require('path'),crypto=require(
 const {Pool}=require('pg');
 const SYNC=require('./sync.js');
 const PORTAL=require('./portal.js');
+const PUB=require('./pub.js');
 
 const PORT=+process.env.PORT||3000;
 const DB=process.env.DATABASE_URL;
@@ -24,6 +25,8 @@ async function setup(){
  create table if not exists sessions(token text primary key,user_id integer not null references users(id) on delete cascade,expires timestamptz not null);
  create index if not exists users_shop on users(shop_id);
  create index if not exists shops_customers on shops using gin ((data->'customers') jsonb_path_ops);
+ create index if not exists shops_cons on shops using gin ((data->'cons') jsonb_path_ops);
+ create index if not exists shops_ptok on shops ((data->'settings'->>'ptok'));
  delete from sessions where expires<now();`)}
 
 /* passwords: scrypt with a random salt */
@@ -91,6 +94,35 @@ async function portalApi(req,res,url,tok){const m=req.method;
   return send(res,200,{version:ver,state:PORTAL.slice(s.data,c),ren:out.ren})}
  catch(e){await c0.query('rollback').catch(()=>{});throw e}finally{c0.release()}}
 
+/* online store, quote form and contractor pages: their own links, no login */
+const pubTries=new Map();
+setInterval(()=>{const now=Date.now();for(const [k,l] of pubTries)if(!l.some(t=>now-t<10*6e4))pubTries.delete(k)},10*6e4).unref();
+const pubLimited=(k,n)=>{const now=Date.now(),l=(pubTries.get(k)||[]).filter(t=>now-t<10*6e4);if(l.length>=n)return true;l.push(now);pubTries.set(k,l);return false};
+const GONE='This link no longer works. Ask the shop to send you a new one.';
+const shopByPtok=(q,tok,lock)=>q.query(`select id,version,data from shops where data->'settings'->>'ptok'=$1 order by id limit 1${lock?' for update':''}`,[tok]);
+const shopByCon=(q,tok,lock)=>q.query(`select id,version,data from shops where data->'cons' @> $1::jsonb order by id limit 1${lock?' for update':''}`,[JSON.stringify([{tok}])]);
+async function pubWrite(res,find,tok,fn){const c0=await pool.connect();
+ try{await c0.query('begin');const r=await find(c0,tok,true),s=r.rows[0];
+  const out=s&&fn(s.data);if(!out){await c0.query('rollback');return fail(res,404,GONE)}
+  if(out.error){await c0.query('rollback');return fail(res,400,out.error)}
+  if(!out.same)await c0.query('update shops set data=$1,version=version+1,updated_at=now() where id=$2',[s.data,s.id]);
+  await c0.query('commit');return out}
+ catch(e){await c0.query('rollback').catch(()=>{});throw e}finally{c0.release()}}
+async function pubApi(req,res,kind,tok){const m=req.method;
+ if(kind==='shop'){if(m!=='GET')return fail(res,405,'Not allowed.');
+  const s=(await shopByPtok(pool,tok)).rows[0];if(!s)return fail(res,404,GONE);return send(res,200,{state:PUB.shopSlice(s.data)})}
+ if(kind==='sub'&&m==='GET'){const s=(await shopByCon(pool,tok)).rows[0],k=s&&PUB.findCon(s.data,tok);if(!k)return fail(res,404,GONE);return send(res,200,{state:PUB.subSlice(s.data,k)})}
+ if(m!=='POST')return fail(res,405,'Not allowed.');
+ if(pubLimited(kind+'|'+tok+'|'+ip(req),kind==='sub'?30:10))return fail(res,429,'Too many tries. Wait a few minutes and try again.');
+ if(kind==='request'){const b=await readJSON(req,64*1024),out=await pubWrite(res,shopByPtok,tok,d=>PUB.addLead(d,b));if(out&&!res.headersSent)send(res,200,out);return}
+ if(kind==='store'){const b=await readJSON(req,256*1024),out=await pubWrite(res,shopByPtok,tok,d=>PUB.addOrder(d,b));if(out&&!res.headersSent)send(res,200,out);return}
+ if(kind==='sub'){const b=await readJSON(req,12*1024*1024);let k=null;
+  const out=await pubWrite(res,shopByCon,tok,d=>{k=PUB.findCon(d,tok);if(!k)return null;const o=PUB.subDone(d,k,b);if(!o.error)o.state=PUB.subSlice(d,k);return o});
+  if(out&&!res.headersSent)send(res,200,out);return}
+ return fail(res,404,'Not found.')}
+/* every shop gets its own link for the store and quote form */
+async function ensurePtok(id){await pool.query(`update shops set data=jsonb_set(data,'{settings}',coalesce(data->'settings','{}'::jsonb)||jsonb_build_object('ptok',$1::text)),version=version+1 where id=$2 and coalesce(data->'settings'->>'ptok','')=''`,[PUB.newTok(),id])}
+
 async function api(req,res,url){
  const m=req.method,route=url.pathname;
  if(m!=='GET'&&!/^application\/json/.test(req.headers['content-type']||''))return fail(res,415,'Send JSON.');
@@ -107,6 +139,7 @@ async function api(req,res,url){
   const pass=await hashPass(b.password),c=await pool.connect();
   try{await c.query('begin');
    const ex=await c.query('select 1 from users where email=$1',[email]);if(ex.rowCount){await c.query('rollback');return fail(res,409,'There is already an account with this email. Sign in instead.')}
+   st.settings.ptok=PUB.newTok();
    const s=await c.query('insert into shops(name,data) values($1,$2) returning id',[shop,st]);
    const u=await c.query('insert into users(shop_id,email,pass,person,last_login) values($1,$2,$3,$4,now()) returning id',[s.rows[0].id,email,pass,me.id]);
    await c.query('commit');
@@ -124,14 +157,17 @@ async function api(req,res,url){
 
  /* the customer page: a private link per customer, no login */
  {const pm=route.match(/^\/api\/portal\/([A-Za-z0-9_-]{6,64})$/);if(pm)return portalApi(req,res,url,pm[1])}
+ /* the online store, quote form and contractor pages */
+ {const pm=route.match(/^\/api\/pub\/(shop|request|store|sub)\/([A-Za-z0-9_-]{6,64})$/);if(pm)return pubApi(req,res,pm[1],pm[2])}
 
  if(route==='/api/logout'&&m==='POST'){const t=cookies(req).sc_session;if(t)await pool.query('delete from sessions where token=$1',[tokHash(t)]);
   return send(res,200,{ok:1},{'Set-Cookie':sessCookie(req,'',0)})}
 
  const u=await who(req);if(!u)return fail(res,401,'Sign in again.');
 
- if(route==='/api/shop'&&m==='GET'){const v=+url.searchParams.get('v')||0,r=await pool.query('select version,data from shops where id=$1',[u.shop_id]),s=r.rows[0];
+ if(route==='/api/shop'&&m==='GET'){const v=+url.searchParams.get('v')||0;let r=await pool.query('select version,data from shops where id=$1',[u.shop_id]),s=r.rows[0];
   if(!s)return fail(res,404,'Shop not found.');
+  if(!(s.data.settings&&s.data.settings.ptok)){await ensurePtok(u.shop_id);r=await pool.query('select version,data from shops where id=$1',[u.shop_id]);s=r.rows[0]}
   const p=personOf(s.data,u.person);if(!p||p.active===false)return fail(res,403,'This login is turned off. Ask the shop owner.');
   if(v&&v===s.version){res.writeHead(204,{'Cache-Control':'no-store'});return res.end()}
   return send(res,200,{version:s.version,state:s.data,me:u.person,email:u.email})}
@@ -141,13 +177,17 @@ async function api(req,res,url){
   try{await c.query('begin');const r=await c.query('select version,data from shops where id=$1 for update',[u.shop_id]),s=r.rows[0];
    if(!s){await c.query('rollback');return fail(res,404,'Shop not found.')}
    const p=personOf(s.data,u.person);if(!p||p.active===false){await c.query('rollback');return fail(res,403,'This login is turned off. Ask the shop owner.')}
+   const pt0=s.data.settings&&s.data.settings.ptok;
    const own=isOwner(s.data,u),emp=!own&&p.acct!=='manager',use=own?ops:ops.filter(o=>!ownerOnly(o)&&!(emp&&staffOnly(o))),data=SYNC.apply(s.data,use);
    if(!data||data.v!==2||!Array.isArray(data.people)){await c.query('rollback');return fail(res,400,'Those changes would break the shop data, so they were not saved.')}
    delete data.me;
+   /* the store and quote form link stays the same, even after a restore */
+   let kept=false;
+   if(pt0&&data.settings&&typeof data.settings==='object'&&data.settings.ptok!==pt0){data.settings.ptok=pt0;kept=true}
    if(!personOf(data,u.person)){await c.query('rollback');return fail(res,400,'You cannot remove yourself from the shop.')}
    const nv=s.version+1;await c.query('update shops set data=$1,version=$2,updated_at=now(),name=$3 where id=$4',[data,nv,clean(data.settings&&data.settings.shop)||'Shop',u.shop_id]);
    await c.query('commit');
-   const same=+b.v===s.version&&use.length===ops.length;
+   const same=+b.v===s.version&&use.length===ops.length&&!kept;
    return send(res,200,same?{version:nv}:{version:nv,state:data,me:u.person})}
   catch(e){await c.query('rollback').catch(()=>{});throw e}finally{c.release()}}
 
