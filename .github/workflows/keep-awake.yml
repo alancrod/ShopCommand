@@ -1,0 +1,20 @@
+# Keeps the free Render server awake, so timed automations (quote follow-ups,
+# late-invoice reminders, the 6 pm clock-out check, the Monday summary) run on time
+# even when nobody has Shop Command open. Each visit takes a second or two.
+# To stop it: delete this file, or turn the workflow off on GitHub (Actions tab).
+name: Keep the server awake
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Visit the server
+        run: curl -fsS --retry 3 --retry-delay 20 --max-time 120 -o /dev/null -w "Server answered %{http_code} in %{time_total}s\n" https://shop-command-app.onrender.com/healthz

@@ -103,11 +103,11 @@ The sample shop is a complete template: every person has jobs, hours, to-dos and
 
 - The sample shop is saved only in the browser where it was used (`localStorage`). **Reset sample data** in the sidebar starts over. A signed-in shop is saved on the server.
 - Photos, receipts and signatures are stored inside the shop's data, so a shop with many photos gets slow. Moving files to file storage is a later step.
-- On Render's free plan the server sleeps after 15 minutes with no visitors. Automations that react to something (a customer approves a quote, a contractor finishes) always run right away, because that visit wakes the server. Timed ones (follow-ups after a few days, the 6 pm clock-out check) run when the server is next awake: as soon as anyone opens Shop Command or one of your links.
+- On Render's free plan the server sleeps after 15 minutes with no visitors. Automations that react to something (a customer approves a quote, a contractor finishes) always run right away, because that visit wakes the server. Timed ones (follow-ups after a few days, the 6 pm clock-out check) need the server awake, so a scheduled GitHub job (`.github/workflows/keep-awake.yml`) visits it every 10 minutes. That uses about 744 of Render's 750 free hours a month, so it only fits with no other free web service in the same Render workspace. GitHub can run scheduled jobs a few minutes late, and it pauses them after 60 days with no commits to the repo (turn it back on in the Actions tab). Without it, timed automations catch up as soon as anyone opens Shop Command or one of your links.
 - Every signed-in person's browser receives the whole shop's data, money included, even when their account level hides it on screen.
 - Text and email buttons open the phone's own messaging and email apps. Nothing is sent from the portal.
 - "Pay online" is a placeholder. There is no payment processing.
-- **Free hosting limits.** It runs on Render's free plan: the server sleeps after 15 minutes without visits, so the first visit after that takes about a minute to wake it, and the free database is deleted 30 days after it was made (Render sends a warning first). Move the database to a paid plan (Basic, about $6 a month) before then to keep the data.
+- **Free hosting limits.** It runs on Render's free plan: the server sleeps after 15 minutes without visits (the keep-awake job below stops that), so the first visit after a sleep takes about a minute to wake it, and the free database is deleted 30 days after it was made (Render sends a warning first). Move the database to a paid plan (Basic, about $6 a month) before then to keep the data.
 
 ## Run the server
 
