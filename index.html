@@ -3072,6 +3072,7 @@ async function capi(url,body){const o={method:body?'POST':'GET',credentials:'sam
  if(r.status===204)return null;let j=null;try{j=await r.json()}catch(e){}
  if(!r.ok){const e=new Error((j&&j.error)||'Something went wrong. Try again.');e.status=r.status;throw e}return j}
 /* the sample shop, emptied out, as the start of a real shop */
+const myTz=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return ''}};
 function blankShop(shop,name){const keep=state,kp=people;let s;
  try{prep(null);s=JSON.parse(JSON.stringify(state))}finally{state=keep;people=kp;applyCust()}
  ['jobs','customers','quotes','invoices','ann','stock','pos','slog','time','cact','archive','gallery','wraps','leads','off','todos','worders','pmsg','cons','subs','exp','trips','f99','mlog'].forEach(k=>{if(Array.isArray(s[k]))s[k]=[]});
@@ -3080,7 +3081,7 @@ function blankShop(shop,name){const keep=state,kp=people;let s;
  if(s.daily)s.daily.log={};
  if(s.auto)Object.assign(s.auto,{log:[],done:{},outbox:[],since:Date.now(),runs:{}}),delete s.auto.sum,delete s.auto.last;
  Object.keys(s.mach||{}).forEach(k=>{s.mach[k]={down:false,note:''}});
- Object.assign(s.settings,{shop,addr:'',phone:'',email:'',web:'',cash:0,cushion:0,bsx:[],lastBk:null});delete s.settings.lock;
+ Object.assign(s.settings,{shop,addr:'',phone:'',email:'',web:'',cash:0,cushion:0,bsx:[],lastBk:null,tz:myTz()});delete s.settings.lock;
  return JSON.parse(JSON.stringify(s))}
 
 /* the customer page from a private link, with the shop's real data and no login */
@@ -3123,6 +3124,7 @@ async function cloudBoot(){let me=null;try{me=await capi('/api/me')}catch(e){}
  ui.boot=false;route()}
 function cloudEnter(d){CL.user={email:d.email,person:d.me};CL.ver=d.version;CL.base=JSON.parse(JSON.stringify(d.state));delete CL.base.me;
  prep(d.state);state.me=d.me;ui.boot=false;ui.locked=false;
+ if(!S().tz&&can('settings')&&myTz())S().tz=myTz();
  Object.assign(ui,{open:null,doc:null,cust:null,ticket:null,sheet:null,modal:false,portal:null,login:null,tl:null});
  if(!CL.poll)CL.poll=setInterval(cloudPoll,4000);
  const want='#'+home();if(!location.hash||/^#(welcome|login|signup)?$/.test(location.hash)){if(location.hash===want)route();else location.hash=want}else route();
@@ -3493,7 +3495,7 @@ const atClock=(dayMs,hm)=>{const [h,m]=String(hm||'18:00').split(':').map(Number
 const monOf=d=>{const x=new Date(d);x.setHours(0,0,0,0);const w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x};
 
 /* quote approved: make the job (shared with the Quote page button) */
-function qToJob(q,who,stage){const id=Math.max(...state.jobs.map(x=>x.id))+1,tp=typeN[q.type]?q.type:Object.keys(typeN)[0];
+function qToJob(q,who,stage){const id=Math.max(1000,...state.jobs.map(x=>+x.id||0))+1,tp=typeN[q.type]?q.type:Object.keys(typeN)[0];
  state.jobs.push({id,price:calc(q).total,dep:0,title:q.title||'Untitled job',cust:cName(q.cid),cid:q.cid,type:tp,stage:stage||'intake',station:null,due:off(14),install:null,time:null,dropoff:null,dtime:null,bay:null,rush:false,paint:null,accent:null,kind:'van',run:null,who:[...new Set(who)],spec:{},check:(checks[tp]||[]).map(c=>({t:c,d:c==='Proof approved'})),files:[],notes:[],log:[{who:who[0]==='auto'?'auto':state.me,text:`Created from quote ${q.id}`,t:Date.now()}]});
  q.status='converted';q.jobId=id;return id}
 /* store order: make the customer and the draft quote (shared with the Make the quote button) */
@@ -3606,7 +3608,7 @@ function initAuto(){
  a.log.sort((x,y)=>y.t-x.t);
 }
 /* run everything that is on; returns true when something changed */
-function autoRun(){if(!state||!state.jobs)return false;const a=AU(),before=JSON.stringify([a.log.length,a.outbox.length,a.done&&Object.keys(a.done).length]);
+function autoRun(){if(!state||!state.jobs||CL.user)return false;const a=AU(),before=JSON.stringify([a.log.length,a.outbox.length,a.done&&Object.keys(a.done).length]);
  AUR.forEach(([k])=>{if(!aOn(k))return;try{AUF[k]()}catch(e){console.warn('automation',k,e)}});
  a.last=Date.now();
  const changed=JSON.stringify([a.log.length,a.outbox.length,Object.keys(a.done).length])!==before;if(changed)save();return changed}
@@ -3633,7 +3635,7 @@ function aoAct(a,v,el){
  if(a==='aoskip'){if(!x)return false;aoList().splice(aoList().indexOf(x),1);aLog(x.r,`${fN(P(state.me).name)} chose not to send "${x.subj}"`,'',null);ui.aoopen=null;save();return true}
  if(a==='autog'){if(!can('auto'))return false;const A=AU();A.on[v]=!aOn(v);aLog(v,`${fN(P(state.me).name)} turned ${A.on[v]?'on':'off'} "${(AUR.find(r=>r[0]===v)||[])[2]}"`,'',null);if(A.on[v])autoRun();save();return true}
  if(a==='auall'){if(!can('auto'))return false;const A=AU(),to=v==='on';AUR.forEach(([k])=>A.on[k]=to);if(to)autoRun();save();return true}
- if(a==='aurun'){autoRun();ui.aurun=Date.now();return true}
+ if(a==='aurun'){ui.aurun=Date.now();if(CL.user){cloudPush().then(()=>capi('/api/auto',{})).then(()=>cloudPoll()).catch(e=>{ui.toast=e.message||"Can't reach the server right now.";render()});return true}autoRun();return true}
  if(a==='ausum'){ui.ausum=v;return true}
  return undefined}
 function aoInput(t){const id=t.id||'';
@@ -3673,9 +3675,9 @@ function vAuto(){const A=AU(),ed=can('auto'),now=Date.now(),on=AUR.filter(([k])=
   <h3 class="auh3">Installs this week <span>${s.inst.length}</span></h3>${s.inst.length?`<ul class="auin">${s.inst.slice(0,8).map(i=>`<li><b>${esc(fmtD(i.d))}${i.tm?' · '+esc(i.tm):''}</b><span>${esc(i.c)}: ${esc(i.t)}</span></li>`).join('')}</ul>`:'<p class="empty">No installs on the calendar this week.</p>'}</section>`:'';
  const act=A.log.slice(0,25);
  return `<div class="vh ch"><div><h1>Automations</h1><p class="mute">Things Shop Command does by itself. ${ed?'Turn each one on or off and set the timing.':'Only the owner can change these.'}</p></div>${ed?`<div class="acts" style="margin:0"><button class="pill" data-act="aurun">${ui.aurun&&now-ui.aurun<4000?'Checked just now':'Check now'}</button></div>`:''}</div>
- <div class="kpis own four">${kpi('Turned on',`${on} of ${AUR.length}`)}${kpi('Done this week',wk)}${kpi('Emails ready to send',ob,ob?'Open':'',ob?'n':'')}${kpi('Last check',A.last?ago(A.last):'not yet')}</div>
+ <div class="kpis own four">${kpi('Turned on',`${on} of ${AUR.length}`)}${kpi('Done this week',wk)}${kpi('Emails ready to send',ob,ob?'Open':'',ob?'n':'')}${CL.user?kpi('Checks','every 5 min'):kpi('Last check',A.last?ago(A.last):'not yet')}</div>
  ${ob&&can('sales')?`<a class="aubar" href="#follow"><b>${ob} email${ob>1?'s are':' is'} written and waiting for you</b><span>Open Follow-ups →</span></a>`:''}
- <p class="aunote"><b>How they run for now:</b> while Shop Command is open on any computer or phone, it checks every minute, and emails wait on Follow-ups for one tap. Once Shop Command is live, they run all day and send by themselves.</p>
+ <p class="aunote">${CL.user?`<b>How they run:</b> on the Shop Command server, right after every change and every 5 minutes, even when nobody has the app open. Emails wait on Follow-ups for one tap. On the free plan the server sleeps after 15 minutes with no visitors; timed ones then catch up as soon as anyone opens Shop Command or one of your links.`:`<b>How they run here:</b> while Shop Command is open on any computer or phone, it checks every minute, and emails wait on Follow-ups for one tap. Signed in to your shop online, they run on the server instead, even when nobody has the app open.`}</p>
  <div class="auw"><div>${AUG.map(([g,gn])=>`<h2 class="sec">${gn}</h2><div class="aug">${AUR.filter(r=>r[1]===g).map(card).join('')}</div>`).join('')}</div>
  <aside>${sum}<section class="cardx"><h2 class="sec">What happened <span>${A.log.length}</span></h2>${act.length?`<ul class="aulog">${act.map(x=>`<li>${x.go?`<button data-act="updgo" data-v="${esc(x.go)}">`:'<div>'}<span class="auli">${AUSV[AUIC[x.r]]||AUSV.bell}</span><span><b>${esc(x.text)}</b><small>${ago(x.t)}</small></span>${x.go?'</button>':'</div>'}</li>`).join('')}</ul>`:'<p class="empty">Nothing yet.</p>'}</section></aside></div>`}
 const AUSV={doc:'<svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M14 3.5V8h4M9.5 12h5M9.5 15.5h5"/></svg>',
@@ -5792,7 +5794,7 @@ function seedCelina(st){
  const brew=addC('Copper Kettle Brewing','Sam Whitaker','555-0193','sam@copperkettle.example','41 Depot St','Taproom opens at 3 PM on weekdays.');
  const custN=id=>(st.customers.find(c=>c.id===id)||{}).name||'';
  /* her jobs */
- const jid=()=>Math.max(...st.jobs.map(j=>j.id))+1;
+ const jid=()=>Math.max(1000,...st.jobs.map(j=>+j.id||0))+1;
  const mk=o=>{const j={station:null,install:null,time:null,dropoff:null,dtime:null,bay:null,rush:false,paint:null,accent:null,kind:'van',run:null,spec:{},price:0,dep:0,proofs:[],costs:[],sold:ME,doneAt:null,...o,
    check:(o.check||[]).map(([t,d])=>({t,d:!!d})),files:(o.files||[]).map(([n,by,a])=>({n,by,t:m(a)})),
    notes:(o.notes||[]).map(([who,text,a])=>({who,text,t:m(a)})),log:(o.log||[]).map(([who,text,a])=>({who,text,t:m(a)}))};
@@ -6469,7 +6471,7 @@ function act(a,v,el){
  case 'ticket':ui.ticket=ui.open;ui.open=null;break;
  case 'tback':ui.open=ui.ticket;ui.ticket=null;break;
  case 'print':window.print();return;
- case 'dup':{if(!can('create')||!j)return;const id=Math.max(...state.jobs.map(x=>x.id))+1,c=JSON.parse(JSON.stringify(j));
+ case 'dup':{if(!can('create')||!j)return;const id=Math.max(1000,...state.jobs.map(x=>+x.id||0))+1,c=JSON.parse(JSON.stringify(j));
   Object.assign(c,{id,stage:'intake',station:null,run:null,bay:null,rush:false,due:off(7),install:null,time:null,dropoff:null,dtime:null,dep:0,notes:[],proofs:[],check:c.check.map(x=>({t:x.t,d:false})),log:[{who:state.me,text:`Created as a copy of #${j.id}`,t:Date.now()}]});
   state.jobs.push(c);ui.open=id;break}
  case 'tw':ui.tw=v==='0'?0:(ui.tw||0)+ +v;break;
@@ -6613,7 +6615,7 @@ document.addEventListener('submit',e=>{
   state.time.push({id:'t'+Date.now(),who:$('#tp-who').value,job:jv?+jv:null,task:$('#tp-task').value,s:s0.getTime(),e:s0.getTime()+h*36e5,manual:1,ed:{by:state.me,t:Date.now(),was:'nothing (added by hand)',r:''}});const jj=jv&&job(+jv);if(jj)log(jj,`Added ${fmtH(h)} for ${P($('#tp-who').value).name}`)}
  else if(t.id==='addperson'&&can('team')){const n=$('#np-name').value.trim();if(!n)return;const cs=['#c8006d','#0086c3','#3b5bdb','#d45f00','#7a49d6','#1a8a4a','#00838f','#a14600'];people.push({id:'p'+Date.now(),name:n,role:$('#np-role').value.trim()||'Team member',acct:$('#np-acct').value,c:cs[people.length%cs.length],active:true})}
  else if(t.id==='njform'&&can('create')){const d=ui.nj;if(!d.title.trim()||!d.cust.trim()||!d.due)return;
-  const id=Math.max(...state.jobs.map(x=>x.id))+1;
+  const id=Math.max(1000,...state.jobs.map(x=>+x.id||0))+1;
   let cu=state.customers.find(x=>x.name.toLowerCase()===d.cust.trim().toLowerCase());if(!cu){cu={id:'c'+Date.now(),name:d.cust.trim(),contact:'',phone:'',email:'',addr:'',notes:''};state.customers.push(cu)}
   const nj={id,cid:cu.id,price:can('price')?Math.max(0,+d.price||0):0,dep:0,title:d.title.trim(),cust:d.cust.trim(),type:d.type,stage:'intake',station:null,due:d.due,install:d.install||null,time:d.install?'8:00 AM':null,dropoff:null,dtime:null,bay:null,rush:false,paint:null,accent:null,kind:'van',run:null,
    who:[d.who],spec:d.spec.trim()?{[TY(d.type).spec||'Size']:d.spec.trim()}:{},check:(checks[d.type]||[]).map(c=>({t:c,d:false})),files:[],

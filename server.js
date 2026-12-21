@@ -6,6 +6,7 @@ const {Pool}=require('pg');
 const SYNC=require('./sync.js');
 const PORTAL=require('./portal.js');
 const PUB=require('./pub.js');
+const AUTO=require('./auto.js');
 
 const PORT=+process.env.PORT||3000;
 const DB=process.env.DATABASE_URL;
@@ -16,7 +17,11 @@ const useSSL=process.env.PGSSL?process.env.PGSSL!=='0':(dbHost.includes('.')&&!/
 const pool=new Pool({connectionString:DB,ssl:useSSL?{rejectUnauthorized:false}:false,max:5});
 
 const MAX_BODY=30*1024*1024,DAY=864e5,SESSION_DAYS=30;
-const PAGE=fs.readFileSync(path.join(__dirname,'index.html'),'utf8').replace('<head>','<head>\n<script>window.SC_SERVER=1</script>');
+const RAW=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+if(!AUTO.init(RAW))console.error(AUTO.why());
+/* run the shop's automations on data about to be saved; true when they changed something */
+const autoApply=data=>{const ops=AUTO.runShop(data);if(!ops)return false;SYNC.apply(data,ops);return true};
+const PAGE=RAW.replace('<head>','<head>\n<script>window.SC_SERVER=1</script>');
 const PAGE_ETAG='"'+crypto.createHash('sha1').update(PAGE).digest('hex').slice(0,16)+'"';
 
 async function setup(){
@@ -88,7 +93,7 @@ async function portalApi(req,res,url,tok){const m=req.method;
  const b=await readJSON(req,512*1024),c0=await pool.connect();
  try{await c0.query('begin');const r=await shopByTok(c0,tok,true),s=r.rows[0],c=s&&PORTAL.findCustomer(s.data,tok);
   if(!c){await c0.query('rollback');return fail(res,404,'This link no longer works. Ask the shop to send you a new one.')}
-  const out=PORTAL.merge(s.data,c,b.ops);let ver=s.version;
+  const out=PORTAL.merge(s.data,c,b.ops);let ver=s.version;if(out.changed)autoApply(s.data);
   if(out.changed){ver++;await c0.query('update shops set data=$1,version=$2,updated_at=now() where id=$3',[s.data,ver,s.id])}
   await c0.query('commit');
   return send(res,200,{version:ver,state:PORTAL.slice(s.data,c),ren:out.ren})}
@@ -105,7 +110,8 @@ async function pubWrite(res,find,tok,fn){const c0=await pool.connect();
  try{await c0.query('begin');const r=await find(c0,tok,true),s=r.rows[0];
   const out=s&&fn(s.data);if(!out){await c0.query('rollback');return fail(res,404,GONE)}
   if(out.error){await c0.query('rollback');return fail(res,400,out.error)}
-  if(!out.same)await c0.query('update shops set data=$1,version=version+1,updated_at=now() where id=$2',[s.data,s.id]);
+  if(!out.same){autoApply(s.data);await c0.query('update shops set data=$1,version=version+1,updated_at=now() where id=$2',[s.data,s.id])}
+  if(out.k){out.state=PUB.subSlice(s.data,out.k);delete out.k}
   await c0.query('commit');return out}
  catch(e){await c0.query('rollback').catch(()=>{});throw e}finally{c0.release()}}
 async function pubApi(req,res,kind,tok){const m=req.method;
@@ -117,7 +123,7 @@ async function pubApi(req,res,kind,tok){const m=req.method;
  if(kind==='request'){const b=await readJSON(req,64*1024),out=await pubWrite(res,shopByPtok,tok,d=>PUB.addLead(d,b));if(out&&!res.headersSent)send(res,200,out);return}
  if(kind==='store'){const b=await readJSON(req,256*1024),out=await pubWrite(res,shopByPtok,tok,d=>PUB.addOrder(d,b));if(out&&!res.headersSent)send(res,200,out);return}
  if(kind==='sub'){const b=await readJSON(req,12*1024*1024);let k=null;
-  const out=await pubWrite(res,shopByCon,tok,d=>{k=PUB.findCon(d,tok);if(!k)return null;const o=PUB.subDone(d,k,b);if(!o.error)o.state=PUB.subSlice(d,k);return o});
+  const out=await pubWrite(res,shopByCon,tok,d=>{k=PUB.findCon(d,tok);if(!k)return null;const o=PUB.subDone(d,k,b);if(!o.error)o.k=k;return o});
   if(out&&!res.headersSent)send(res,200,out);return}
  return fail(res,404,'Not found.')}
 /* every shop gets its own link for the store and quote form */
@@ -139,7 +145,8 @@ async function api(req,res,url){
   const pass=await hashPass(b.password),c=await pool.connect();
   try{await c.query('begin');
    const ex=await c.query('select 1 from users where email=$1',[email]);if(ex.rowCount){await c.query('rollback');return fail(res,409,'There is already an account with this email. Sign in instead.')}
-   st.settings.ptok=PUB.newTok();
+   st.settings.ptok=PUB.newTok();if(!AUTO.okTz(st.settings.tz))delete st.settings.tz;
+   autoApply(st);
    const s=await c.query('insert into shops(name,data) values($1,$2) returning id',[shop,st]);
    const u=await c.query('insert into users(shop_id,email,pass,person,last_login) values($1,$2,$3,$4,now()) returning id',[s.rows[0].id,email,pass,me.id]);
    await c.query('commit');
@@ -172,6 +179,10 @@ async function api(req,res,url){
   if(v&&v===s.version){res.writeHead(204,{'Cache-Control':'no-store'});return res.end()}
   return send(res,200,{version:s.version,state:s.data,me:u.person,email:u.email})}
 
+ /* run the automations now (the Run now button) */
+ if(route==='/api/auto'&&m==='POST'){if(!AUTO.ready())return fail(res,503,AUTO.why()||'Automations are not running on the server.');
+  const r=await autoShop(u.shop_id);return send(res,200,{ok:1,ran:r})}
+
  if(route==='/api/shop/patch'&&m==='POST'){const b=await readJSON(req),ops=Array.isArray(b.ops)?b.ops:null;if(!ops)return fail(res,400,'No changes sent.');
   const c=await pool.connect();
   try{await c.query('begin');const r=await c.query('select version,data from shops where id=$1 for update',[u.shop_id]),s=r.rows[0];
@@ -185,9 +196,10 @@ async function api(req,res,url){
    let kept=false;
    if(pt0&&data.settings&&typeof data.settings==='object'&&data.settings.ptok!==pt0){data.settings.ptok=pt0;kept=true}
    if(!personOf(data,u.person)){await c.query('rollback');return fail(res,400,'You cannot remove yourself from the shop.')}
+   const ran=autoApply(data);
    const nv=s.version+1;await c.query('update shops set data=$1,version=$2,updated_at=now(),name=$3 where id=$4',[data,nv,clean(data.settings&&data.settings.shop)||'Shop',u.shop_id]);
    await c.query('commit');
-   const same=+b.v===s.version&&use.length===ops.length&&!kept;
+   const same=+b.v===s.version&&use.length===ops.length&&!kept&&!ran;
    return send(res,200,same?{version:nv}:{version:nv,state:data,me:u.person})}
   catch(e){await c.query('rollback').catch(()=>{});throw e}finally{c.release()}}
 
@@ -214,6 +226,18 @@ async function api(req,res,url){
    const r=await pool.query('delete from users where id=$1 and shop_id=$2 returning id',[+b.id,u.shop_id]);if(!r.rowCount)return fail(res,404,'Login not found.');return send(res,200,{ok:1})}}
  return fail(res,404,'Not found.')}
 
+/* every few minutes, and when the server wakes up: time-based automations for every shop */
+async function autoShop(id){const c=await pool.connect();
+ try{await c.query('begin');const r=await c.query('select version,data from shops where id=$1 for update',[id]),s=r.rows[0];
+  if(!s||!autoApply(s.data)){await c.query('rollback');return false}
+  await c.query('update shops set data=$1,version=version+1,updated_at=now() where id=$2',[s.data,id]);await c.query('commit');return true}
+ catch(e){await c.query('rollback').catch(()=>{});console.error('automations for shop',id,e.message);return false}finally{c.release()}}
+let autoBusy=false;
+async function autoAll(){if(autoBusy||!AUTO.ready())return;autoBusy=true;
+ try{const r=await pool.query('select id from shops order by id');for(const x of r.rows)await autoShop(x.id)}
+ catch(e){console.error('automations',e.message)}finally{autoBusy=false}}
+const AUTO_EVERY=Math.max(1,+process.env.AUTO_MINUTES||5)*6e4;
+
 const server=http.createServer(async(req,res)=>{
  res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','same-origin');res.setHeader('X-Frame-Options','SAMEORIGIN');
  let url;try{url=new URL(req.url,'http://x')}catch(e){res.writeHead(400);return res.end()}
@@ -227,4 +251,4 @@ const server=http.createServer(async(req,res)=>{
  catch(e){if(e&&(e.code===413||e.code===400))return fail(res,e.code,e.code===413?'That is too much to save at once. Try smaller photos.':'Bad request.');
   console.error(e);if(!res.headersSent)fail(res,500,'Something went wrong on the server. Try again.');else res.end()}});
 
-setup().then(()=>server.listen(PORT,()=>console.log('Shop Command on port '+PORT))).catch(e=>{console.error('Database setup failed:',e.message);process.exit(1)});
+setup().then(()=>server.listen(PORT,()=>{console.log('Shop Command on port '+PORT+(AUTO.ready()?', automations on':''));setTimeout(autoAll,3000);setInterval(autoAll,AUTO_EVERY).unref()})).catch(e=>{console.error('Database setup failed:',e.message);process.exit(1)});

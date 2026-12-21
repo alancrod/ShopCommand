@@ -70,7 +70,7 @@ The sample shop is a complete template: every person has jobs, hours, to-dos and
 - Follow-ups for quotes, proofs, overdue invoices and new leads, with messages already written
 
 **Works by itself**
-- Automations: 14 things Shop Command does on its own, each with an on/off switch and its own timing. It writes quote follow-ups and marks old quotes expired, turns an approved quote into a job with a deposit invoice, writes late-invoice reminders that get firmer, makes the final invoice and a thank-you after an install, moves approved proofs to print, flags stuck jobs, writes pickup notices, quotes online store orders, reminds customers and installers the day before an install, drafts purchase orders for low material, clocks out anyone who forgot, warns the owner when a job goes over budget, tells you when a contractor finishes and adds a to-do to pay them, and sends the owner a Monday summary. Emails it writes wait on Follow-ups for one tap.
+- Automations: 15 things Shop Command does on its own, each with an on/off switch and its own timing. It writes quote follow-ups and marks old quotes expired, turns an approved quote into a job with a deposit invoice, writes late-invoice reminders that get firmer, makes the final invoice and a thank-you after an install, moves approved proofs to print, flags stuck jobs, writes pickup notices, quotes online store orders, reminds customers and installers the day before an install, drafts purchase orders for low material, clocks out anyone who forgot, warns the owner when a job goes over budget, tells you when a contractor finishes and adds a to-do to pay them, and sends the owner a Monday summary. Emails it writes wait on Follow-ups for one tap. On the server they run there, right after every change and every 5 minutes, in the shop's own time zone, even when nobody has the app open.
 
 **Team and money**
 - Time clock: one Clock in and Clock out button for the crew (the owner doesn't clock), timesheets, and time-off requests with approval
@@ -103,7 +103,7 @@ The sample shop is a complete template: every person has jobs, hours, to-dos and
 
 - The sample shop is saved only in the browser where it was used (`localStorage`). **Reset sample data** in the sidebar starts over. A signed-in shop is saved on the server.
 - Photos, receipts and signatures are stored inside the shop's data, so a shop with many photos gets slow. Moving files to file storage is a later step.
-- Automations run in each signed-in browser, so they only run while someone in the shop has Shop Command open (a proof a customer approves at night moves to production when the shop opens it the next morning), and with several people signed in an automation can now and then do its job twice.
+- On Render's free plan the server sleeps after 15 minutes with no visitors. Automations that react to something (a customer approves a quote, a contractor finishes) always run right away, because that visit wakes the server. Timed ones (follow-ups after a few days, the 6 pm clock-out check) run when the server is next awake: as soon as anyone opens Shop Command or one of your links.
 - Every signed-in person's browser receives the whole shop's data, money included, even when their account level hides it on screen.
 - Text and email buttons open the phone's own messaging and email apps. Nothing is sent from the portal.
 - "Pay online" is a placeholder. There is no payment processing.
